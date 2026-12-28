@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -736,7 +735,6 @@
       display: block;
     }
 
-    /* TRUE 18-COLUMN PERIODIC TABLE MATRIX */
     .ptable-scroll-wrap {
       overflow-x: auto;
       padding-bottom: 6px;
@@ -973,7 +971,6 @@
       </div>
     </header>
 
-    <!-- 4 MAIN LABORATORIES SWITCHER -->
     <nav class="lab-switcher-bar" aria-label="Ana Laboratuvar Seçici">
       <button type="button" id="labBtnSystem" class="lab-card-tab active-sys" onclick="switchLab('system')">
         <span class="lab-card-title">🌱 1. Simülasyon Labı</span>
@@ -1048,7 +1045,6 @@
       </div>
     </section>
 
-    <!-- ==================== LAB 1: SYSTEM SIMULATION STUDIO ==================== -->
     <div id="labWorkspaceSystem" class="lab-workspace active">
       <nav class="nav-tabs">
         <button type="button" id="tabBtnStudio" class="tab-btn active" onclick="switchTab('studio')">1. Simülasyon Stüdyosu</button>
@@ -1056,10 +1052,8 @@
         <button type="button" id="tabBtnGuide" class="tab-btn" onclick="switchTab('guide')">3. İlkokul Rehberi &amp; Kolay Proje Yükleme</button>
       </nav>
 
-      <!-- TAB 1: STUDIO -->
       <section id="panelStudio" class="tab-panel active">
         <div class="studio-grid">
-          <!-- LEFT CONTROLS -->
           <div>
             <div class="card">
               <div class="card-header">
@@ -1091,7 +1085,7 @@
 
               <div class="range-row">
                 <div class="range-head">
-                  <span id="lblInputLoad">Günlük Giriş Yükü (L veya kg/gün)</span>
+                  <span id="lblInputLoad">Günlük Giriş Yükü (model birimi/gün)</span>
                   <span id="valInputLoad" class="range-val">180</span>
                 </div>
                 <input type="range" id="rangeInputLoad" min="40" max="500" step="10" value="180" oninput="onSliderChange()" />
@@ -1172,7 +1166,6 @@
             </div>
           </div>
 
-          <!-- RIGHT VISUALIZATION -->
           <div>
             <div class="card">
               <div class="card-header">
@@ -1263,7 +1256,6 @@
               </div>
             </div>
 
-            <!-- ENGINEERING LAB -->
             <div class="card">
               <div class="card-header">
                 <span class="card-title">🧪 Mühendislik Laboratuvarı: Monte Carlo, Canlı Sensör &amp; Deney Defteri</span>
@@ -1283,7 +1275,6 @@
         </div>
       </section>
 
-      <!-- TAB 2: SCIENTIFIC REPORT & PITCH COACH -->
       <section id="panelReport" class="tab-panel">
         <div class="card">
           <div class="card-header">
@@ -1302,7 +1293,6 @@
             Aktif simülasyon verilerine göre bilim fuarı jürisinin sorabileceği 3 zorlu soruyu ve bilimsel dayanaklı örnek cevaplarını oluşturmak için <strong>Jüri Soruları Üret</strong> düğmesine basın.
           </div>
 
-          <!-- TÜBİTAK 2204-A USER TEST & TEACHER VALIDATION MODULE -->
           <div class="card" style="margin-top:12px; border-color: rgba(16, 185, 129, 0.45); background: var(--surface-inset);">
             <div class="card-header">
               <span class="card-title">📊 2204-A Saha Kanıtı: Öğrenci Kullanıcı Testi (20–30 Öğrenci) &amp; Öğretmen Görüşü</span>
@@ -1311,25 +1301,25 @@
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:8px;">
               <div>
                 <label class="field-label" for="evStudentCount">Katılımcı Öğrenci Sayısı</label>
-                <input type="number" id="evStudentCount" min="5" max="200" value="26" />
+                <input type="number" id="evStudentCount" min="1" max="200" placeholder="Gerçek katılımcı sayısı" />
               </div>
               <div>
                 <label class="field-label" for="evPreTest">Ön-Test Ortalaması (/100)</label>
-                <input type="number" id="evPreTest" min="0" max="100" value="44" />
+                <input type="number" id="evPreTest" min="0" max="100" placeholder="Ölçülen ortalama" />
               </div>
               <div>
                 <label class="field-label" for="evPostTest">Son-Test Ortalaması (/100)</label>
-                <input type="number" id="evPostTest" min="0" max="100" value="86" />
+                <input type="number" id="evPostTest" min="0" max="100" placeholder="Ölçülen ortalama" />
               </div>
               <div>
                 <label class="field-label" for="evSelfBuildPct">Kendi Başına Deney Kuran (%)</label>
-                <input type="number" id="evSelfBuildPct" min="0" max="100" value="88" />
+                <input type="number" id="evSelfBuildPct" min="0" max="100" placeholder="Ölçülen oran" />
               </div>
             </div>
             <label class="field-label" for="evTeacherFeedback">Fizik / Kimya / Biyoloji Öğretmeni Müfredat Doğrulama Görüşü</label>
-            <textarea id="evTeacherFeedback" rows="2">9. sınıf MEB fizik, kimya ve biyoloji kazanımlarıyla tam uyumludur; laboratuvar imkânı kısıtlı okullarda kavram yanılgılarını gidermede etkilidir.</textarea>
+            <textarea id="evTeacherFeedback" rows="2" placeholder="Gerçek öğretmen görüşünü ve değerlendirme tarihini girin."></textarea>
             <div id="fieldEvidenceSummary" class="callout-box" style="margin-top:8px;">
-              <strong>Kanıt Özeti:</strong> 26 öğrenci üzerinde uygulanan testte ortalama başarı <strong>44 → 86</strong> puanına yükselmiş, öğrencilerin <strong>%88'i</strong> deneyi tek başına kurabilmiştir.
+              <strong>Henüz saha kanıtı girilmedi.</strong> Yalnızca gerçekten uygulanmış testlerin ve alınmış öğretmen görüşlerinin verilerini girin. Simülasyon çıktıları saha araştırması yerine geçmez.
             </div>
           </div>
 
@@ -1378,7 +1368,6 @@
         </div>
       </section>
 
-      <!-- TAB 3: KID GUIDE & EASY PROJECT UPLOAD -->
       <section id="panelGuide" class="tab-panel">
         <div class="kid-hero">
           <h3 style="font-size:1.05rem;">🎒 İlkokul Keşif Rehberi: Depolar ve Borular Nasıl Çalışır?</h3>
@@ -1393,7 +1382,6 @@
         </div>
 
         <div class="studio-grid" style="grid-template-columns: 1fr 1fr;">
-          <!-- EASY WIZARD & TEXT TO DRAFT -->
           <div class="card">
             <div class="card-header">
               <span class="card-title">🪄 Kodsuz Proje Sihirbazı &amp; Cümleden Taslak</span>
@@ -1413,7 +1401,6 @@
             </div>
           </div>
 
-          <!-- DRAG & DROP FILE UPLOAD -->
           <div class="card">
             <div class="card-header">
               <span class="card-title">📂 Sürükle-Bırak Dosya Yükleme (.JSON / .CSV)</span>
@@ -1429,19 +1416,24 @@
               Henüz dosya yüklenmedi. İsterseniz yukarıdan örnek şablon indirip düzenleyebilirsiniz.
             </div>
             <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
-              <label class="field-label" for="pasteProjectDataInput">📋 Mobil Kolay Yükleme: JSON veya CSV Metnini Doğrudan Yapıştırın</label>
-              <textarea id="pasteProjectDataInput" rows="4" placeholder='{"title":"Örnek Proje","load":180,"efficiency":85,"maintenance":10,"days":60,"stocks":[...]}'></textarea>
+              <label class="field-label" for="naturalIdeaToJsonInput">🧠 Aklındaki Deney Fikrini Yaz → Otomatik JSON Üret</label>
+              <div style="display:grid; grid-template-columns: 1fr auto; gap:6px; margin-bottom:8px;">
+                <input type="text" id="naturalIdeaToJsonInput" placeholder="Örn: Güneş enerjili akıllı sera sulama ve yağmur suyu arıtma döngüsü, 4 depolu, 90 gün" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="generateJsonFromNaturalIdea()">✨ JSON Üret</button>
+              </div>
+              <label class="field-label" for="pasteProjectDataInput">📋 Üretilen veya Yapıştırılan JSON / CSV Metni</label>
+              <textarea id="pasteProjectDataInput" rows="5" placeholder='{"title":"Örnek Proje","load":180,"efficiency":85,"maintenance":10,"days":60,"stocks":[...]}'></textarea>
               <div class="btn-row">
-                <button type="button" class="btn btn-primary btn-sm" onclick="importPastedProjectData()">🚀 Yapıştırılan Veriyi Yükle</button>
-                <button type="button" class="btn btn-accent btn-sm" onclick="fillSamplePasteData()">🧪 Örnek Desalinasyon Verisi Doldur</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="importPastedProjectData()">🚀 JSON Verisini Simülasyona Yükle</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="copyGeneratedJsonText()">📋 JSON'u Kopyala</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="fillSamplePasteData()">🧪 Örnek Desalinasyon Verisi</button>
               </div>
             </div>
           </div>
         </div>
       </section>
-    </div><!-- END LAB 1 -->
+    </div>
 
-    <!-- ==================== LAB 2: PHYSICS INSPIRATION & DEDUCTION LAB ==================== -->
     <div id="labWorkspacePhysics" class="lab-workspace">
       <div class="kid-hero" style="border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.92));">
         <h3 style="font-size:1.05rem; color:#7dd3fc;">⚡ Fizik Laboratuvarı: Bilimsel Deneyler &amp; Geleneksel Fizik Atlası</h3>
@@ -1464,9 +1456,8 @@
         <div id="physicsAtlasButtons" class="atlas-chip-grid"></div>
         <div id="physicsAtlasDetail" class="atlas-detail-box"></div>
       </div>
-    </div><!-- END LAB 2 -->
+    </div>
 
-    <!-- ==================== LAB 3: CHEMISTRY INSPIRATION & DEDUCTION LAB ==================== -->
     <div id="labWorkspaceChemistry" class="lab-workspace">
       <div class="kid-hero" style="border-color: rgba(168, 85, 247, 0.5); background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(15, 23, 42, 0.92));">
         <h3 style="font-size:1.05rem; color:#d8b4fe;">🧪 Kimya Laboratuvarı: Döngüsel Kimya Deneyleri &amp; Gerçek Periyodik Tablo</h3>
@@ -1501,9 +1492,8 @@
         </div>
         <div id="atomDetailBox" class="atlas-detail-box"></div>
       </div>
-    </div><!-- END LAB 3 -->
+    </div>
 
-    <!-- ==================== LAB 4: BIOLOGY INSPIRATION & DEDUCTION LAB ==================== -->
     <div id="labWorkspaceBiology" class="lab-workspace">
       <div class="kid-hero" style="border-color: rgba(245, 158, 11, 0.5); background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));">
         <h3 style="font-size:1.05rem; color:#fde68a;">🧬 Biyoloji Laboratuvarı: Ekosistem Deneyleri &amp; Hücre / Canlılar Atlası</h3>
@@ -1526,7 +1516,7 @@
         <div id="biologyAtlasButtons" class="atlas-chip-grid"></div>
         <div id="biologyAtlasDetail" class="atlas-detail-box"></div>
       </div>
-    </div><!-- END LAB 4 -->
+    </div>
   </div>
 
   <div id="toastBar" class="toast-bar"></div>
@@ -1653,13 +1643,8 @@
       branches: [],
       experiments: [],
       historyStack: [],
-      fieldEvidence: {
-        studentCount: 26,
-        preTest: 44,
-        postTest: 86,
-        selfBuildPct: 88,
-        teacherNote: "9. sınıf MEB fizik, kimya ve biyoloji kazanımlarıyla tam uyumludur; laboratuvar imkânı kısıtlı okullarda kavram yanılgılarını gidermede etkilidir."
-      },
+      fieldEvidence: null,
+      importedSensorData: null,
       customExpStates: {},
       currentDay: 60,
       isPlaying: false,
@@ -1704,7 +1689,10 @@
         branches: state.branches,
         feedback: state.feedback,
         crisisEvent: state.crisisEvent,
-        climateRegion: state.climateRegion
+        climateRegion: state.climateRegion,
+        abMode: state.abMode,
+        experiments: state.experiments,
+        customExpStates: state.customExpStates
       }));
       if (state.historyStack.length > 15) state.historyStack.shift();
       updateUndoButtonState();
@@ -1718,6 +1706,9 @@
       state.feedback = prev.feedback || { recycle: true, valve: true };
       state.crisisEvent = prev.crisisEvent || "none";
       state.climateRegion = prev.climateRegion || "standard";
+      state.abMode = !!prev.abMode;
+      state.experiments = Array.isArray(prev.experiments) ? prev.experiments : state.experiments;
+      state.customExpStates = prev.customExpStates || state.customExpStates;
       updateUndoButtonState();
       syncControlsFromState();
       runFullSimulation();
@@ -1738,7 +1729,8 @@
           crisisEvent: state.crisisEvent,
           climateRegion: state.climateRegion,
           experiments: state.experiments,
-          fieldEvidence: state.fieldEvidence
+          fieldEvidence: state.fieldEvidence,
+          importedSensorData: state.importedSensorData
         }));
       } catch (e) {}
     }
@@ -1759,8 +1751,14 @@
         if (window.location.hash && window.location.hash.startsWith("#project=")) {
           const encoded = decodeURIComponent(window.location.hash.slice(9));
           const parsed = JSON.parse(encoded);
-          if (parsed && Array.isArray(parsed.stocks) && parsed.stocks.length >= 2) {
-            state.model = parsed;
+          if (parsed && (Array.isArray(parsed.stocks) || (parsed.model && Array.isArray(parsed.model.stocks)))) {
+            state.model = validateAndNormalizeModel(parsed.model || parsed);
+            if (parsed.model) {
+              state.branches = Array.isArray(parsed.branches) ? parsed.branches : [];
+              state.feedback = parsed.feedback || { recycle: true, valve: true };
+              state.crisisEvent = parsed.crisisEvent || "none";
+              state.climateRegion = CLIMATE_PROFILES[parsed.climateRegion] ? parsed.climateRegion : "standard";
+            }
             return "shared";
           }
         }
@@ -1768,13 +1766,14 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.model && Array.isArray(parsed.model.stocks)) {
-            state.model = parsed.model;
-            state.branches = parsed.branches || [];
+            state.model = validateAndNormalizeModel(parsed.model);
+            state.branches = Array.isArray(parsed.branches) ? parsed.branches.filter(b => Number.isInteger(b.from) && Number.isInteger(b.to) && b.from >= 0 && b.to >= 0 && b.from < state.model.stocks.length && b.to < state.model.stocks.length && b.from !== b.to && Number.isFinite(Number(b.ratio)) && Number(b.ratio) > 0 && Number(b.ratio) <= 0.5).map(b => ({ from: b.from, to: b.to, ratio: Number(b.ratio) })) : [];
             state.feedback = parsed.feedback || { recycle: true, valve: true };
             state.crisisEvent = parsed.crisisEvent || "none";
             state.climateRegion = parsed.climateRegion || "standard";
-            state.experiments = parsed.experiments || [];
-            if (parsed.fieldEvidence) state.fieldEvidence = parsed.fieldEvidence;
+            state.experiments = Array.isArray(parsed.experiments) ? parsed.experiments : [];
+            if (parsed.fieldEvidence?.userEntered === true) state.fieldEvidence = parsed.fieldEvidence;
+            state.importedSensorData = parsed.importedSensorData || null;
             return "local";
           }
         }
@@ -1784,13 +1783,23 @@
 
     function copyShareableUrl() {
       try {
-        const hash = "#project=" + encodeURIComponent(JSON.stringify(state.model));
+        const payload = {
+          schemaVersion: 2,
+          model: state.model,
+          branches: state.branches,
+          feedback: state.feedback,
+          crisisEvent: state.crisisEvent,
+          climateRegion: state.climateRegion
+        };
+        const hash = "#project=" + encodeURIComponent(JSON.stringify(payload));
         const url = window.location.origin + window.location.pathname + hash;
         window.history.replaceState(null, "", hash);
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url);
+          navigator.clipboard.writeText(url).then(() => showToast("🔗 Tam proje ayarlarıyla paylaşım bağlantısı kopyalandı."))
+            .catch(() => showToast("🔗 Bağlantı adres çubuğuna eklendi; adresi elle kopyalayabilirsiniz."));
+        } else {
+          showToast("🔗 Bağlantı adres çubuğuna eklendi; adresi elle kopyalayabilirsiniz.");
         }
-        showToast("🔗 Paylaşılabilir proje bağlantısı panoya kopyalandı!");
       } catch (e) {
         showToast("🔗 Proje bağlantısı adres çubuğuna işlendi.");
       }
@@ -2674,23 +2683,134 @@
     }
 
     function saveFieldEvidenceAndRefresh() {
-      const count = Math.max(1, Number(document.getElementById("evStudentCount")?.value) || 26);
-      const pre = Math.max(0, Math.min(100, Number(document.getElementById("evPreTest")?.value) || 44));
-      const post = Math.max(0, Math.min(100, Number(document.getElementById("evPostTest")?.value) || 86));
-      const selfPct = Math.max(0, Math.min(100, Number(document.getElementById("evSelfBuildPct")?.value) || 88));
+      const read = id => {
+        const el = document.getElementById(id);
+        if (!el || el.value.trim() === "") return null;
+        const n = Number(el.value);
+        return Number.isFinite(n) ? n : null;
+      };
+      const count = read("evStudentCount"), pre = read("evPreTest"), post = read("evPostTest"), selfPct = read("evSelfBuildPct");
       const teacher = (document.getElementById("evTeacherFeedback")?.value || "").trim();
-      state.fieldEvidence = { studentCount: count, preTest: pre, postTest: post, selfBuildPct: selfPct, teacherNote: teacher };
+      if ([count, pre, post, selfPct].every(v => v === null) && !teacher) {
+        state.fieldEvidence = null;
+        saveStateToStorage();
+        const sumBox = document.getElementById("fieldEvidenceSummary");
+        if (sumBox) sumBox.textContent = "Henüz saha kanıtı girilmedi. Simülasyon sonuçları saha araştırması yerine geçmez.";
+        if (state.lastSim) refreshScientificReport(state.lastSim);
+        showToast("Saha kanıtı alanı boş bırakıldı; raporda deneysel kanıt iddiası gösterilmeyecek.");
+        return;
+      }
+      if (count === null || !Number.isInteger(count) || count < 1 || count > 200 || pre === null || post === null || selfPct === null || [pre, post, selfPct].some(v => v < 0 || v > 100)) {
+        showToast("⚠️ Katılımcı sayısı tam sayı; test ortalamaları ve bağımsız kurulum oranı 0–100 arasında olmalıdır.");
+        return;
+      }
+      state.fieldEvidence = {
+        studentCount: count,
+        preTest: pre,
+        postTest: post,
+        selfBuildPct: selfPct,
+        teacherNote: teacher,
+        userEntered: true,
+        evidenceType: "Kullanıcı tarafından girilen; bağımsız doğrulanmamış saha verisi"
+      };
       const sumBox = document.getElementById("fieldEvidenceSummary");
       if (sumBox) {
-        sumBox.innerHTML = `<strong>Kanıt Özeti (2204-A Raporuna İşlendi):</strong> ${count} öğrenci üzerinde uygulanan testte ortalama başarı <strong>${pre} → ${post}</strong> (+${post - pre} puan) yükselmiş, öğrencilerin <strong>%${selfPct}'i</strong> deneyi tek başına kurabilmiştir. <em>Öğretmen Görüşü:</em> "${escapeHtml(teacher)}"`;
+        sumBox.innerHTML = `<strong>Kullanıcı tarafından girilen saha verisi (bağımsız doğrulanmamıştır):</strong> ${count} katılımcı; ön test ${pre}, son test ${post}, fark ${post - pre} puan; bağımsız kurulum %${selfPct}. <em>Öğretmen görüşü:</em> ${escapeHtml(teacher || "Girilmedi.")}`;
       }
       saveStateToStorage();
       if (state.lastSim) refreshScientificReport(state.lastSim);
-      showToast("📊 2204-A öğrenci testi ve öğretmen görüşü rapora işlendi!");
+      showToast("Saha verileri kaydedildi; raporda kullanıcı beyanı olarak işaretlendi.");
+    }
+
+    function validateAndNormalizeModel(input) {
+      if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Model bir JSON nesnesi olmalıdır.");
+      if (!Array.isArray(input.stocks) || input.stocks.length < 2 || input.stocks.length > 6) throw new Error("Model 2 ile 6 arasında depo içermelidir.");
+      const numberIn = (value, label, min, max) => {
+        const n = Number(value);
+        if (!Number.isFinite(n) || n < min || n > max) throw new Error(`${label} ${min}–${max} aralığında sayısal olmalıdır.`);
+        return n;
+      };
+      const stocks = input.stocks.map((stock, i) => {
+        if (!stock || typeof stock !== "object") throw new Error(`${i + 1}. depo bilgisi geçersiz.`);
+        const capacity = numberIn(stock.capacity, `${i + 1}. depo kapasitesi`, 1, 1000000000);
+        const initial = numberIn(stock.initial, `${i + 1}. depo başlangıç seviyesi`, 0, capacity);
+        const rate = numberIn(stock.rate, `${i + 1}. depo akış oranı`, 0.001, 0.95);
+        const name = String(stock.name || `Depo ${i + 1}`).trim().slice(0, 80);
+        const unit = String(stock.unit || "birim").trim().slice(0, 16);
+        if (!name) throw new Error(`${i + 1}. depo adı boş olamaz.`);
+        return { name, capacity, initial, rate, unit };
+      });
+      const load = numberIn(input.load, "Günlük giriş yükü", 0, 1000000000);
+      const efficiency = numberIn(input.efficiency, "Verimlilik", 1, 100);
+      const maintenance = numberIn(input.maintenance, "Bakım aralığı", 1, 365);
+      const days = numberIn(input.days, "Simülasyon süresi", 1, 180);
+      return {
+        ...input,
+        title: String(input.title || "İsimsiz Proje").trim().slice(0, 120),
+        description: String(input.description || "").trim().slice(0, 1000),
+        load, efficiency, maintenance, days, stocks
+      };
+    }
+
+    function parseCsvRows(raw) {
+      const firstLine = raw.split(/\r?\n/, 1)[0] || "";
+      const delimiter = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ";" : ",";
+      const rows = [];
+      let row = [], cell = "", quoted = false;
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i];
+        if (ch === '"' && quoted && raw[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = !quoted;
+        else if (ch === delimiter && !quoted) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !quoted) {
+          if (ch === "\r" && raw[i + 1] === "\n") i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== "")) rows.push(row);
+          row = []; cell = "";
+        } else cell += ch;
+      }
+      row.push(cell.trim());
+      if (row.some(v => v !== "")) rows.push(row);
+      if (quoted) throw new Error("CSV dosyasında kapatılmamış tırnak var.");
+      if (rows.length < 2) throw new Error("CSV en az bir başlık ve bir veri satırı içermelidir.");
+      const headers = rows[0].map(h => h.toLocaleLowerCase("tr-TR").replace(/\s+/g, "").replace(/[ıİ]/g, "i"));
+      if (new Set(headers).size !== headers.length) throw new Error("CSV başlıkları benzersiz olmalıdır.");
+      const data = rows.slice(1).map((r, ri) => {
+        if (r.length !== headers.length) throw new Error(`${ri + 2}. satırda sütun sayısı başlıklarla eşleşmiyor.`);
+        return r.map((v, ci) => {
+          const n = Number(v.replace(",", "."));
+          if (!Number.isFinite(n)) throw new Error(`${ri + 2}. satır, ${headers[ci]} sütununda sayısal olmayan değer var.`);
+          return n;
+        });
+      });
+      return { headers, data };
+    }
+
+    function applyCsvSensorData(raw) {
+      const parsed = parseCsvRows(raw);
+      const model = cloneData(state.model);
+      const depotColumns = model.stocks.map((stock, i) => {
+        const byDefault = parsed.headers.indexOf(`depo${i + 1}`);
+        if (byDefault >= 0) return byDefault;
+        const byName = parsed.headers.indexOf(stock.name.toLocaleLowerCase("tr-TR").replace(/\s+/g, ""));
+        return byName;
+      });
+      const usable = depotColumns.map((col, i) => ({ col, i })).filter(x => x.col >= 0);
+      if (usable.length < 2) throw new Error("CSV'de en az iki depo sütunu bulunmalı. Başlıkları depo1, depo2... veya depo adlarıyla eşleştirin.");
+      const last = parsed.data[parsed.data.length - 1];
+      usable.forEach(({ col, i }) => {
+        const value = last[col];
+        if (value < 0 || value > model.stocks[i].capacity) throw new Error(`${model.stocks[i].name} ölçümü 0 ile kapasite arasında olmalıdır.`);
+        model.stocks[i].initial = value;
+      });
+      const normalizedModel = validateAndNormalizeModel(model);
+      const metadata = { rowCount: parsed.data.length, columns: usable.map(x => parsed.headers[x.col]), importedAt: new Date().toISOString() };
+      return { model: normalizedModel, metadata };
     }
 
     function simulateScenario(modelCfg, options = {}) {
-      const days = Math.max(10, Math.min(180, Number(modelCfg.days) || 60));
+      modelCfg = validateAndNormalizeModel(modelCfg);
+      const days = Math.max(1, Math.min(180, Number(modelCfg.days)));
       const stocks = modelCfg.stocks.map(s => ({ ...s }));
       const n = stocks.length;
       const levels = stocks.map(s => Math.max(0, Math.min(s.capacity, Number(s.initial) || 0)));
@@ -2715,7 +2835,11 @@
       const maintDays = Math.max(2, Number(modelCfg.maintenance) || 12);
       const crisis = options.crisisEvent || "none";
       const climate = CLIMATE_PROFILES[options.climateRegion || "standard"] || CLIMATE_PROFILES.standard;
-      const branches = Array.isArray(options.branches) ? options.branches : [];
+      const branches = (Array.isArray(options.branches) ? options.branches : []).filter(br =>
+        br && Number.isInteger(br.from) && Number.isInteger(br.to) &&
+        br.from >= 0 && br.to >= 0 && br.from < n && br.to < n && br.from !== br.to &&
+        Number.isFinite(Number(br.ratio)) && Number(br.ratio) > 0 && Number(br.ratio) <= 0.5
+      );
 
       for (let d = 1; d <= days; d++) {
         const prevLevels = levels.slice();
@@ -2756,13 +2880,11 @@
           note += " · 🛑 Vana freni devrede";
         }
 
-        const recycleAdd = options.feedback?.recycle ? Math.min(levels[n - 1] * 0.25, levels[n - 1] * 0.035) : 0;
-        if (recycleAdd > 0) {
-          levels[n - 1] = Math.max(0, levels[n - 1] - recycleAdd);
-        }
-        const effectiveInflow = Math.max(0, (Number(modelCfg.load) || 150) * loadFactor + recycleAdd);
-
+        const recycleAdd = options.feedback?.recycle ? levels[n - 1] * 0.25 : 0;
+        if (recycleAdd > 0) levels[n - 1] -= recycleAdd;
+        const effectiveInflow = Math.max(0, Number(modelCfg.load) * loadFactor);
         levels[0] += effectiveInflow;
+        levels[0] += recycleAdd;
         totalInflow += effectiveInflow;
 
         for (let i = 0; i < n; i++) {
@@ -2783,7 +2905,7 @@
 
         branches.forEach(br => {
           if (br.from >= 0 && br.from < n && br.to >= 0 && br.to < n && br.from !== br.to) {
-            const transfer = levels[br.from] * (br.ratio || 0.12);
+            const transfer = levels[br.from] * Number(br.ratio);
             levels[br.from] -= transfer;
             levels[br.to] += transfer;
           }
@@ -2801,7 +2923,7 @@
         if (dayOverflow > 0.5) {
           totalOverflow += dayOverflow;
           overflowDays++;
-          note += ` · 🚨 Taşma: ${Math.round(dayOverflow)} br`;
+          note += ` · 🚨 Taşma: ${Math.round(dayOverflow)} model birimi`;
         }
 
         history.push(levels.slice());
@@ -2858,7 +2980,7 @@
         branches: state.branches
       });
       state.lastSim = activeSim;
-      state.currentDay = Math.min(state.currentDay, activeSim.days);
+      state.currentDay = Math.max(0, Math.min(state.currentDay, activeSim.days));
 
       let baselineSim = null;
       if (state.abMode) {
@@ -2897,10 +3019,10 @@
       }
 
       document.getElementById("kpiOverflowDays").textContent = `${sim.overflowDays} gün`;
-      document.getElementById("kpiOverflowSub").textContent = sim.overflowDays === 0 ? "Sıfır taşma başarısı" : `Toplam ${sim.totalOverflow} br taşma`;
+      document.getElementById("kpiOverflowSub").textContent = sim.overflowDays === 0 ? "Sıfır taşma başarısı" : `Toplam ${sim.totalOverflow} model birimi taşma`;
       document.getElementById("kpiClogPct").textContent = `%${sim.avgClogPct}`;
       document.getElementById("kpiClogSub").textContent = `Bakım: her ${state.model.maintenance} günde`;
-      document.getElementById("kpiNetOutput").textContent = `${sim.totalNetOutput} br`;
+      document.getElementById("kpiNetOutput").textContent = `${sim.totalNetOutput} model birimi`;
       document.getElementById("kpiOutputSub").textContent = `Dayanıklılık: ${sim.resilienceIndex}/100`;
 
       const bnBadge = document.getElementById("bottleneckBadge");
@@ -2923,9 +3045,9 @@
       const waterM3 = Math.round((annualUnits * 0.85) / 1000 * 10) / 10;
       const paybackMonths = Math.max(8, Math.round(38 - sim.healthScore * 0.22));
 
-      document.getElementById("impactCo2Text").textContent = `Yıllık ~${co2Kg} kg CO₂e karbon tutulumu / emisyon önleme`;
-      document.getElementById("impactWaterText").textContent = `Yıllık ~${waterM3} m³ (ton) temiz kaynak geri kazanımı`;
-      document.getElementById("impactRoiText").textContent = `Tahmini kurulum geri dönüş süresi: ~${paybackMonths} ay`;
+      document.getElementById("impactCo2Text").textContent = `Varsayımsal katsayıyla yıllık ~${co2Kg} kg CO₂e eşdeğeri (ölçüm değildir)`;
+      document.getElementById("impactWaterText").textContent = `Varsayımsal katsayıyla yıllık ~${waterM3} m³ (saha ölçümü değildir)`;
+      document.getElementById("impactRoiText").textContent = `Basitleştirilmiş gösterge: ~${paybackMonths} ay (gerçek amortisman hesabı değildir)`;
 
       const tl = document.getElementById("timelineSlider");
       if (tl) {
@@ -2957,7 +3079,6 @@
         centers.push({ x, y: startY, cx: x + boxW / 2, cy: startY + boxH / 2 });
       }
 
-      // Draw connecting pipes
       for (let i = 0; i < n - 1; i++) {
         const x1 = centers[i].x + boxW;
         const x2 = centers[i + 1].x;
@@ -2978,7 +3099,6 @@
         ctx.fill();
       }
 
-      // Recycle feedback arc
       if (state.feedback.recycle && n >= 2) {
         const first = centers[0];
         const last = centers[n - 1];
@@ -2996,7 +3116,6 @@
         ctx.fillText("♻ %25 Geri Kazanım Döngüsü", (first.cx + last.cx) / 2, H - 12);
       }
 
-      // Draw stock tanks
       for (let i = 0; i < n; i++) {
         const st = sim.stocks[i];
         const lv = levels[i] || 0;
@@ -3044,7 +3163,6 @@
       const plotH = H - padT - padB;
       const maxCap = Math.max(...sim.stocks.map(s => s.capacity), 100);
 
-      // Grid lines
       ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
       ctx.lineWidth = 1;
       for (let g = 0; g <= 4; g++) {
@@ -3060,7 +3178,6 @@
         ctx.fillText(Math.round(maxCap * (1 - g / 4)), padL - 6, y + 3);
       }
 
-      // Baseline dashed curve if A/B mode
       if (baseSim) {
         ctx.strokeStyle = "rgba(148, 163, 184, 0.65)";
         ctx.lineWidth = 2;
@@ -3076,7 +3193,6 @@
         ctx.setLineDash([]);
       }
 
-      // Stock lines
       sim.stocks.forEach((st, i) => {
         const color = STOCK_COLORS[i % STOCK_COLORS.length];
         ctx.strokeStyle = color;
@@ -3091,7 +3207,6 @@
         ctx.stroke();
       });
 
-      // Vertical day cursor
       const curX = padL + (dayIdx / sim.days) * plotW;
       ctx.strokeStyle = "#facc15";
       ctx.lineWidth = 1.6;
@@ -3100,7 +3215,6 @@
       ctx.lineTo(curX, padT + plotH);
       ctx.stroke();
 
-      // Legend
       let lx = padL;
       sim.stocks.forEach((st, i) => {
         if (lx > W - 90) return;
@@ -3293,6 +3407,17 @@
     }
 
     function updateStockField(idx, field, val) {
+      if (!state.model.stocks[idx]) return;
+      const numericFields = ["capacity", "initial", "rate"];
+      if (numericFields.includes(field)) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) { showToast("Geçerli bir sayı girin."); renderStockEditor(); return; }
+        val = n;
+        if (field === "capacity" && n <= 0) { showToast("Kapasite sıfırdan büyük olmalıdır."); renderStockEditor(); return; }
+        if (field === "rate" && (n <= 0 || n > 0.95)) { showToast("Akış oranı 0 ile 0,95 arasında olmalıdır."); renderStockEditor(); return; }
+        if (field === "initial" && (n < 0 || n > state.model.stocks[idx].capacity)) { showToast("Başlangıç seviyesi kapasiteyi aşamaz."); renderStockEditor(); return; }
+        if (field === "capacity" && n < state.model.stocks[idx].initial) { showToast("Kapasite mevcut başlangıç seviyesinden düşük olamaz."); renderStockEditor(); return; }
+      }
       pushHistorySnapshot();
       state.model.stocks[idx][field] = val;
       runFullSimulation();
@@ -3322,10 +3447,15 @@
     function addBranchLink() {
       const from = Number(document.getElementById("branchFromSelect").value);
       const to = Number(document.getElementById("branchToSelect").value);
-      if (from === to) {
-        showToast("Kaynak ve hedef depo farklı olmalıdır.");
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < 0 || from >= state.model.stocks.length || to >= state.model.stocks.length || from === to) {
+        showToast("Kaynak ve hedef depo geçerli ve farklı olmalıdır.");
         return;
       }
+      if (state.branches.some(b => b.from === from && b.to === to)) {
+        showToast("Bu bağlantı zaten eklenmiş.");
+        return;
+      }
+      if (state.branches.length >= 12) { showToast("En fazla 12 paralel bağlantı eklenebilir."); return; }
       pushHistorySnapshot();
       state.branches.push({ from, to, ratio: 0.14 });
       renderStockEditor();
@@ -3473,19 +3603,19 @@
       const ev = state.fieldEvidence;
       const el = document.getElementById("reportSummaryContent");
       if (!el) return;
+      const evidenceRow = ev
+        ? `<tr><td>Kullanıcı tarafından girilen saha verisi</td><td><strong>${ev.studentCount} kişi; ${ev.preTest} → ${ev.postTest}; %${ev.selfBuildPct}</strong></td><td>Bağımsız doğrulanmamış kullanıcı beyanı; ham veri ve onam kayıtları ayrıca sunulmalıdır.</td></tr>`
+        : `<tr><td>Saha testi</td><td><strong>Veri girilmedi</strong></td><td>Bu rapor simülasyon çıktısı içerir; öğrenci saha testi yapıldığı iddia edilmez.</td></tr>`;
       el.innerHTML = `
-        <h3 style="font-size:1.05rem; color:#34d399; margin-bottom:6px;">${escapeHtml(state.model.title)} — Deneysel Bulgular</h3>
+        <h3 style="font-size:1.05rem; color:#34d399; margin-bottom:6px;">${escapeHtml(state.model.title)} — Simülasyon Sonuçları</h3>
         <p style="color:#cbd5e1; margin-bottom:10px;">${escapeHtml(state.model.description || "")}</p>
-        <table class="report-table">
-          <thead><tr><th>Metrik</th><th>Değer</th><th>Bilimsel Yorum</th></tr></thead>
-          <tbody>
-            <tr><td>Sistem Sağlık Skoru</td><td><strong>${sim.healthScore} / 100</strong></td><td>Kapalı döngü kararlılık ve taşma direnci ölçütü</td></tr>
-            <tr><td>Toplam Taşma Günü</td><td><strong>${sim.overflowDays} / ${sim.days} gün</strong></td><td>Kapasite ve geri besleme dengesi göstergesi</td></tr>
-            <tr><td>Net Faydalı Çıktı</td><td><strong>${sim.totalNetOutput} birim</strong></td><td>Toplam dönüşüm verimi (%${state.model.efficiency})</td></tr>
-            <tr><td>2204-A Öğrenci Saha Testi</td><td><strong>${ev.preTest} → ${ev.postTest} (+${ev.postTest - ev.preTest} puan)</strong></td><td>${ev.studentCount} öğrenci; %${ev.selfBuildPct} kendi başına deney kurulumu</td></tr>
-          </tbody>
-        </table>
-      `;
+        <p style="color:#fbbf24;font-size:.82rem;">Bu sonuçlar model varsayımlarına dayalıdır; gerçek deney veya saha ölçümü olarak yorumlanmamalıdır.</p>
+        <table class="report-table"><thead><tr><th>Metrik</th><th>Değer</th><th>Yorum / Sınır</th></tr></thead><tbody>
+          <tr><td>Model sağlık göstergesi</td><td><strong>${sim.healthScore} / 100</strong></td><td>Bu uygulamanın tanımladığı özel puandır; standart/sertifikalı ölçüt değildir.</td></tr>
+          <tr><td>Toplam taşma günü</td><td><strong>${sim.overflowDays} / ${sim.days} gün</strong></td><td>Model kapasitesi ve akış varsayımlarına bağlıdır.</td></tr>
+          <tr><td>Net faydalı çıktı</td><td><strong>${sim.totalNetOutput} model birimi</strong></td><td>Gerçek birime çevirmek için her hattın fiziksel boyutları ve dönüşüm katsayıları gerekir.</td></tr>
+          ${evidenceRow}
+        </tbody></table>`;
     }
 
     function generateAiJuryQuestions() {
@@ -3493,11 +3623,11 @@
       if (!sim) return;
       document.getElementById("aiJuryQaContainer").innerHTML = `
         <div style="margin-bottom:8px;"><strong>❓ Jüri Sorusu 1:</strong> Modelinizde ani sağanak veya filtre arızası yaşandığında taşmayı nasıl önlüyorsunuz?<br/>
-        <span style="color:#6ee7b7;"><strong>✅ Cevap:</strong> Otomatik taşma vana freni 1. depo doluluğu %80'i geçtiğinde giriş debisini %38 kısarak sisteme tampon süre kazandırır; simülasyonda taşma gününü ${sim.overflowDays} günde tutar.</span></div>
+        <span style="color:#6ee7b7;"><strong>✅ Cevap:</strong> Modelde ilk deponun seviyesi kapasitesinin %80'ini geçtiğinde o depodan sonraki aşamaya aktarım hızı %38 azaltılır. Bu, gerçek bir vana performans testi değil, simülasyon varsayımıdır. Bu senaryoda model ${sim.overflowDays} taşma günü hesaplamıştır.</span></div>
         <div style="margin-bottom:8px;"><strong>❓ Jüri Sorusu 2:</strong> Simülasyonunuz gerçek laboratuvar deneyinin yerini tamamen tutar mı, sınırları nelerdir?<br/>
-        <span style="color:#6ee7b7;"><strong>✅ Cevap:</strong> Hayır; sanal laboratuvar ön-tasarım ve kavram yanılgısı giderme aracıdır. Her deney kartında kullandığımız formüller, ideal gaz/laminer akış varsayımları ve kimyasal güvenlik sınırları açıkça raporlanmıştır.</span></div>
+        <span style="color:#6ee7b7;"><strong>✅ Cevap:</strong> Hayır. Sanal laboratuvar kavramsal keşif ve ön tasarım içindir. Deney kartlarındaki eğriler şu an temsili öğretici modellerdir; gerçek deney ölçümü, doğrulanmış fiziksel denklem seti veya güvenlik değerlendirmesi olarak kabul edilmemelidir.</span></div>
         <div><strong>❓ Jüri Sorusu 3:</strong> Öğrenciler üzerinde sahada etkisini ölçtünüz mü?<br/>
-        <span style="color:#6ee7b7;"><strong>✅ Cevap:</strong> Evet; ${state.fieldEvidence.studentCount} öğrenciyle yapılan ön-test/son-testte başarı ${state.fieldEvidence.preTest} puandan ${state.fieldEvidence.postTest} puana çıkmış, öğrencilerin %${state.fieldEvidence.selfBuildPct}'i deneyi tek başına kurabilmiştir.</span></div>
+        <span style="color:#6ee7b7;"><strong>✅ Cevap:</strong> ${state.fieldEvidence ? `Kullanıcı tarafından ${state.fieldEvidence.studentCount} katılımcı için girilmiş veri bulunmaktadır (${state.fieldEvidence.preTest} → ${state.fieldEvidence.postTest}; %${state.fieldEvidence.selfBuildPct}). Bu veri bağımsız doğrulanmamıştır ve ham kayıtlarla desteklenmelidir.` : "Henüz saha testi verisi girilmedi. Bu nedenle öğrenciler üzerinde etki ölçüldüğü iddia edilmemektedir."}</span></div>
       `;
     }
 
@@ -3510,16 +3640,17 @@
         document.getElementById("posterTitle").textContent = state.model.title;
         document.getElementById("posterSubtitle").textContent = "Çok Disiplinli Sanal Bilim & Simülasyon Stüdyosu — TÜBİTAK 2204-A Proje Posteri";
         document.getElementById("posterHypothesis").textContent = "Maddi imkânsızlıklar nedeniyle kurulamayan fizik, kimya ve biyoloji deneyleri; değişken kontrollü kapalı döngü simülasyonlarla öğrenildiğinde kavramsal başarı anlamlı düzeyde artar.";
-        document.getElementById("posterMethod").textContent = `${state.model.stocks.length} stoklu dinamik fark denklemleri, MEB 9. sınıf kazanım eşleştirmesi ve ${state.fieldEvidence.studentCount} öğrencilik ön-test/son-test uygulaması.`;
-        document.getElementById("posterFindings").textContent = `Sistem sağlık skoru ${state.lastSim.healthScore}/100, öğrenci başarı artışı ${state.fieldEvidence.preTest} → ${state.fieldEvidence.postTest} puan (%${state.fieldEvidence.selfBuildPct} bağımsız kurulum).`;
-        document.getElementById("posterImpact").textContent = "Okul başına binlerce liralık laboratuvar ekipmanı tasarrufu sağlarken eski telefonlarda bile çevrimdışı çalışarak fırsat eşitliği sunar.";
+        document.getElementById("posterMethod").textContent = `${state.model.stocks.length} depolu, varsayımlara dayalı sistem dinamiği simülasyonu. Model varsayımları ve sınırları raporda ayrıca belirtilmelidir.`;
+        document.getElementById("posterFindings").textContent = `Simülasyon göstergesi ${state.lastSim.healthScore}/100; taşma ${state.lastSim.overflowDays}/${state.lastSim.days} gün. Bu değerler saha ölçümü değildir.`;
+        document.getElementById("posterImpact").textContent = "Gerçek çevresel ve ekonomik etki için saha ölçümü, yaşam döngüsü analizi ve maliyet verileri gereklidir.";
       }
     }
 
     function exportMarkdownReport() {
       const sim = state.lastSim;
       if (!sim) return;
-      const md = `# ${state.model.title}\n\n- **Sistem Sağlık Skoru:** ${sim.healthScore}/100\n- **Taşma Günü:** ${sim.overflowDays} gün\n- **Net Faydalı Çıktı:** ${sim.totalNetOutput} birim\n- **2204-A Saha Kanıtı:** ${state.fieldEvidence.studentCount} öğrenci (${state.fieldEvidence.preTest} -> ${state.fieldEvidence.postTest} puan, %${state.fieldEvidence.selfBuildPct} bağımsız kurulum)\n`;
+      const evLine = state.fieldEvidence ? `- **Kullanıcı tarafından girilen saha verisi (bağımsız doğrulanmamış):** ${state.fieldEvidence.studentCount} kişi; ${state.fieldEvidence.preTest} -> ${state.fieldEvidence.postTest} puan; %${state.fieldEvidence.selfBuildPct} bağımsız kurulum\n` : "- **Saha kanıtı:** Veri girilmedi; saha testi yapıldığı iddia edilmemektedir.\n";
+      const md = `# ${state.model.title}\n\n> Bu rapordaki sonuçlar model varsayımlarına dayalı simülasyondur; gerçek deneysel ölçüm değildir.\n\n- **Model sağlık göstergesi:** ${sim.healthScore}/100 (uygulamaya özel puan)\n- **Taşma günü:** ${sim.overflowDays} / ${sim.days} gün\n- **Net çıktı:** ${sim.totalNetOutput} model birimi\n${evLine}`;
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -3537,7 +3668,7 @@
       const sim = state.lastSim || { healthScore: 88, overflowDays: 0 };
       const el = document.getElementById("pitchTeleprompterText");
       if (el) {
-        el.textContent = `Sayın jüri üyeleri, projemiz olan "${state.model.title}", laboratuvar imkânı kısıtlı okullardaki öğrencilerin fizik, kimya, biyoloji ve sistem dinamiği deneylerini kendi başlarına kurabilmeleri için geliştirildi. Yaptığımız simülasyonda sistem sağlık skorumuz ${sim.healthScore}/100 ve taşma süremiz ${sim.overflowDays} gündür. Ayrıca ${state.fieldEvidence.studentCount} öğrenciyle yaptığımız saha testinde başarı ortalaması ${state.fieldEvidence.preTest}'ten ${state.fieldEvidence.postTest} puana yükselmiş, öğrencilerin %${state.fieldEvidence.selfBuildPct}'i deneyi tek başına kurabilmiştir.`;
+        el.textContent = `Sayın jüri üyeleri, projemiz olan "${state.model.title}", laboratuvar imkânı kısıtlı okullardaki öğrencilerin fizik, kimya, biyoloji ve sistem dinamiği deneylerini kendi başlarına kurabilmeleri için geliştirildi. Yaptığımız simülasyonda sistem sağlık skorumuz ${sim.healthScore}/100 ve taşma süremiz ${sim.overflowDays} gündür. Saha testi verisi ${state.fieldEvidence ? "kullanıcı tarafından girilmiştir ve bağımsız doğrulanmalıdır" : "henüz girilmemiştir"}. Simülasyon çıktıları gerçek saha ölçümü değildir.`;
       }
     }
 
@@ -3664,228 +3795,199 @@
 
     function processRawImportText(raw) {
       const fb = document.getElementById("uploadValidationFeedback");
-      if (!raw) {
-        if (fb) fb.textContent = "⚠️ Lütfen önce metin kutusuna JSON veya CSV verisi yapıştırın.";
-        return;
-      }
+      const fail = message => { if (fb) fb.textContent = `⚠️ ${message}`; showToast(`⚠️ ${message}`); };
+      if (!raw || !raw.trim()) return fail("Lütfen JSON modeli veya CSV sensör verisi girin.");
       try {
-        if (raw.startsWith("{")) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.stocks) && parsed.stocks.length >= 2) {
-            pushHistorySnapshot();
-            state.model = parsed;
-            switchTab("studio");
-            syncControlsFromState();
-            runFullSimulation();
-            if (fb) fb.textContent = `✅ "${parsed.title || "Model"}" başarıyla doğrulandı ve simülasyona yüklendi!`;
-            showToast("🚀 Proje başarıyla yüklendi!");
-            return;
-          }
+        const text = raw.replace(/^\uFEFF/, "").trim();
+        if (text.startsWith("{") || text.startsWith("[")) {
+          const parsed = JSON.parse(text);
+          const modelInput = Array.isArray(parsed) ? { ...state.model, stocks: parsed } : parsed;
+          const normalized = validateAndNormalizeModel(modelInput);
+          pushHistorySnapshot();
+          state.model = normalized;
+          state.importedSensorData = null;
+          switchTab("studio");
+          syncControlsFromState();
+          runFullSimulation();
+          if (fb) fb.textContent = `✅ ${escapeHtml(normalized.title)} modeli doğrulandı ve yüklendi.`;
+          showToast("Proje doğrulandı ve simülasyona yüklendi.");
+          return;
         }
-        const lines = raw.split(/\r?\n/).filter(Boolean);
-        if (lines.length >= 2) {
-          if (fb) fb.textContent = `✅ CSV verisi okundu (${lines.length - 1} zaman adımı doğrulandı).`;
-          showToast("📂 CSV verisi başarıyla içe aktarıldı.");
-        } else {
-          if (fb) fb.textContent = "⚠️ Geçerli bir JSON modeli veya en az 2 satırlık CSV verisi girin.";
-        }
+        const result = applyCsvSensorData(text);
+        pushHistorySnapshot();
+        state.model = result.model;
+        state.importedSensorData = result.metadata;
+        syncControlsFromState();
+        runFullSimulation();
+        if (fb) fb.textContent = `✅ ${result.metadata.rowCount} CSV ölçüm satırı okundu. Son satırdaki ${result.metadata.columns.join(", ")} değerleri başlangıç depo seviyelerine uygulandı. Geçmiş satırlar simülasyon zaman serisi olarak saklanmaz.`;
+        showToast("CSV ölçümleri doğrulandı; son ölçüm simülasyon başlangıcına uygulandı.");
       } catch (e) {
-        if (fb) fb.textContent = "⚠️ Metin biçimi tanınamadı. Lütfen geçerli bir JSON veya CSV verisi yapıştırın.";
+        if (fb) fb.textContent = `⚠️ İçe aktarma başarısız: ${e.message || "Veri biçimi geçersiz."}`;
       }
     }
 
-    function importPastedProjectData() {
-      const txt = (document.getElementById("pasteProjectDataInput")?.value || "").trim();
-      processRawImportText(txt);
+    function generateJsonFromNaturalIdea() {
+      const prompt = (document.getElementById("naturalIdeaToJsonInput")?.value || "").trim();
+      if (!prompt) { showToast("⚠️ Lütfen önce deney fikrini yazın."); return; }
+      const lower = prompt.toLocaleLowerCase("tr-TR");
+      const countMatch = lower.match(/([2-6])\s*(?:depo|stok|tank|aşama)/);
+      const daysMatch = lower.match(/(\d{2,3})\s*gün/);
+      const stockCount = countMatch ? Math.min(6, Math.max(2, Number(countMatch[1]))) : 3;
+      const days = daysMatch ? Math.min(120, Math.max(20, Number(daysMatch[1]))) : 60;
+      const unit = lower.includes("su") || lower.includes("sulama") || lower.includes("yağmur") ? "L" : "birim";
+      const baseNames = ["Kaynak Toplama Haznesi", "Doğal Filtre / Dönüşüm", "Ara Denge Tankı", "Biyo-Reaktör Ünitesi", "Rezerv Depolama", "Faydalı Çıktı Stoğu"];
+      const stocks = Array.from({ length: stockCount }, (_, i) => {
+        const cap = (i === stockCount - 1) ? 1600 : (950 + i * 120);
+        return { name: `${i + 1}. ${baseNames[i] || "Sistem Stoğu"}`, capacity: cap, initial: Math.round(cap * 0.22), rate: i === stockCount - 1 ? 0.18 : 0.26, unit };
+      });
+      const draft = { title: prompt.slice(0, 68), description: `Doğal dil fikrinden otomatik üretilen model: ${prompt}`, load: lower.includes("yüksek") || lower.includes("sağanak") ? 220 : 170, efficiency: 86, maintenance: 11, days, stocks };
+      const ta = document.getElementById("pasteProjectDataInput");
+      if (ta) ta.value = JSON.stringify(draft, null, 2);
+      const fb = document.getElementById("uploadValidationFeedback");
+      if (fb) fb.textContent = `✨ "${prompt.slice(0, 50)}" fikri için ${stockCount} depolu, ${days} günlük JSON taslağı üretildi. Dilerseniz düzenleyip "JSON Verisini Simülasyona Yükle" düğmesine basabilirsiniz.`;
+      showToast("✨ Fikrinizden JSON taslağı üretildi!");
+    }
+
+    function copyGeneratedJsonText() {
+      const ta = document.getElementById("pasteProjectDataInput");
+      if (!ta || !ta.value.trim()) { showToast("⚠️ Kopyalanacak JSON metni bulunamadı."); return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(() => showToast("📋 JSON metni panoya kopyalandı!"));
+      } else { ta.select(); document.execCommand("copy"); showToast("📋 JSON metni kopyalandı!"); }
     }
 
     function fillSamplePasteData() {
-      const box = document.getElementById("pasteProjectDataInput");
-      if (!box) return;
-      box.value = JSON.stringify({
-        title: "Güneş Enerjili Deniz Suyu Desalinasyon & Tuz Geri Kazanımı",
-        description: "Güneş damıtıcıları ile deniz suyundan tatlı su ve mineral tuz elde eden 4 aşamalı kıyı sistemi",
-        load: 210,
-        efficiency: 86,
-        maintenance: 9,
-        days: 75,
+      const sample = {
+        title: "Güneş Enerjili Tuzlu Su Arıtma (Desalinasyon) Döngüsü",
+        description: "Güneş enerjili buharlaştırma ve mineral geri kazanım modeli",
+        load: 190,
+        efficiency: 84,
+        maintenance: 10,
+        days: 60,
         stocks: [
-          { name: "Ham Deniz Suyu Ön Havuzu", capacity: 1400, initial: 320, rate: 0.25, unit: "L" },
-          { name: "Güneş Termal Buharlaştırıcı", capacity: 1050, initial: 240, rate: 0.28, unit: "L" },
-          { name: "Yoğuşturucu Tatlı Su Tankı", capacity: 1600, initial: 210, rate: 0.19, unit: "L" },
-          { name: "Kristal Mineral Tuz Stoğu", capacity: 900, initial: 120, rate: 0.15, unit: "kg" }
+          { name: "Ham Tuzlu Su Havuzu", capacity: 1200, initial: 280, rate: 0.24, unit: "L" },
+          { name: "Güneş Yoğuşturucu Ünitesi", capacity: 900, initial: 200, rate: 0.28, unit: "L" },
+          { name: "İçme Suyu & Mineral Stoğu", capacity: 1700, initial: 210, rate: 0.17, unit: "L" }
         ]
-      }, null, 2);
-      showToast("🧪 4 depolu örnek desalinasyon verisi kutuya dolduruldu; 'Yapıştırılan Veriyi Yükle'ye dokunun!");
+      };
+      document.getElementById("pasteProjectDataInput").value = JSON.stringify(sample, null, 2);
     }
 
-    function toggleAiDrawer() {
-      const d = document.getElementById("aiAssistantDrawer");
-      if (d) d.classList.toggle("open");
-      refreshByokUiStatus();
+    function importPastedProjectData() {
+      const raw = (document.getElementById("pasteProjectDataInput")?.value || "").trim();
+      if (!raw) return;
+      processRawImportText(raw);
     }
 
     function getUserGeminiApiKey() {
-      try {
-        return (localStorage.getItem("user_gemini_byok_key") || "").trim();
-      } catch (e) {
-        return "";
-      }
+      try { return (localStorage.getItem("eco_user_gemini_api_key_v1") || "").trim(); } catch (e) { return ""; }
     }
 
-    function refreshByokUiStatus() {
-      const key = getUserGeminiApiKey();
+    function refreshAiEngineBadge() {
       const badge = document.getElementById("aiEngineStatusBadge");
       const input = document.getElementById("geminiByokInput");
-      if (input && key && !input.value) input.value = key;
-      if (badge) {
-        if (key) {
-          badge.textContent = "✨ Canlı Gemini AI Aktif (Kişisel Anahtar)";
-          badge.style.color = "#f3e8ff";
-          badge.style.background = "rgba(168,85,247,0.28)";
-          badge.style.borderColor = "rgba(168,85,247,0.6)";
-        } else {
-          badge.textContent = "⚡ Yerel Çevrimdışı AI";
-          badge.style.color = "#6ee7b7";
-          badge.style.background = "rgba(16,185,129,0.16)";
-          badge.style.borderColor = "rgba(16,185,129,0.4)";
-        }
+      const key = getUserGeminiApiKey();
+      if (input && key && !input.value) input.placeholder = "🔑 Kayıtlı Gemini API Anahtarı Aktif (Değiştirmek için yapıştır)";
+      if (!badge) return;
+      if (key) {
+        badge.textContent = "🌐 Gemini BYOK Bağlı";
+        badge.style.background = "rgba(56,189,248,0.18)";
+        badge.style.color = "#7dd3fc";
+        badge.style.borderColor = "rgba(56,189,248,0.45)";
+      } else {
+        badge.textContent = "⚡ Yerel Çevrimdışı AI";
+        badge.style.background = "rgba(16,185,129,0.16)";
+        badge.style.color = "#6ee7b7";
+        badge.style.borderColor = "rgba(16,185,129,0.4)";
       }
     }
 
     function saveUserGeminiApiKey() {
-      const val = (document.getElementById("geminiByokInput")?.value || "").trim();
-      if (!val || !val.startsWith("AIza")) {
-        showToast("⚠️ Lütfen 'AIza...' ile başlayan geçerli bir Gemini API anahtarı girin.");
-        return;
-      }
-      localStorage.setItem("user_gemini_byok_key", val);
-      refreshByokUiStatus();
-      showToast("🔑 Kişisel Gemini API anahtarınız yalnızca bu tarayıcıya kaydedildi!");
+      const input = document.getElementById("geminiByokInput");
+      const val = (input?.value || "").trim();
+      if (!val) { showToast("⚠️ Lütfen geçerli bir Gemini API anahtarı yapıştırın."); return; }
+      try { localStorage.setItem("eco_user_gemini_api_key_v1", val); if (input) input.value = ""; refreshAiEngineBadge(); showToast("🔑 Gemini API anahtarınız yalnızca bu tarayıcıya kaydedildi."); } catch (e) { showToast("⚠️ Anahtar kaydedilemedi."); }
     }
 
     function clearUserGeminiApiKey() {
-      localStorage.removeItem("user_gemini_byok_key");
-      const input = document.getElementById("geminiByokInput");
-      if (input) input.value = "";
-      refreshByokUiStatus();
-      showToast("🧹 API anahtarı temizlendi; yerel çevrimdışı AI moduna dönüldü.");
+      try { localStorage.removeItem("eco_user_gemini_api_key_v1"); const input = document.getElementById("geminiByokInput"); if (input) { input.value = ""; input.placeholder = "🔑 İsteğe Bağlı: Kendi Gemini API Anahtarını Yapıştır (Yalnızca senin tarayıcında saklanır)"; } refreshAiEngineBadge(); showToast("🧹 Kayıtlı API anahtarı temizlendi; yerel AI moduna dönüldü."); } catch (e) {}
     }
 
-    function appendAiMessage(sender, text) {
+    function toggleAiDrawer() {
+      refreshAiEngineBadge();
+      document.getElementById("aiAssistantDrawer")?.classList.toggle("open");
+    }
+
+    function appendAiMessage(sender, htmlText) {
       const log = document.getElementById("aiChatLog");
       if (!log) return;
       const div = document.createElement("div");
       div.className = "ai-msg";
-      div.innerHTML = `<strong>${escapeHtml(sender)}:</strong> ${escapeHtml(text)}`;
+      div.innerHTML = `<strong>${escapeHtml(sender)}:</strong> ${htmlText}`;
       log.appendChild(div);
       log.scrollTop = log.scrollHeight;
     }
 
-    function askAiPreset(topic) {
-      const sim = state.lastSim || { healthScore: 88, overflowDays: 0, bottleneckIdx: -1, totalNetOutput: 1400, resilienceIndex: 85 };
-      const bnName = sim.bottleneckIdx >= 0 ? state.model.stocks[sim.bottleneckIdx]?.name : "yok";
-      const answers = {
-        bottleneck: sim.bottleneckIdx >= 0
-          ? `Şu an "${bnName}" deposu kapasite sınırında darboğaz oluşturuyor. Kapasiteyi %20 büyütür veya "Otomatik Taşma Vana Freni"ni açarsan taşmayı sıfırlayabilirsin.`
-          : `Harika haber! Mevcut ayarlarda hiçbir depoda darboğaz bulunmuyor (Sağlık Skoru: ${sim.healthScore}/100).`,
-        ideas: "1) Çatı yağmur hasadını güneş enerjili UV biyofiltreyle birleştir. 2) Gri sudan ayrılan karbonat çökeltisini okul bahçesi kaldırım taşına dönüştür. 3) Mikoriza mantar aşılı biyokömür yataklarıyla sulama ihtiyacını %40 düşür.",
-        pitch30: `30 Sn Özet: "${state.model.title}" projemiz, kaynak kayıplarını kapalı döngü geri beslemeyle önler. Simülasyonda ${sim.healthScore}/100 sağlık skoru ve ${sim.overflowDays} taşma günüyle yüksek kararlılık kanıtlanmıştır.`,
-        scale2095: "2095 ölçeğinde tüm depoları 10 kat kapasiteye çıkarıp merkezi yapay zeka vana ağına bağladığımızda mahalle ölçeğinde %94 su ve karbon geri kazanımı sağlanır.",
-        ab: "A/B kıyaslamasını açtığında kesikli gri çizgi geri beslemesiz kontrol grubunu, renkli eğriler ise senin akıllı döngü tasarımını gösterir; aradaki fark bilimsel kanıtındır.",
-        kidstory: "Düşün ki yağmur damlaları kaydıraktan kayıp akıllı kovaya doluyor! Kova dolmaya başlayınca akıllı kapakçık yavaşlıyor ve hiç su yere dökülmeden çiçekleri suluyor.",
-        cost: `Yıllık ~${sim.totalNetOutput} birim net çıktı üretimiyle sistem kendini yaklaşık ${Math.max(8, Math.round(38 - sim.healthScore * 0.22))} ayda amorti eder; sanal laboratuvar kullanımı ise okul başına binlerce lira ekipman tasarrufu sağlar.`,
-        resilience: `Mevcut dayanıklılık indeksin ${sim.resilienceIndex}/100. Bileşik şok (Sağanak + Filtre Arızası) altında bile ayakta kalmak için bakım aralığını 8–10 güne düşürmeni öneririm.`
-      };
-      appendAiMessage("Eko-Sistem AI", answers[topic] || "Sorunuz analiz edildi.");
+    function buildLocalAiAnswer(q) {
+      const sim = state.lastSim || { healthScore: 85, overflowDays: 0, avgClogPct: 12 };
+      const persona = document.getElementById("aiPersonaSelect")?.value || "mentor";
+      const prefix = persona === "jury" ? "[Jüri Perspektifi] " : (persona === "creative" ? "[Yaratıcı Perspektif] " : "");
+      const ql = q.toLowerCase();
+      if (ql.includes("darboğaz")) {
+        const bn = sim.bottleneckIdx >= 0 ? state.model.stocks[sim.bottleneckIdx].name : "ilk toplama tankı";
+        return `${prefix}Mevcut koşuda kritik nokta <strong>${escapeHtml(bn)}</strong>. Çıkış hızını artırmak, <strong>🛑 Otomatik Taşma Vana Freni</strong>ni aktif etmek veya filtre bakım aralığını kısaltmak taşma gününü (${sim.overflowDays} gün) azaltır.`;
+      }
+      if (ql.includes("30 sn") || ql.includes("özet")) {
+        return `${prefix}<strong>"${escapeHtml(state.model.title)}"</strong> projemiz, kaynak kısıtlı okullarda deneyleri sanal ortamda kurup test etmeyi sağlar. Aktif koşuda sağlık skoru <strong>${sim.healthScore}/100</strong> ve taşma süresi <strong>${sim.overflowDays} gün</strong> olarak ölçülmüştür.`;
+      }
+      if (ql.includes("2095")) {
+        return `${prefix}2095 ölçeğinde akıllı sensör ağları ve biyo-mineral geri kazanım döngüleri yüksek nüfus yoğunluğunda taşma riskini sönümler; hazır <strong>2095 Biyo-Mineral Denge Ağı</strong> şablonuyla test edebilirsiniz.`;
+      }
+      if (ql.includes("hikâye") || ql.includes("ilkokul")) {
+        return `${prefix}Minik su damlası Eko, yağmur bulutundan süzülüp filtre kulesinden geçerken akıllı vana sayesinde hiç taşmadan bitkilere ulaştı!`;
+      }
+      return `${prefix}Aktif modeliniz (<strong>${escapeHtml(state.model.title)}</strong>) ${sim.healthScore}/100 sağlık skoru ve ${sim.overflowDays} taşma günü üretiyor. <strong>✨ Otomatik Optimize Et</strong> düğmesiyle parametreleri iyileştirebilir veya hazır fikir şablonlarını tek tıkla yükleyebilirsiniz.`;
     }
 
     async function sendAiChat() {
-      const input = document.getElementById("aiPromptInput");
-      const qRaw = (input?.value || "").trim();
-      if (!qRaw) return;
-      appendAiMessage("Sen", qRaw);
-      input.value = "";
-
-      const sim = state.lastSim || { healthScore: 88, overflowDays: 0, bottleneckIdx: -1, totalNetOutput: 1400, resilienceIndex: 85, avgClogPct: 10 };
+      const inp = document.getElementById("aiPromptInput");
+      const q = (inp?.value || "").trim();
+      if (!q) return;
+      inp.value = "";
+      appendAiMessage("Sen", escapeHtml(q));
+      const apiKey = getUserGeminiApiKey();
       const persona = document.getElementById("aiPersonaSelect")?.value || "mentor";
-      const q = qRaw.toLocaleLowerCase("tr-TR");
-      const bnName = sim.bottleneckIdx >= 0 ? state.model.stocks[sim.bottleneckIdx]?.name : "tespit edilmedi";
-
-      const userKey = getUserGeminiApiKey();
-      if (userKey) {
-        try {
-          const personaPrompt = persona === "jury"
-            ? "Sen eleştirel ve bilimsel kanıt arayan bir TÜBİTAK 2204-A bilim fuarı jürisisin. Kısa, net konuş ve sonunda 1 zorlu jüri sorusu sor."
-            : persona === "creative"
-              ? "Sen sıra dışı fikirler üreten yaratıcı bir bilim danışmanısın. Somut analojiler kullan ve sonunda 1 ufuk açıcı soru sor."
-              : "Sen lise öğrencilerine rehberlik eden samimi bir bilim mentorusun. Açık, somut ve motive edici konuş; sonunda 1 takip sorusu sor.";
-
-          const contextPrompt = `${personaPrompt}\nAktif Proje: ${state.model.title}. Sağlık Skoru: ${sim.healthScore}/100, Taşma Günü: ${sim.overflowDays}, Net Çıktı: ${sim.totalNetOutput}, Darboğaz: ${bnName}.\nÖğrencinin Sorusu: ${qRaw}`;
-
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(userKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: contextPrompt }] }]
-            })
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (reply) {
-              appendAiMessage("✨ Gemini AI", reply.trim());
-              return;
-            }
-          }
-        } catch (err) {
-          // Ağ veya kota hatasında yerel uzman sisteme geri dön
-        }
+      if (!apiKey) { appendAiMessage("Eko-Sistem AI", buildLocalAiAnswer(q)); return; }
+      const sim = state.lastSim || { healthScore: 85, overflowDays: 0, avgClogPct: 12 };
+      const sysPrompt = `Sen bir TÜBİTAK 2204-A bilim danışmanısın. Üslup: ${persona}. Aktif proje: "${state.model.title}", giriş yükü: ${state.model.load}, verimlilik: %${state.model.efficiency}, bakım: ${state.model.maintenance} gün, sağlık skoru: ${sim.healthScore}/100, taşma günü: ${sim.overflowDays}. Kısa, bilimsel ve Türkçe yanıt ver.`;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: `${sysPrompt}\n\nSoru: ${q}` }] }] })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (!reply) throw new Error("Boş yanıt");
+        appendAiMessage("Gemini AI", escapeHtml(reply).replace(/\n/g, "<br/>"));
+      } catch (err) {
+        appendAiMessage("Eko-Sistem AI (Yerel Yedek)", `<em>(Gemini isteği tamamlanamadı: ${escapeHtml(err.message)} — yerel AI yanıtı gösteriliyor)</em><br/>${buildLocalAiAnswer(q)}`);
       }
-
-      const matchedAtom = PERIODIC_ELEMENTS.find(el =>
-        q.includes(el.name.toLocaleLowerCase("tr-TR")) ||
-        new RegExp(`\\b${el.sym.toLowerCase()}\\b`, "i").test(qRaw)
-      );
-
-      let coreReply = "";
-      if (matchedAtom) {
-        coreReply = `${matchedAtom.name} (${matchedAtom.sym}, Atom No: ${matchedAtom.z}, ${matchedAtom.period}. Periyot / ${matchedAtom.groupLabel}) elementi hakkında: ${matchedAtom.role}`;
-      } else if (q.includes("fizik") || q.includes("basınç") || q.includes("bernoulli") || q.includes("ısı") || q.includes("elektrik") || q.includes("kondansatör")) {
-        coreReply = `Fizik penceresinden baktığımızda "${state.model.title}" modelindeki ${state.model.stocks.length} depo, akışkanlardaki basınç tamponlaması ve elektrikteki RC devre sönümlemesiyle aynı diferansiyel mantıkla çalışır. 2. Fizik Labı'ndaki Bernoulli veya RC deneyindeki sürgüleri değiştirip farkı doğrudan görebilirsin.`;
-      } else if (q.includes("kimya") || q.includes("asit") || q.includes("tepkime") || q.includes("karbon") || q.includes("ph") || q.includes("elektroliz")) {
-        coreReply = `Kimya açısından aktif sisteminde kütlenin korunumu (Lavoisier) esastır: girişteki ${state.model.load} br/gün yükün %${state.model.efficiency} verimle dönüşmesi, kalan kısmın ise tıkanma/kayıp (%${sim.avgClogPct}) olarak ayrışması anlamına gelir. 3. Kimya Labı'ndaki Periyodik Tablo ve deney kurucularla reaktif oranlarını test edebilirsin.`;
-      } else if (q.includes("biyoloji") || q.includes("hücre") || q.includes("fotosentez") || q.includes("bakteri") || q.includes("azot") || q.includes("stoma")) {
-        coreReply = `Biyolojik sistemlerde homeostazi (iç denge) negatif geri besleme ile korunur. Senin modelindeki "Otomatik Taşma Vana Freni" de tıpkı yapraklardaki stoma hücreleri gibi aşırı yükte kendini kısarak sistemi koruyor.`;
-      } else if (q.includes("maliyet") || q.includes("para") || q.includes("bütçe") || q.includes("ucuz") || q.includes("fiyat")) {
-        coreReply = `Gerçek fiziksel bir laboratuvarda tek bir deney düzeneği 2.000 ₺ ile 5.750 ₺ arasında tutarken sanal laboratuvarımız sıfır maliyetle sınırsız tekrar sunar. Aktif modelinin tahmini kurulum amortismanı ise ~${Math.max(8, Math.round(38 - sim.healthScore * 0.22))} aydır.`;
-      } else if (q.includes("hipotez") || q.includes("amaç") || q.includes("problem") || q.includes("tübitak") || q.includes("2204")) {
-        coreReply = `"${state.model.title}" projesi için güçlü hipotez cümlesi: "Kapalı döngü geri besleme ve periyodik bakım optimizasyonu uygulandığında, dalgalı giriş yükleri altında bile sistem taşma süresi sıfıra yaklaşır ve kaynak verimliliği %${state.model.efficiency} seviyesinde korunur."`;
-      } else if (q.includes("neden") || q.includes("nasıl") || q.includes("niye")) {
-        coreReply = `Şu an aktif modelinde günlük ${state.model.load} br giriş yükü ve ${state.model.maintenance} günlük bakım periyodu tanımlı. Sağlık skorunun ${sim.healthScore}/100 çıkmasının ana nedeni ${sim.overflowDays === 0 ? "depolar arası akış hızlarının dengeli olması ve hiç taşma yaşanmamasıdır" : `${sim.overflowDays} gün boyunca kapasite aşımı (darboğaz: ${bnName}) yaşanmasıdır`}.`;
-      } else {
-        coreReply = `"${qRaw}" sorunu aktif simülasyon verilerinle (${state.model.title} · Sağlık: ${sim.healthScore}/100 · Net Çıktı: ${sim.totalNetOutput} br) ilişkilendirdim: Bu fikri test etmek için Sol Panelden ilgili depo kapasitesini veya bakım aralığını değiştirip A/B Kıyas modunda kontrol grubuyla farkını ölçebilirsin.`;
-      }
-
-      const suffixByPersona = {
-        mentor: " İstersen bir sonraki adımda şunu deneyelim: Sağanak krizi açıldığında skorun kaç puana düşüyor?",
-        jury: " [Jüri Notu: Bu iddianı 100 koşuluk Monte Carlo testi ve ön-test/son-test verilerinle desteklemelisin. Sence modelinin en zayıf varsayımı hangisi?]",
-        creative: " [Sıra Dışı Fikir: Bu döngünün son çıkışına bir biyogaz veya mikro-türbin aşaması ekleseydik enerji üretimi nasıl değişirdi?]"
-      };
-
-      appendAiMessage("Eko-Sistem AI", coreReply + (suffixByPersona[persona] || ""));
     }
 
-    function aiAutoOptimize() {
-      pushHistorySnapshot();
-      state.feedback.recycle = true;
-      state.feedback.valve = true;
-      state.model.efficiency = Math.max(state.model.efficiency, 88);
-      state.model.maintenance = Math.min(state.model.maintenance, 9);
-      state.model.stocks.forEach(s => { s.capacity = Math.round(s.capacity * 1.15); });
-      syncControlsFromState();
-      runFullSimulation();
-      appendAiMessage("Eko-Sistem AI", `✨ Otomatik optimizasyon tamamlandı! Geri kazanım ve vana freni açıldı, bakım aralığı ${state.model.maintenance} güne çekildi. Yeni Sağlık Skoru: ${state.lastSim.healthScore}/100.`);
+    function askAiPreset(type) {
+      const map = {
+        bottleneck: "Darboğazı nasıl çözerim?",
+        ideas: "Yeni inovasyon fikirleri öner",
+        pitch30: "30 sn jüri özeti yaz",
+        scale2095: "2095 ölçeğine büyüt",
+        ab: "A/B deneyini yorumla",
+        kidstory: "İlkokul hikâyesi anlat",
+        cost: "Maliyet & amortisman fikri",
+        resilience: "Kriz dayanıklılığı önerisi"
+      };
+      document.getElementById("aiPromptInput").value = map[type] || type;
+      sendAiChat();
     }
 
     function loadAiIdeaTemplate(key) {
@@ -3895,54 +3997,68 @@
       state.model = cloneData(tpl);
       state.branches = [];
       state.currentDay = state.model.days;
+      switchLab("system");
+      switchTab("studio");
       syncControlsFromState();
       runFullSimulation();
-      appendAiMessage("Eko-Sistem AI", `🧬 "${tpl.title}" modeli simülasyona kuruldu!`);
+      appendAiMessage("AI Model Mimarı", `<strong>"${escapeHtml(tpl.title)}"</strong> modeli simülasyona kuruldu ve çalıştırıldı.`);
     }
 
-    // Canvas click-to-scrub on seriesChart
-    document.addEventListener("DOMContentLoaded", () => {
-      const chart = document.getElementById("seriesChart");
-      if (chart) {
-        chart.addEventListener("click", (e) => {
-          const rect = chart.getBoundingClientRect();
-          const relX = (e.clientX - rect.left) / Math.max(1, rect.width);
-          const padL = 48 / chart.width;
-          const padR = 20 / chart.width;
-          const norm = Math.max(0, Math.min(1, (relX - padL) / Math.max(0.01, 1 - padL - padR)));
-          onTimelineScrub(Math.round(norm * state.model.days));
-        });
-      }
-
-      const dz = document.getElementById("fileDropZone");
-      if (dz) {
-        dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
-        dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-        dz.addEventListener("drop", (e) => {
-          e.preventDefault();
-          dz.classList.remove("dragover");
-          if (e.dataTransfer?.files?.[0]) handleUploadedFile(e.dataTransfer.files[0]);
-        });
-      }
-
-      document.addEventListener("keydown", (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
-          undoLastChange();
-        }
-      });
-
-      const restored = restoreStateFromStorage();
+    function aiAutoOptimize() {
+      pushHistorySnapshot();
+      state.model.efficiency = Math.min(96, state.model.efficiency + 6);
+      state.model.maintenance = Math.max(6, state.model.maintenance - 2);
+      state.feedback.recycle = true;
+      state.feedback.valve = true;
       syncControlsFromState();
+      runFullSimulation();
+      appendAiMessage("Eko-Sistem AI", "✨ Verimlilik ve bakım sıklığı optimize edildi; geri kazanım ve otomatik vana freni aktif hale getirildi.");
+    }
+
+    function bindSeriesChartClick() {
+      const canvas = document.getElementById("seriesChart");
+      if (!canvas) return;
+      canvas.addEventListener("click", evt => {
+        if (!state.lastSim) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const clickX = (evt.clientX - rect.left) * scaleX;
+        const padL = 48, padR = 20;
+        const ratio = Math.max(0, Math.min(1, (clickX - padL) / Math.max(1, canvas.width - padL - padR)));
+        const targetDay = Math.round(ratio * state.lastSim.days);
+        onTimelineScrub(targetDay);
+      });
+    }
+
+    function bindDropZone() {
+      const dz = document.getElementById("fileDropZone");
+      if (!dz) return;
+      dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", e => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer?.files?.[0]) handleUploadedFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const source = restoreStateFromStorage();
       renderAllSubjectLabs();
+      syncControlsFromState();
       renderExperimentLedger();
-      runFullSimulation(false);
-      if (restored === "shared_exp" && state.sharedLabTarget) {
-        switchLab(state.sharedLabTarget);
-        showToast("🔗 Paylaşılan deney düzeneği ve grafiği yüklendi.");
-      } else if (restored === "shared") showToast("🔗 Paylaşılan proje bağlantısı yüklendi.");
-      else if (restored === "local") showToast("💾 Son çalışmanız otomatik geri yüklendi.");
+      renderWizardStages();
+      refreshAiEngineBadge();
+      updateUndoButtonState();
+      bindSeriesChartClick();
+      bindDropZone();
+      if (state.sharedLabTarget) switchLab(state.sharedLabTarget);
+      runFullSimulation();
+      if (source === "shared") showToast("🔗 Paylaşılan proje modeli bağlantıyla yüklendi.");
+      else if (source === "shared_exp") showToast("🔗 Paylaşılan deney düzeneği yüklendi.");
+      else if (source === "local") showToast("💾 Önceki çalışma oturumunuz geri yüklendi.");
     });
   </script>
 </body>
 </html>
-```
+
