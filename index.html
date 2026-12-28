@@ -194,6 +194,21 @@
     .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.45); color: #fee2e2; }
     .btn-ghost { background: transparent; }
 
+    .btn-bench {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #03150e;
+      border: 1px solid #34d399;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+      transition: all 0.16s ease;
+    }
+    .btn-bench:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
     .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
     .toggle-card-btn {
@@ -446,6 +461,17 @@
 
     .exp-builder-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
 
+    .exp-steps-box {
+      background: rgba(8, 13, 26, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      font-size: 0.76rem;
+    }
+    .exp-steps-box ol { margin: 5px 0 0 18px; color: #cbd5e1; }
+    .exp-steps-box li { margin-bottom: 2px; }
+
     .component-pill {
       display: inline-flex;
       align-items: center;
@@ -488,6 +514,109 @@
       margin-bottom: 8px;
     }
 
+    /* ==================== LABORATUVAR TEZGAHI CANLANDIRMA MODALI ==================== */
+    .bench-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 9500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .bench-modal-backdrop.open { display: flex; }
+
+    .bench-modal-card {
+      width: 100%;
+      max-width: 980px;
+      background: #0c1324;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+      animation: benchFadeIn 0.2s ease;
+    }
+
+    @keyframes benchFadeIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .bench-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #11192e;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .bench-modal-title { font-size: 1.05rem; font-weight: 800; color: #f8fafc; }
+    .bench-modal-formula { font-family: ui-monospace, monospace; font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+
+    .bench-modal-body { padding: 14px 18px 18px; }
+
+    .bench-steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 680px) { .bench-steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .bench-step-pill {
+      background: #091020;
+      border: 1px solid #1e293b;
+      border-radius: 9px;
+      padding: 8px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      color: #94a3b8;
+    }
+    .bench-step-pill.active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: #10b981;
+      color: #ecfdf5;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+    .bench-step-num { display: block; font-size: 0.65rem; font-weight: 800; letter-spacing: 0.04em; color: #34d399; }
+    .bench-step-pill:not(.active) .bench-step-num { color: #64748b; }
+    .bench-step-name { display: block; font-size: 0.79rem; font-weight: 800; margin-top: 2px; }
+
+    .bench-canvas-frame {
+      background: #060b17;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 10px;
+      position: relative;
+    }
+
+    .bench-telemetry-bar {
+      margin-top: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 9px;
+      padding: 8px 14px;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #fecaca;
+    }
+
+    .bench-controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
     .toast-bar {
       position: fixed;
       bottom: 16px;
@@ -505,7 +634,7 @@
     }
 
     @media print {
-      .no-print, .topbar, .nav-tabs, .ai-drawer { display: none !important; }
+      .no-print, .topbar, .nav-tabs, .ai-drawer, .bench-modal-backdrop { display: none !important; }
       body { background: #ffffff; color: #000000; }
       .card { box-shadow: none; border: 1px solid #cccccc; }
     }
@@ -911,15 +1040,15 @@
     <div class="kid-hero" style="border-color: rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.92));">
       <h3 style="font-size:1.05rem; color:#7dd3fc;">⚡ Fizik Laboratuvarı: Etkileşimli Deneyler &amp; 9–12. Sınıf MEB Müfredat Bilgi Atlası</h3>
       <p style="font-size:0.84rem; margin-top:5px; color:#e2e8f0;">
-        Üst bölümde <strong>4 Etkileşimli Fizik Deneyi</strong>ni değişkenlerle test edip simülasyona aktarabilir; alt bölümde ise <strong>Temel Bilgiler ile 9, 10, 11 ve 12. Sınıf Fizik Müfredatı</strong>nın tüm ana ünitelerini, formüllerini, birim analizlerini ve günlük yaşam uygulamalarını inceleyebilirsin.
+        Üst bölümde <strong>4 Etkileşimli Fizik Deneyi</strong>ni değişkenlerle test edip <strong>🔬 Laboratuvar Tezgahında Canlandır</strong> düğmesiyle adım adım animasyonlu olarak izleyebilir; alt bölümde ise <strong>Temel Bilgiler ile 9, 10, 11 ve 12. Sınıf Fizik Müfredatı</strong>nı inceleyebilirsin.
       </p>
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
       <strong style="font-size:0.95rem; color:#7dd3fc;">🔬 1. Bölüm: Etkileşimli Fizik Deneyleri (4 Deney)</strong>
-      <span class="badge">Değişken Kontrolü → Canlı Grafik → Simülasyon</span>
+      <span class="badge">Değişken Kontrolü → Tezgah Canlandırması → Simülasyon</span>
     </div>
-    <div id="physicsInspirationGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:14px;"></div>
+    <div id="physicsInspirationGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap:14px;"></div>
 
     <div class="card" style="margin-top:16px; border-color: rgba(56, 189, 248, 0.42);">
       <div class="card-header">
@@ -937,15 +1066,15 @@
     <div class="kid-hero" style="border-color: rgba(168, 85, 247, 0.5); background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(15, 23, 42, 0.92));">
       <h3 style="font-size:1.05rem; color:#d8b4fe;">🧪 Kimya Laboratuvarı: Döngüsel Kimya Deneyleri, Periyodik Tablo &amp; 9–12. Sınıf Müfredat Atlası</h3>
       <p style="font-size:0.84rem; margin-top:5px; color:#e2e8f0;">
-        Üst bölümde <strong>4 Yeşil Kimya Deneyi</strong>ni canlı olarak kurabilir, ortada <strong>Periyodik Tablo</strong>yu inceleyebilir; alt bölümde ise <strong>Temel Bilgiler ile 9, 10, 11 ve 12. Sınıf Kimya Müfredatı</strong>nın tüm ana konularını, tepkime denklemlerini ve laboratuvar örneklerini keşfedebilirsin.
+        Üst bölümde <strong>4 Yeşil Kimya Deneyi</strong>ni canlı olarak kurup <strong>🔬 Laboratuvar Tezgahında Canlandır</strong> ile tepkimeleri izleyebilir, ortada <strong>Periyodik Tablo</strong>yu inceleyebilir; alt bölümde ise <strong>Temel Bilgiler ile 9, 10, 11 ve 12. Sınıf Kimya Müfredatı</strong>nı keşfedebilirsin.
       </p>
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
       <strong style="font-size:0.95rem; color:#d8b4fe;">🔬 1. Bölüm: Etkileşimli Kimya Deneyleri (4 Deney)</strong>
-      <span class="badge" style="color:#d8b4fe; border-color:rgba(168,85,247,0.45);">Değişken Kontrolü → Canlı Grafik → Simülasyon</span>
+      <span class="badge" style="color:#d8b4fe; border-color:rgba(168,85,247,0.45);">Değişken Kontrolü → Tezgah Canlandırması → Simülasyon</span>
     </div>
-    <div id="chemistryInspirationGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:14px;"></div>
+    <div id="chemistryInspirationGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap:14px;"></div>
 
     <div class="card" style="margin-top:16px; border-color: rgba(168, 85, 247, 0.45);">
       <div class="card-header">
@@ -984,15 +1113,15 @@
     <div class="kid-hero" style="border-color: rgba(245, 158, 11, 0.5); background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));">
       <h3 style="font-size:1.05rem; color:#fde68a;">🧬 Biyoloji Laboratuvarı: Ekosistem Deneyleri &amp; 9–12. Sınıf MEB Müfredat Bilgi Atlası</h3>
       <p style="font-size:0.84rem; margin-top:5px; color:#e2e8f0;">
-        Üst bölümde <strong>4 Ekosistem &amp; Biyomimikri Deneyi</strong>ni değişkenlerle test edebilir; alt bölümde ise <strong>Temel Bilgiler ile 9, 10, 11 ve 12. Sınıf Biyoloji Müfredatı</strong>ndaki hücre, genetik, insan fizyolojisi, fotosentez-solunum ve bitki-ekoloji konularını ayrıntılı olarak inceleyebilirsin.
+        Üst bölümde <strong>4 Ekosistem &amp; Biyomimikri Deneyi</strong>ni değişkenlerle test edip <strong>🔬 Laboratuvar Tezgahında Canlandır</strong> düğmesiyle biyolojik süreçleri izleyebilir; alt bölümde ise <strong>Temel Bilgiler ile 9, 10, 11 ve 12. Sınıf Biyoloji Müfredatı</strong>nı inceleyebilirsin.
       </p>
     </div>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
       <strong style="font-size:0.95rem; color:#fde68a;">🔬 1. Bölüm: Etkileşimli Biyoloji Deneyleri (4 Deney)</strong>
-      <span class="badge" style="color:#fde68a; border-color:rgba(245,158,11,0.45);">Değişken Kontrolü → Canlı Grafik → Simülasyon</span>
+      <span class="badge" style="color:#fde68a; border-color:rgba(245,158,11,0.45);">Değişken Kontrolü → Tezgah Canlandırması → Simülasyon</span>
     </div>
-    <div id="biologyInspirationGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:14px;"></div>
+    <div id="biologyInspirationGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap:14px;"></div>
 
     <div class="card" style="margin-top:16px; border-color: rgba(245, 158, 11, 0.45);">
       <div class="card-header">
@@ -1002,6 +1131,41 @@
       <div id="biologyGradeFilterBar" class="grade-filter-bar"></div>
       <div id="biologyAtlasButtons" class="atlas-chip-grid"></div>
       <div id="biologyAtlasDetail" class="atlas-detail-box"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== LABORATUVAR TEZGAHINDA CANLANDIR MODALI ==================== -->
+<div id="benchModalBackdrop" class="bench-modal-backdrop" onclick="if(event.target===this) closeBenchModal()">
+  <div class="bench-modal-card" role="dialog" aria-modal="true" aria-labelledby="benchModalTitle">
+    <div class="bench-modal-header">
+      <div>
+        <div id="benchModalTitle" class="bench-modal-title">🔬 Deney Tezgahı</div>
+        <div id="benchModalFormula" class="bench-modal-formula">Formül</div>
+      </div>
+      <button type="button" class="btn btn-sm" onclick="closeBenchModal()">✕ Kapat</button>
+    </div>
+
+    <div class="bench-modal-body">
+      <div id="benchStepsRow" class="bench-steps-row"></div>
+
+      <div class="bench-canvas-frame">
+        <canvas id="benchAnimCanvas" width="900" height="330"></canvas>
+      </div>
+
+      <div id="benchTelemetryBar" class="bench-telemetry-bar">
+        Ölçüm hazırlanıyor...
+      </div>
+
+      <div class="bench-controls-row">
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button type="button" id="btnBenchPlayPause" class="btn btn-primary btn-sm" onclick="toggleBenchPlayback()">⏸ Duraklat</button>
+          <button type="button" class="btn btn-sm" onclick="restartBenchPlayback()">↺ Baştan Oynat</button>
+        </div>
+        <span id="benchStepDescText" style="font-size:0.79rem; color:#cbd5e1; font-weight:600;">
+          Adım açıklaması
+        </span>
+      </div>
     </div>
   </div>
 </div>
@@ -1719,7 +1883,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Boğaz Çapı Oranı (%)", min: 20, max: 80, val: 45, unit: "%" },
     formula: "P₁ + ½ρv₁² = P₂ + ½ρv₂² (Daralan kesitte hız artar, statik basınç düşer)",
     limits: "İdeal, sıkıştırılamaz ve viskozitesi ihmal edilen laminer akış varsayımı kullanılmıştır; türbülanslı akışta sürtünme kaybı +%8–12 sapma yaratabilir.",
-    safety: "⚠️ GÜVENLİK: Pompa elektrik bağlantıları su sıçramasına karşı izole edilmeli, basınç 2 bar üzerine çıkarılmamalıdır."
+    safety: "⚠️ GÜVENLİK: Pompa elektrik bağlantıları su sıçramasına karşı izole edilmeli, basınç 2 bar üzerine çıkarılmamalıdır.",
+    benchSteps: [
+      { title: "Geniş Giriş", desc: "Su geniş kesitli boruya düşük hız (v₁) ve yüksek statik basınçla (P₁) girer." },
+      { title: "Venturi Boğazı", desc: "Kesit daraldığında süreklilik yasası gereği akış hızı (v₂) artar." },
+      { title: "Basınç Düşümü", desc: "Dar boğaz üzerindeki manometre sütunu alçalır (P₂ < P₁)." },
+      { title: "Basınç Geri Kazanımı", desc: "Kesit tekrar genişlediğinde hız düşer ve statik basınç yeniden yükselir." }
+    ]
   },
   phys_joule: {
     meb: "MEB 9. Sınıf Fizik · 9.5.1 Isı, Sıcaklık ve İç Enerji",
@@ -1730,7 +1900,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Su Kütlesi (kg)", min: 1, max: 10, val: 4, unit: "kg" },
     formula: "Q = m · c · ΔT (c_su = 4186 J/kg·°C)",
     limits: "Ortam havasına olan konveksiyon ısı kaybı sabit %10 kabul edilmiştir; rüzgârlı açık havada verim düşer.",
-    safety: "⚠️ GÜVENLİK: Bakır boru yüzey sıcaklığı 75°C üzerine çıkabilir; çıplak elle temas edilmemelidir."
+    safety: "⚠️ GÜVENLİK: Bakır boru yüzey sıcaklığı 75°C üzerine çıkabilir; çıplak elle temas edilmemelidir.",
+    benchSteps: [
+      { title: "Soğuk Giriş", desc: "Soğuk mavi su (20°C) siyah bakır serpantinin altından girer." },
+      { title: "Işınım → Isı", desc: "Güneş ışınları kollektöre çarpıp ısı enerjisine dönüşür." },
+      { title: "ΔT Artışı", desc: "Akışkanın rengi maviden turuncu-kırmızıya döner, ısı dalgaları yükselir." },
+      { title: "Sıcak Tank", desc: "Çift dijital termometrede ΔT farkı ve Q = m·c·ΔT enerjisi okunur." }
+    ]
   },
   phys_rc: {
     meb: "MEB 11. Sınıf Fizik · 11.2.3 Sığa (Kondansatör) & Devreler",
@@ -1741,7 +1917,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Hat Direnci (Ω)", min: 10, max: 200, val: 60, unit: "Ω" },
     formula: "τ = R · C | V(t) = V₀ · (1 - e^(-t / τ))",
     limits: "İdeal kondansatör modeli kullanılmıştır; gerçek elektrolitik kondansatörlerde iç direnç (ESR) küçük voltaj düşümü oluşturur.",
-    safety: "⚠️ GÜVENLİK: Elektrolitik kondansatörlerin (+ / -) kutupları ters bağlanmamalıdır; patlama riski vardır."
+    safety: "⚠️ GÜVENLİK: Elektrolitik kondansatörlerin (+ / -) kutupları ters bağlanmamalıdır; patlama riski vardır.",
+    benchSteps: [
+      { title: "Dalgalı Giriş", desc: "Darbeli DC güç kaynağından dalgalı akım devreye girer." },
+      { title: "Kondansatör Şarj", desc: "Elektrolitik kondansatör (C) plakaları yük depolamaya başlar." },
+      { title: "Pik Sönümleme", desc: "Giriş gerilimi düştüğünde kondansatör yüke enerji aktarır." },
+      { title: "Düzgün Çıkış", desc: "Osiloskopta dalgalı giriş düzelmiş çıkış çizgisine dönüşür." }
+    ]
   },
   phys_archimedes: {
     meb: "MEB 9–10. Sınıf Fizik · Özkütle & Kaldırma Kuvveti",
@@ -1752,7 +1934,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Dinlendirme Süresi (dk)", min: 5, max: 60, val: 25, unit: "dk" },
     formula: "F_k = V_batan · d_sıvı · g (d_yağ < d_su < d_tortu)",
     limits: "Emülsiyon (deterjanla karışmış mikro damlacıklar) durumunda ayrışma süresi uzar; ön koagülasyon gerekir.",
-    safety: "⚠️ GÜVENLİK: Cam kolonlar devrilmeye karşı standa sabitlenmeli, kaygan zemin oluşturulmamalıdır."
+    safety: "⚠️ GÜVENLİK: Cam kolonlar devrilmeye karşı standa sabitlenmeli, kaygan zemin oluşturulmamalıdır.",
+    benchSteps: [
+      { title: "Karışım Girişi", desc: "Yağ, su ve kum karışımı hidrometrede 3 katmana ayrışmaya başlar." },
+      { title: "Yağ Yüzmesi", desc: "Özkütlesi küçük yağ damlacıkları (d = 0.85 g/cm³) yüzeye çıkar." },
+      { title: "Tortu Çökmesi", desc: "Özkütlesi büyük kum taneleri (d = 2.6 g/cm³) dibe çöker." },
+      { title: "3 Fazlı Ayrım", desc: "Orta katmandan temiz su (d = 1.0 g/cm³) güvenle alınır." }
+    ]
   },
   chem_lavoisier: {
     meb: "MEB 10. Sınıf Kimya · 10.1.1 Kimyanın Temel Kanunları",
@@ -1763,7 +1951,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "CH₃COOH Derişimi (%)", min: 3, max: 15, val: 8, unit: "%" },
     formula: "NaHCO₃(k) + CH₃COOH(suda) → CH₃COONa(suda) + H₂O(s) + CO₂(g)",
     limits: "Kapalı kapta gaz kaçağı sıfır kabul edilmiştir; esnek balon şiştiğinde havanın kaldırma kuvveti 0.02g görünür fark yaratabilir.",
-    safety: "⚠️ GÜVENLİK: Koruyucu gözlük takılmalıdır; kapalı cam kapta aşırı gaz basıncı oluşturulmamalıdır."
+    safety: "⚠️ GÜVENLİK: Koruyucu gözlük takılmalıdır; kapalı cam kapta aşırı gaz basıncı oluşturulmamalıdır.",
+    benchSteps: [
+      { title: "İlk Tartım", desc: "Sirke ve karbonat ayrıyken hassas dijital terazide toplam kütle ölçülür." },
+      { title: "Tepkime Başlangıcı", desc: "Karbonat asit çözeltisine dökülür ve köpürme başlar." },
+      { title: "CO₂ Gaz Çıkışı", desc: "Açığa çıkan CO₂ gazı kapalı sistemdeki esnek balonu şişirir." },
+      { title: "Kütle Korunumu", desc: "Gaz kaçışı olmadığı için terazi ibresi ilk değerde sabit kalır." }
+    ]
   },
   chem_carbonation: {
     meb: "MEB 10. Sınıf Kimya · 10.3.2 Asit-Baz & Çökelme Tepkimeleri",
@@ -1774,7 +1968,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Çözelti Sıcaklığı (°C)", min: 15, max: 60, val: 25, unit: "°C" },
     formula: "Ca(OH)₂(suda) + CO₂(g) → CaCO₃(k) ↓ + H₂O(s)",
     limits: "Aşırı CO₂ verilmesi durumunda CaCO₃ tekrar çözünür kalsiyum bikarbonata dönüşebilir; pH 8.5–10 aralığında tutulmalıdır.",
-    safety: "⚠️ GÜVENLİK: Kalsiyum hidroksit (sönmüş kireç) baziktir; cilt ve göz temasından eldiven/gözlük ile korunmalıdır."
+    safety: "⚠️ GÜVENLİK: Kalsiyum hidroksit (sönmüş kireç) baziktir; cilt ve göz temasından eldiven/gözlük ile korunmalıdır.",
+    benchSteps: [
+      { title: "CO₂ Kabarcıkları", desc: "Berrak Ca(OH)₂ (kireç suyu) çözeltisine CO₂ gazı kabarcıklarla verilir." },
+      { title: "Bulanıklaşma", desc: "Karbonat iyonları Ca²⁺ ile birleşerek çözeltiyi süt beyazına çevirir." },
+      { title: "CaCO₃ Çökelmesi", desc: "Çözünmeyen beyaz CaCO₃ katısı reaktör tabanında birikir." },
+      { title: "Karbon Tuğla", desc: "Çökelti süzülüp kurutularak kalıcı katı karbon yapı taşına dönüşür." }
+    ]
   },
   chem_adsorption: {
     meb: "MEB 10. Sınıf Kimya · 10.2.2 Karışımların Ayrılması",
@@ -1785,7 +1985,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Temas Süresi (dk)", min: 2, max: 30, val: 12, unit: "dk" },
     formula: "q_e = (C₀ - C_e) · V / m (Freundlich Adsorpsiyon İzotermi)",
     limits: "Sabit oda sıcaklığı (25°C) ve tek tip organik boyar madde varsayılmıştır; ağır metal iyonları için zeolit oranı artırılmalıdır.",
-    safety: "⚠️ GÜVENLİK: İnce aktif karbon tozu solunmamalıdır; kullanılmış filtre kartuşları düzenli değiştirilmelidir."
+    safety: "⚠️ GÜVENLİK: İnce aktif karbon tozu solunmamalıdır; kullanılmış filtre kartuşları düzenli değiştirilmelidir.",
+    benchSteps: [
+      { title: "Kirli Gri Su", desc: "Organik kirletici ve deterjan yüklü su kolona üstten verilir." },
+      { title: "Aktif Karbon Tutulumu", desc: "Mikro gözenekli karbon yüzeyi boyar ve organik molekülleri adsorbe eder." },
+      { title: "Zeolit İyon Değişimi", desc: "Doğal zeolit yatağı ağır metal ve amonyum iyonlarını tutar." },
+      { title: "pH Dengeli Çıkış", desc: "Kolon altından berrak ve pH ≈ 7.2 arıtılmış su elde edilir." }
+    ]
   },
   chem_electrolysis: {
     meb: "MEB 12. Sınıf Kimya · 12.1.4 Elektroliz & Yeşil Enerji",
@@ -1796,7 +2002,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Elektrolit Derişimi (%)", min: 1, max: 10, val: 4, unit: "%" },
     formula: "2 H₂O(s) + Elektrik Enerjisi → 2 H₂(g) + O₂(g) (V_H₂ : V_O₂ = 2 : 1)",
     limits: "İdeal gaz yasası koşullarında hacim oranı 2:1 alınmıştır; oksijenin suda kısmi çözünmesi gerçek ölçümlerde küçük sapma yaratır.",
-    safety: "⚠️ GÜVENLİK: Toplanan H₂ gazı yanıcıdır; kıvılcım ve açık alevden kesinlikle uzak tutulmalıdır."
+    safety: "⚠️ GÜVENLİK: Toplanan H₂ gazı yanıcıdır; kıvılcım ve açık alevden kesinlikle uzak tutulmalıdır.",
+    benchSteps: [
+      { title: "Güneş Güç Akışı", desc: "Fotovoltaik panelden gelen DC akım elektrotlara iletilir." },
+      { title: "Su Parçalanması", desc: "Elektrolit katkılı suda H⁺ ve OH⁻ iyonları elektrotlara göç eder." },
+      { title: "2:1 Gaz Birikimi", desc: "Katotta 2 hacim H₂ gazı, anotta 1 hacim O₂ gazı toplanır." },
+      { title: "Yeşil Yakıt Depolama", desc: "Saflaştırılan H₂ gazı temiz yakıt pili deposuna aktarılır." }
+    ]
   },
   bio_winogradsky: {
     meb: "MEB 9–12. Sınıf Biyoloji · Ekosistem & Kemosentez-Fotosentez",
@@ -1807,7 +2019,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Ortam Sıcaklığı (°C)", min: 15, max: 35, val: 24, unit: "°C" },
     formula: "6 CO₂ + 6 H₂O + Işık → C₆H₁₂O₆ + 6 O₂ (Simbiyotik Madde Döngüsü)",
     limits: "Kapalı mikro-ekosistem modeli 28 günlük kuluçka süresine göre kalibre edilmiştir; 40°C üzerinde enzim denatürasyonu başlar.",
-    safety: "⚠️ GÜVENLİK: Kolon kapağı tamamen hava sızdırmaz kapatılmamalıdır (biyogaz basıncı); deney sonrası eller yıkanmalıdır."
+    safety: "⚠️ GÜVENLİK: Kolon kapağı tamamen hava sızdırmaz kapatılmamalıdır (biyogaz basıncı); deney sonrası eller yıkanmalıdır.",
+    benchSteps: [
+      { title: "Oksijen Gradyanı", desc: "Silindir tabanı oksijensiz, üst su katmanı oksijence zengin hale gelir." },
+      { title: "Kükürt Döngüsü", desc: "Dip bakterileri H₂S üretir; mor kükürt bakterileri bunu kullanır." },
+      { title: "Fotosentetik Zon", desc: "Üst katmandaki alg ve siyanobakteriler ışıkla O₂ üretir." },
+      { title: "Kapalı Simbiyoz", desc: "Bir türün atığı diğerinin besini olarak kesintisiz döngü kurar." }
+    ]
   },
   bio_aquaponics: {
     meb: "MEB 9. Sınıf Biyoloji · 9.3.2 Azot Döngüsü & Sürdürülebilirlik",
@@ -1818,7 +2036,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Su Sirkülasyon Hızı (L/sa)", min: 20, max: 150, val: 70, unit: "L/sa" },
     formula: "NH₃ (Amonyak) → NO₂⁻ (Nitrit) → NO₃⁻ (Bitki Besini Nitrat)",
     limits: "Nitrifikasyon bakterilerinin koloni kurması gerçek sistemde 2–3 hafta sürer; ani pH değişimleri bakterileri yavaşlatır.",
-    safety: "⚠️ GÜVENLİK: Su pompası topraklı priz ve kaçak akım rölesi ile çalıştırılmalıdır."
+    safety: "⚠️ GÜVENLİK: Su pompası topraklı priz ve kaçak akım rölesi ile çalıştırılmalıdır.",
+    benchSteps: [
+      { title: "Amonyak Üretimi", desc: "Balık tankında oluşan NH₃ atıklı su biyofiltreye pompalanır." },
+      { title: "Nitrifikasyon", desc: "Nitrosomonas ve Nitrobacter bakterileri NH₃'ü önce NO₂⁻ sonra NO₃⁻ yapar." },
+      { title: "Bitki Beslenmesi", desc: "Bitki kökleri nitratı soğurarak hızla büyür ve suyu arıtır." },
+      { title: "Temiz Dönüş", desc: "Oksijenlenen tertemiz su tekrar balık tankına geri döner." }
+    ]
   },
   bio_stomata: {
     meb: "MEB 12. Sınıf Biyoloji · 12.3.3 Bitki Fizyolojisi & Stoma Kontrolü",
@@ -1829,7 +2053,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Işık Maruziyeti (%)", min: 10, max: 100, val: 70, unit: "%" },
     formula: "Turgor Basıncı ↑ → Stoma Açılır | Su Stresi ↑ → ABA Hormonu → Stoma Kapanır",
     limits: "C3 tipi ılıman iklim bitkileri baz alınmıştır; kaktüs gibi CAM bitkilerinde stomalar gece açılır.",
-    safety: "⚠️ GÜVENLİK: Mikroskop lamları kırılmaya karşı dikkatli tutulmalı, canlı bitki yapraklarına zarar verilmemelidir."
+    safety: "⚠️ GÜVENLİK: Mikroskop lamları kırılmaya karşı dikkatli tutulmalı, canlı bitki yapraklarına zarar verilmemelidir.",
+    benchSteps: [
+      { title: "Işık Uyarısı", desc: "Işık altında bekçi hücrelere K⁺ iyonları pompalanır." },
+      { title: "Turgor Şişmesi", desc: "Osmozla su alan bekçi hücreler şişerek stoma açıklığını açar." },
+      { title: "Gaz & Terleme", desc: "CO₂ yaprağa girerken su buharı transpirasyonla dışarı çıkar." },
+      { title: "Kuraklık Refleksi", desc: "Nem düştüğünde ABA hormonu salgılanır ve stoma kapanarak suyu korur." }
+    ]
   },
   bio_mycorrhiza: {
     meb: "MEB 9–10. Sınıf Biyoloji · Mutualizm & Toprak Ekosistemi",
@@ -1840,7 +2070,13 @@ const INTERACTIVE_LAB_META = {
     var2: { name: "Mikoriza Aşı Yoğunluğu", min: 1, max: 10, val: 6, unit: "br" },
     formula: "Kök Yüzey Alanı × (1 + 0.85 · Mikoriza) → Su Tutma Kapasitesi ↑",
     limits: "Tınlı-kumlu toprak yapısı temel alınmıştır; aşırı kimyasal fosforlu gübre mikoriza ortaklığını baskılar.",
-    safety: "⚠️ GÜVENLİK: Toprak ve biyokömür numuneleriyle çalışırken eldiven kullanılmalıdır."
+    safety: "⚠️ GÜVENLİK: Toprak ve biyokömür numuneleriyle çalışırken eldiven kullanılmalıdır.",
+    benchSteps: [
+      { title: "Yağmur Sızması", desc: "Yüzeye düşen yağmur suyu gözenekli toprak katmanına süzülür." },
+      { title: "Biyokömür Süngeri", desc: "Biyokömür mikro gözenekleri suyu sünger gibi tutarak sızmayı önler." },
+      { title: "Mikoriza Hif Ağı", desc: "Mantar hifleri kök emilim alanını 100 kat genişleterek suyu köke taşır." },
+      { title: "Kuraklık Kalkanı", desc: "Kök bölgesi nem rezervi uzun süre korunarak bitki stresi önlenir." }
+    ]
   }
 };
 
@@ -1906,7 +2142,7 @@ function buildExpSvgChart(pts, color, isMassFlat) {
       <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${h - pad}" stroke="#334155" stroke-width="1" />
       <polyline fill="none" stroke="${color}" stroke-width="2.5" points="${coords}" />
       <text x="${w - pad}" y="16" fill="${color}" font-size="10" font-weight="bold" text-anchor="end">
-        ${isMassFlat ? `Toplam Kütle: ${lastVal} g (Sabit)` : `Sonuç Çıktısı: %${lastVal}`}
+        ${isMassFlat ? `Toplam Kütle: ${lastVal}g (Sabit)` : `Sonuç Çıktısı: %${lastVal}`}
       </text>
     </svg>
   `;
@@ -1997,6 +2233,19 @@ function renderSubjectLabCards(items, containerId, accentColor) {
             <strong style="color:${accentColor};">🔬 Deney Düzeneği:</strong> ${escapeHtml(item.setup)}
           </div>
 
+          <div class="exp-steps-box">
+            <strong style="color:#e2e8f0;">📋 Bu Deneyde Neler Oldu? (Lise Seviyesi Adım Adım)</strong>
+            <ol>
+              ${meta.benchSteps.map(s => `<li>${escapeHtml(s.desc)}</li>`).join("")}
+            </ol>
+          </div>
+
+          <div style="margin-bottom:9px;">
+            <button type="button" class="btn-bench" onclick="openBenchModal('${item.id}')">
+              🔬 Laboratuvar Tezgahında Canlandır
+            </button>
+          </div>
+
           <div class="exp-builder-box">
             <div style="font-size:0.73rem; font-weight:800; color:#e2e8f0; margin-bottom:4px;">🧩 Deney Kurucu — Bileşenleri Ekle / Çıkar:</div>
             <div style="margin-bottom:7px;">
@@ -2040,10 +2289,10 @@ function renderSubjectLabCards(items, containerId, accentColor) {
         </div>
 
         <div style="display:grid; grid-template-columns: 1fr auto; gap:6px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="launchInspirationPreset('${item.id}')">
+          <button type="button" class="btn btn-accent btn-sm" onclick="launchInspirationPreset('${item.id}')">
             🚀 Simülasyon Labı'nda Model Kur
           </button>
-          <button type="button" class="btn btn-accent btn-sm" onclick="shareCustomExperiment('${item.id}')">
+          <button type="button" class="btn btn-sm" onclick="shareCustomExperiment('${item.id}')">
             🔗 Paylaş
           </button>
         </div>
@@ -2052,164 +2301,622 @@ function renderSubjectLabCards(items, containerId, accentColor) {
   }).join("");
 }
 
-function renderCurriculumAtlas(subjectKey, items, filterBarId, btnWrapId, detailId, countBadgeId, accentColor) {
-  const filterBar = document.getElementById(filterBarId);
-  const btnWrap = document.getElementById(btnWrapId);
-  const detail = document.getElementById(detailId);
-  const countBadge = document.getElementById(countBadgeId);
-  if (!filterBar || !btnWrap || !detail) return;
+/* ==================== LABORATUVAR TEZGAHI CANLANDIRMA MOTORU ==================== */
+const benchPlayer = {
+  expId: null,
+  playing: true,
+  progress: 0, // 0..1 arası (16 saniyelik döngü)
+  lastTs: 0,
+  rafId: null
+};
 
-  const activeFilter = state.atlasGradeFilter[subjectKey] || "all";
-  filterBar.innerHTML = GRADE_FILTER_TABS.map(tab => `
-    <button type="button" class="grade-pill-btn ${activeFilter === tab.key ? "active" : ""}" onclick="setAtlasGradeFilter('${subjectKey}', '${tab.key}')">
-      ${escapeHtml(tab.label)}
+function getAllInspirations() {
+  return [...PHYSICS_INSPIRATIONS, ...CHEMISTRY_INSPIRATIONS, ...BIOLOGY_INSPIRATIONS];
+}
+
+function openBenchModal(expId) {
+  const item = getAllInspirations().find(x => x.id === expId);
+  const meta = INTERACTIVE_LAB_META[expId];
+  if (!item || !meta) return;
+
+  benchPlayer.expId = expId;
+  benchPlayer.playing = true;
+  benchPlayer.progress = 0;
+  benchPlayer.lastTs = performance.now();
+
+  document.getElementById("benchModalTitle").textContent = `🔬 ${item.title}`;
+  document.getElementById("benchModalFormula").textContent = meta.formula;
+  document.getElementById("btnBenchPlayPause").textContent = "⏸ Duraklat";
+
+  const stepsRow = document.getElementById("benchStepsRow");
+  stepsRow.innerHTML = meta.benchSteps.map((s, idx) => `
+    <button type="button" class="bench-step-pill ${idx === 0 ? "active" : ""}" onclick="jumpBenchStep(${idx})">
+      <span class="bench-step-num">ADIM ${idx + 1}/4</span>
+      <span class="bench-step-name">${escapeHtml(s.title)}</span>
     </button>
   `).join("");
 
-  const filtered = activeFilter === "all" ? items : items.filter(x => x.grade === activeFilter);
-  if (countBadge) countBadge.textContent = `${filtered.length} Konu`;
+  document.getElementById("benchModalBackdrop").classList.add("open");
+  cancelAnimationFrame(benchPlayer.rafId);
+  benchPlayer.rafId = requestAnimationFrame(tickBenchAnimation);
+}
 
-  btnWrap.innerHTML = filtered.map((item, idx) => `
-    <button type="button" class="atlas-item-btn ${idx === 0 ? "selected" : ""}" onclick="selectCurriculumAtlasItem('${subjectKey}', '${item.id}', this)">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:3px;">
-        <span style="font-size:0.65rem; font-weight:800; color:${accentColor}; background:${accentColor}1f; padding:2px 7px; border-radius:999px;">${escapeHtml(item.gradeLabel)}</span>
-      </div>
-      <strong style="display:block; font-size:0.81rem; color:#f8fafc; line-height:1.3;">${escapeHtml(item.title)}</strong>
-      <span style="display:block; font-size:0.69rem; color:#94a3b8; margin-top:3px;">${escapeHtml(item.formula.slice(0, 46))}${item.formula.length > 46 ? "…" : ""}</span>
-    </button>
-  `).join("");
+function closeBenchModal() {
+  document.getElementById("benchModalBackdrop").classList.remove("open");
+  benchPlayer.playing = false;
+  cancelAnimationFrame(benchPlayer.rafId);
+}
 
-  if (filtered.length > 0) {
-    selectCurriculumAtlasItem(subjectKey, filtered[0].id);
+function toggleBenchPlayback() {
+  benchPlayer.playing = !benchPlayer.playing;
+  const btn = document.getElementById("btnBenchPlayPause");
+  btn.textContent = benchPlayer.playing ? "⏸ Duraklat" : "▶ Devam Et";
+  if (benchPlayer.playing) {
+    benchPlayer.lastTs = performance.now();
+    benchPlayer.rafId = requestAnimationFrame(tickBenchAnimation);
   }
 }
 
-function setAtlasGradeFilter(subjectKey, gradeKey) {
-  state.atlasGradeFilter[subjectKey] = gradeKey;
-  if (subjectKey === "physics") renderPhysicsAtlas();
-  else if (subjectKey === "chemistry") renderChemistryAtlas();
-  else if (subjectKey === "biology") renderBiologyAtlas();
+function restartBenchPlayback() {
+  benchPlayer.progress = 0;
+  benchPlayer.playing = true;
+  benchPlayer.lastTs = performance.now();
+  document.getElementById("btnBenchPlayPause").textContent = "⏸ Duraklat";
+  cancelAnimationFrame(benchPlayer.rafId);
+  benchPlayer.rafId = requestAnimationFrame(tickBenchAnimation);
 }
 
-function selectCurriculumAtlasItem(subjectKey, id, btnEl) {
-  const map = {
-    physics: [PHYSICS_ATLAS_ITEMS, "#physicsAtlasButtons", "physicsAtlasDetail", "#38bdf8"],
-    chemistry: [CHEMISTRY_ATLAS_ITEMS, "#chemistryAtlasButtons", "chemistryAtlasDetail", "#a855f7"],
-    biology: [BIOLOGY_ATLAS_ITEMS, "#biologyAtlasButtons", "biologyAtlasDetail", "#f59e0b"]
-  };
-  const [items, btnSelector, detailId, accentColor] = map[subjectKey] || [];
-  if (!items) return;
-  const item = items.find(x => x.id === id);
-  const detail = document.getElementById(detailId);
-  if (!item || !detail) return;
-  if (btnEl) {
-    document.querySelectorAll(`${btnSelector} .atlas-item-btn`).forEach(b => b.classList.remove("selected"));
-    btnEl.classList.add("selected");
+function jumpBenchStep(stepIdx) {
+  benchPlayer.progress = Math.min(0.98, stepIdx * 0.25 + 0.02);
+  renderBenchFrame(benchPlayer.expId, benchPlayer.progress);
+}
+
+function tickBenchAnimation(now) {
+  if (!document.getElementById("benchModalBackdrop").classList.contains("open")) return;
+  const dt = Math.min(0.1, (now - benchPlayer.lastTs) / 1000);
+  benchPlayer.lastTs = now;
+  if (benchPlayer.playing) {
+    benchPlayer.progress += dt / 15; // 15 sn tam döngü
+    if (benchPlayer.progress >= 1) benchPlayer.progress = 0;
   }
-  detail.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-      <strong style="font-size:1.0rem; color:${accentColor};">📘 ${escapeHtml(item.title)}</strong>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <span class="badge" style="color:${accentColor}; border-color:${accentColor}66;">🎓 ${escapeHtml(item.gradeLabel)}</span>
-        <span class="badge">${escapeHtml(item.unit)}</span>
-      </div>
-    </div>
-    <div style="font-family:ui-monospace, monospace; font-size:0.9rem; color:${accentColor}; background:#050914; padding:8px 11px; border-radius:7px; border:1px solid #1e293b; margin-bottom:9px;">
-      ${escapeHtml(item.formula)}
-    </div>
-    <p style="color:#f1f5f9; margin-bottom:6px;">${escapeHtml(item.summary)}</p>
-    <div class="atlas-subgrid">
-      <div class="atlas-subcard">
-        <strong style="color:${accentColor}; display:block; margin-bottom:3px;">🔎 Derinleştirme &amp; Özel Durumlar</strong>
-        <span style="color:#cbd5e1;">${escapeHtml(item.detailA)}</span>
-      </div>
-      <div class="atlas-subcard">
-        <strong style="color:#34d399; display:block; margin-bottom:3px;">🌍 Uygulama &amp; Laboratuvar Bağlantısı</strong>
-        <span style="color:#cbd5e1;">${escapeHtml(item.detailB)}</span>
-      </div>
-    </div>
-  `;
+  renderBenchFrame(benchPlayer.expId, benchPlayer.progress);
+  if (benchPlayer.playing) {
+    benchPlayer.rafId = requestAnimationFrame(tickBenchAnimation);
+  }
 }
 
-function renderPhysicsAtlas() {
-  renderCurriculumAtlas("physics", PHYSICS_ATLAS_ITEMS, "physicsGradeFilterBar", "physicsAtlasButtons", "physicsAtlasDetail", "physicsAtlasCountBadge", "#38bdf8");
+function lerpColor(hexA, hexB, t) {
+  const c1 = parseInt(hexA.slice(1), 16);
+  const c2 = parseInt(hexB.slice(1), 16);
+  const r = Math.round(((c1 >> 16) & 255) * (1 - t) + ((c2 >> 16) & 255) * t);
+  const g = Math.round(((c1 >> 8) & 255) * (1 - t) + ((c2 >> 8) & 255) * t);
+  const b = Math.round((c1 & 255) * (1 - t) + (c2 & 255) * t);
+  return `rgb(${r},${g},${b})`;
 }
 
-function renderChemistryAtlas() {
-  renderCurriculumAtlas("chemistry", CHEMISTRY_ATLAS_ITEMS, "chemistryGradeFilterBar", "chemistryAtlasButtons", "chemistryAtlasDetail", "chemistryAtlasCountBadge", "#a855f7");
+function drawBenchGrid(ctx, W, H) {
+  ctx.fillStyle = "#060c1a";
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.07)";
+  ctx.lineWidth = 1;
+  const step = 28;
+  for (let x = 0; x <= W; x += step) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+  }
+  for (let y = 0; y <= H; y += step) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
 }
 
-function renderBiologyAtlas() {
-  renderCurriculumAtlas("biology", BIOLOGY_ATLAS_ITEMS, "biologyGradeFilterBar", "biologyAtlasButtons", "biologyAtlasDetail", "biologyAtlasCountBadge", "#f59e0b");
-}
+function renderBenchFrame(expId, p) {
+  const canvas = document.getElementById("benchAnimCanvas");
+  const meta = INTERACTIVE_LAB_META[expId];
+  const st = getExpState(expId);
+  if (!canvas || !meta || !st) return;
 
-function renderPeriodicTable() {
-  const grid = document.getElementById("periodicTableGrid");
-  if (!grid) return;
+  const stepIdx = Math.min(3, Math.floor(p * 4));
+  document.querySelectorAll("#benchStepsRow .bench-step-pill").forEach((pill, idx) => {
+    pill.classList.toggle("active", idx === stepIdx);
+  });
+  document.getElementById("benchStepDescText").textContent = `Adım ${stepIdx + 1}: ${meta.benchSteps[stepIdx].desc}`;
 
-  const groupHeaders = [
-    "Per.", "1<br>1A", "2<br>2A", "3<br>3B", "4<br>4B", "5<br>5B", "6<br>6B",
-    "7<br>7B", "8<br>8B", "9<br>8B", "10<br>8B", "11<br>1B", "12<br>2B",
-    "13<br>3A", "14<br>4A", "15<br>5A", "16<br>6A", "17<br>7A", "18<br>8A"
-  ];
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width;
+  const H = canvas.height;
+  drawBenchGrid(ctx, W, H);
 
-  let html = groupHeaders.map((h, i) => `<div class="ptable-hdr" style="grid-row:1; grid-column:${i + 1};">${h}</div>`).join("");
+  const teleEl = document.getElementById("benchTelemetryBar");
 
-  for (let p = 1; p <= 7; p++) {
-    html += `<div class="ptable-period-lbl" style="grid-row:${p + 1}; grid-column:1;">${p}. P</div>`;
+  // 1. FİZİK DENEYLERİ
+  if (expId === "phys_bernoulli") {
+    const flow = st.v1;
+    const throatPct = st.v2;
+    const v1 = (flow / 20).toFixed(2);
+    const v2 = (v1 * (100 / throatPct)).toFixed(2);
+    const p1 = 185;
+    const p2 = Math.max(45, Math.round(p1 - (v2 * v2 - v1 * v1) * 14));
+
+    // Venturi Boru Hattı
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 4;
+    ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+    ctx.beginPath();
+    ctx.moveTo(90, 165); ctx.lineTo(290, 165);
+    ctx.lineTo(380, 195); ctx.lineTo(520, 195);
+    ctx.lineTo(610, 165); ctx.lineTo(810, 165);
+    ctx.lineTo(810, 275); ctx.lineTo(610, 275);
+    ctx.lineTo(520, 245); ctx.lineTo(380, 245);
+    ctx.lineTo(290, 275); ctx.lineTo(90, 275);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Manometre Tüpleri
+    const tubes = [
+      { x: 210, topY: 165, h: Math.round(p1 * 0.58), lbl: `P₁ = ${(p1 / 100).toFixed(2)} bar`, c: "#38bdf8" },
+      { x: 450, topY: 195, h: Math.round(p2 * 0.58), lbl: `P₂ = ${(p2 / 100).toFixed(2)} bar`, c: "#f59e0b" },
+      { x: 690, topY: 165, h: Math.round(p1 * 0.52), lbl: `P₃ = ${((p1 * 0.9) / 100).toFixed(2)} bar`, c: "#10b981" }
+    ];
+    tubes.forEach(tb => {
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(tb.x - 14, tb.topY - 125, 28, 125);
+      ctx.fillStyle = tb.c + "88";
+      ctx.fillRect(tb.x - 12, tb.topY - tb.h, 24, tb.h);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 12px monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(tb.lbl, tb.x, tb.topY - 134);
+    });
+
+    // Akış Parçacıkları (Dar boğazda hızlanır)
+    for (let i = 0; i < 16; i++) {
+      const phase = (p * 3.2 + i / 16) % 1;
+      const px = 100 + phase * 700;
+      const inThroat = px > 350 && px < 550;
+      const py = 220 + Math.sin(i * 2.1 + p * 12) * (inThroat ? 10 : 28);
+      ctx.fillStyle = inThroat ? "#fbbf24" : "#7dd3fc";
+      ctx.beginPath();
+      ctx.arc(px, py, inThroat ? 4.5 : 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    teleEl.textContent = `v₁ = ${v1} m/s  →  v₂ (Boğaz) = ${v2} m/s   |   P₁ = ${(p1/100).toFixed(2)} bar  >  P₂ = ${(p2/100).toFixed(2)} bar`;
   }
 
-  html += `
-    <div style="grid-row:7; grid-column:4; background:rgba(20,184,166,0.1); border:1px dashed rgba(20,184,166,0.45); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.62rem; color:#5eead4; font-weight:700;">
-      57–71<br>Lantanit
-    </div>
-    <div style="grid-row:8; grid-column:4; background:rgba(168,85,247,0.1); border:1px dashed rgba(168,85,247,0.45); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.62rem; color:#d8b4fe; font-weight:700;">
-      89–103<br>Aktinit
-    </div>
-  `;
+  else if (expId === "phys_joule") {
+    // Videodaki gibi Güneş + Işınlar + Siyah/Isınan Serpantin + Sıcak Su Tankı
+    const irr = st.v1;
+    const mass = st.v2;
+    const dT = Math.max(1, Math.round((p * (irr / 320) * 18) / Math.max(0.6, mass * 0.45)));
+    const qKJ = Math.round(mass * 4.186 * dT);
+    const fluidColor = lerpColor("#38bdf8", "#f97316", Math.min(1, p * 1.15));
 
-  html += PERIODIC_ELEMENTS.map(el => `
-    <button type="button" class="atom-tile ${el.z === 6 ? "selected" : ""}"
-      style="grid-row:${el.period + 1}; grid-column:${el.groupCol + 1}; border-top:3px solid ${el.color};"
-      onclick="selectPeriodicElement(${el.z}, this)">
-      <span class="atom-num">${el.z}</span>
-      <span class="atom-sym" style="color:${el.color};">${escapeHtml(el.sym)}</span>
-      <span class="atom-name">${escapeHtml(el.name)}</span>
-    </button>
-  `).join("");
+    // Güneş & Işınlar
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.arc(145, 76, 36, 0, Math.PI * 2);
+    ctx.fill();
 
-  grid.innerHTML = html;
-  selectPeriodicElement(6);
-}
+    ctx.strokeStyle = "#fde047";
+    ctx.lineWidth = 2.2;
+    for (let r = 0; r < 5; r++) {
+      const rayProg = Math.min(1, Math.max(0, (p * 1.8) - r * 0.08));
+      const endX = 180 + rayProg * (260 + r * 52);
+      const endY = 82 + rayProg * 42;
+      ctx.beginPath();
+      ctx.moveTo(175, 72 + r * 4);
+      ctx.quadraticCurveTo(260, 102 + r * 3, endX, endY);
+      ctx.stroke();
+    }
 
-function selectPeriodicElement(z, btnEl) {
-  const el = PERIODIC_ELEMENTS.find(x => x.z === z);
-  const box = document.getElementById("atomDetailBox");
-  if (!el || !box) return;
-  if (btnEl) {
-    document.querySelectorAll("#periodicTableGrid .atom-tile").forEach(b => b.classList.remove("selected"));
-    btnEl.classList.add("selected");
+    // Kollektör Çerçevesi
+    ctx.strokeStyle = lerpColor("#475569", "#f97316", Math.min(1, p * 1.2));
+    ctx.lineWidth = 4;
+    ctx.strokeRect(210, 122, 410, 175);
+
+    // S-Serpantin Boru
+    ctx.strokeStyle = fluidColor;
+    ctx.lineWidth = 11;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(120, 265);
+    ctx.lineTo(585, 265);
+    ctx.lineTo(585, 225);
+    ctx.lineTo(245, 225);
+    ctx.lineTo(245, 185);
+    ctx.lineTo(585, 185);
+    ctx.lineTo(585, 148);
+    ctx.lineTo(680, 148);
+    ctx.stroke();
+
+    // Isı Dalgaları (Adım 2-3)
+    if (p > 0.25) {
+      ctx.strokeStyle = "rgba(251, 146, 60, 0.75)";
+      ctx.lineWidth = 2;
+      for (let w = 0; w < 4; w++) {
+        const wx = 290 + w * 85;
+        const wy = 115 - ((p * 40 + w * 7) % 18);
+        ctx.beginPath();
+        ctx.moveTo(wx, wy);
+        ctx.quadraticCurveTo(wx + 8, wy - 7, wx, wy - 14);
+        ctx.stroke();
+      }
+    }
+
+    // Sağdaki Yalıtımlı Tank
+    ctx.strokeStyle = "#f97316";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(680, 118, 125, 178);
+    ctx.fillStyle = fluidColor;
+    ctx.fillRect(683, 185, 119, 108);
+
+    teleEl.textContent = `ΔT = +${dT}°C   |   Q = m·c·ΔT = ${qKJ} kJ   (m = ${mass} kg · I = ${irr} W/m²)`;
   }
-  box.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-      <strong style="font-size:0.98rem; color:${el.color};">⚛️ ${el.z} — ${escapeHtml(el.name)} (${escapeHtml(el.sym)})</strong>
-      <span class="badge" style="color:${el.color}; border-color:${el.color}66;">${el.period}. Periyot · ${escapeHtml(el.groupLabel)}</span>
-    </div>
-    <div style="font-size:0.79rem; color:#cbd5e1; margin-bottom:6px;">
-      <strong>Atom Kütlesi:</strong> ${escapeHtml(el.mass)} &nbsp;|&nbsp; <strong>Elektron Dizilimi:</strong> <code>${escapeHtml(el.config)}</code>
-    </div>
-    <p style="color:#f1f5f9;"><strong>Bilim &amp; Sürdürülebilirlik Rolü:</strong> ${escapeHtml(el.role)}</p>
-  `;
-}
 
-function renderAllSubjectLabs() {
-  renderSubjectLabCards(PHYSICS_INSPIRATIONS, "physicsInspirationGrid", "#38bdf8");
-  renderSubjectLabCards(CHEMISTRY_INSPIRATIONS, "chemistryInspirationGrid", "#a855f7");
-  renderSubjectLabCards(BIOLOGY_INSPIRATIONS, "biologyInspirationGrid", "#f59e0b");
-  renderPhysicsAtlas();
-  renderPeriodicTable();
-  renderChemistryAtlas();
-  renderBiologyAtlas();
+  else if (expId === "phys_rc") {
+    const cap = st.v1;
+    const res = st.v2;
+    const tau = ((cap * res) / 1000).toFixed(2);
+    const chargeRatio = Math.min(0.98, 1 - Math.exp(-p * 3.8));
+
+    // Devre Çerçevesi
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(110, 75, 360, 195);
+
+    // DC Kaynak
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(85, 145, 50, 55);
+    ctx.strokeStyle = "#f59e0b";
+    ctx.strokeRect(85, 145, 50, 55);
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "bold 13px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("DC 12V", 110, 177);
+
+    // Direnç R
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(220, 60, 90, 30);
+    ctx.strokeStyle = "#38bdf8";
+    ctx.strokeRect(220, 60, 90, 30);
+    ctx.fillStyle = "#e0f2fe";
+    ctx.fillText(`R = ${res} Ω`, 265, 80);
+
+    // Kondansatör C Plakaları & Yük Dolumu
+    ctx.fillStyle = "#060c1a";
+    ctx.fillRect(445, 145, 50, 55);
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(435, 155); ctx.lineTo(505, 155);
+    ctx.moveTo(435, 190); ctx.lineTo(505, 190);
+    ctx.stroke();
+    ctx.fillStyle = "#34d399";
+    ctx.fillText(`C = ${cap} mF`, 470, 224);
+
+    // Osiloskop Ekranı (Sağda)
+    ctx.fillStyle = "#040812";
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 2;
+    ctx.fillRect(545, 75, 290, 195);
+    ctx.strokeRect(545, 75, 290, 195);
+
+    // Dalgalı Giriş (Kesikli Sarı) & Düzeltilmiş RC Çıkış (Yeşil)
+    ctx.strokeStyle = "rgba(250, 204, 21, 0.55)";
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    for (let x = 0; x <= 260; x += 6) {
+      const y = 135 + Math.sin(x * 0.14 + p * 14) * 38;
+      if (x === 0) ctx.moveTo(560 + x, y); else ctx.lineTo(560 + x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let x = 0; x <= 260; x += 6) {
+      const damp = Math.max(0.08, 1 - chargeRatio * 0.88);
+      const y = 185 - chargeRatio * 48 + Math.sin(x * 0.14 + p * 14) * 38 * damp;
+      if (x === 0) ctx.moveTo(560 + x, y); else ctx.lineTo(560 + x, y);
+    }
+    ctx.stroke();
+
+    teleEl.textContent = `Zaman Sabiti τ = R·C = ${tau} sn   |   Kondansatör Doluluğu: %${Math.round(chargeRatio * 100)}   |   Dalgalanma Sönümleme Aktif`;
+  }
+
+  else if (expId === "phys_archimedes") {
+    const dens = st.v1;
+    const sep = Math.min(1, p * 1.25);
+
+    // Ayırma Kolonu
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(330, 48, 240, 245);
+
+    // Alt Tortu Katmanı
+    const sandH = 22 + sep * 26;
+    ctx.fillStyle = "#b45309";
+    ctx.fillRect(333, 290 - sandH, 234, sandH);
+
+    // Orta Su Katmanı
+    const waterTop = 105 + sep * 25;
+    ctx.fillStyle = "rgba(56, 189, 248, 0.55)";
+    ctx.fillRect(333, waterTop, 234, 290 - sandH - waterTop);
+
+    // Üst Yağ Katmanı
+    const oilH = 26 + sep * 22;
+    ctx.fillStyle = "rgba(250, 204, 21, 0.82)";
+    ctx.fillRect(333, waterTop - oilH, 234, oilH);
+
+    // Etiketler
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 12px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("🟡 Yağ Katmanı (d = 0.85 g/cm³)", 590, waterTop - 8);
+    ctx.fillText(`🔵 Saf Su (d = ${dens.toFixed(2)} g/cm³)`, 590, 195);
+    ctx.fillText("🟤 Çöken Kum/Tortu (d = 2.60 g/cm³)", 590, 276);
+
+    teleEl.textContent = `Faz Ayrışma Oranı: %${Math.round(sep * 100)}   |   Sıvı Yoğunluğu: ${dens.toFixed(2)} g/cm³   |   F_k = V_batan · d · g`;
+  }
+
+  // 2. KİMYA DENEYLERİ
+  else if (expId === "chem_lavoisier") {
+    const massTotal = (245.5 + st.v1).toFixed(2);
+    const balloonR = 24 + Math.min(1, p * 1.2) * 34;
+
+    // Dijital Terazi
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 3;
+    ctx.fillRect(295, 245, 310, 52);
+    ctx.strokeRect(295, 245, 310, 52);
+    ctx.fillStyle = "#060c1a";
+    ctx.fillRect(375, 256, 150, 30);
+    ctx.fillStyle = "#34d399";
+    ctx.font = "bold 16px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`${massTotal} g`, 450, 276);
+
+    // Erlenmayer Kap
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(420, 145); ctx.lineTo(480, 145);
+    ctx.lineTo(525, 242); ctx.lineTo(375, 242);
+    ctx.closePath();
+    ctx.stroke();
+
+    // Asit Çözeltisi & CO2 Kabarcıkları
+    ctx.fillStyle = "rgba(168, 85, 247, 0.35)";
+    ctx.beginPath();
+    ctx.moveTo(395, 198); ctx.lineTo(505, 198);
+    ctx.lineTo(522, 240); ctx.lineTo(378, 240);
+    ctx.closePath();
+    ctx.fill();
+
+    // Esnek Balon (CO2 ile şişer)
+    ctx.fillStyle = "rgba(56, 189, 248, 0.35)";
+    ctx.strokeStyle = "#38bdf8";
+    ctx.beginPath();
+    ctx.ellipse(450, 142 - balloonR, balloonR * 0.85, balloonR, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    teleEl.textContent = `Başlangıç Kütlesi: ${massTotal} g   =   Tepkime Sonrası Kütle: ${massTotal} g   (Kütle %100 Korundu)`;
+  }
+
+  else if (expId === "chem_carbonation") {
+    const turbidity = Math.min(1, p * 1.15);
+    const caco3H = Math.round(turbidity * 44);
+
+    // Reaktör Kabı
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(320, 75, 260, 215);
+
+    // Kireç Suyu (Berraktan süt beyazına döner)
+    ctx.fillStyle = `rgba(226, 232, 240, ${0.16 + turbidity * 0.52})`;
+    ctx.fillRect(323, 125, 254, 162);
+
+    // Tabanda CaCO3 Çökeltisi
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(323, 287 - caco3H, 254, caco3H);
+
+    // CO2 Gaz Borusu & Kabarcıklar
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(210, 95); ctx.lineTo(410, 95); ctx.lineTo(410, 245);
+    ctx.stroke();
+
+    for (let i = 0; i < 10; i++) {
+      const bx = 395 + ((i * 19) % 45);
+      const by = 240 - ((p * 180 + i * 22) % 110);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.beginPath(); ctx.arc(bx, by, 4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    teleEl.textContent = `CO₂ Akışı: ${st.v1} mL/dk   |   CaCO₃ Çökelti Oluşumu: %${Math.round(turbidity * 100)}   |   pH: ${(12.2 - turbidity * 3.1).toFixed(1)}`;
+  }
+
+  else if (expId === "chem_adsorption") {
+    const purity = Math.min(99, Math.round(35 + p * 64));
+
+    // Adsorpsiyon Kolonu
+    ctx.strokeStyle = "#a855f7";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(365, 45, 170, 245);
+
+    // Üst Kirli Su
+    ctx.fillStyle = "rgba(180, 83, 9, 0.55)";
+    ctx.fillRect(368, 65, 164, 55);
+
+    // Aktif Karbon Katmanı
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(368, 120, 164, 55);
+
+    // Zeolit Katmanı
+    ctx.fillStyle = "rgba(168, 85, 247, 0.45)";
+    ctx.fillRect(368, 175, 164, 50);
+
+    // Alt Arıtılmış Berrak Su
+    ctx.fillStyle = "rgba(16, 185, 129, 0.55)";
+    ctx.fillRect(368, 225, 164, 62);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 12px sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("1. Kirli Gri Su Girişi", 555, 95);
+    ctx.fillText(`2. Aktif Karbon (${st.v1} g)`, 555, 150);
+    ctx.fillText("3. Doğal Zeolit Yatağı", 555, 203);
+    ctx.fillText(`4. Arıtılmış Su (%${purity} Saf)`, 555, 260);
+
+    teleEl.textContent = `Adsorpsiyon Verimi: %${purity}   |   Aktif Karbon: ${st.v1} g   |   Temas Süresi: ${st.v2} dk`;
+  }
+
+  else if (expId === "chem_electrolysis") {
+    const h2Level = Math.min(110, Math.round(p * 110));
+    const o2Level = Math.round(h2Level / 2);
+
+    // Hofmann Voltametresi Tüpleri (Sol: H2, Sağ: O2)
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(320, 55, 55, 210); // Katot H2
+    ctx.strokeRect(525, 55, 55, 210); // Anot O2
+    ctx.fillRect(375, 185, 150, 24); // Köprü
+
+    // Gaz Boşlukları (H2 hacmi O2'nin 2 katı)
+    ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+    ctx.fillRect(322, 57, 51, h2Level);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
+    ctx.fillRect(527, 57, 51, o2Level);
+
+    // Kalan Su
+    ctx.fillStyle = "rgba(56, 189, 248, 0.55)";
+    ctx.fillRect(322, 57 + h2Level, 51, 206 - h2Level);
+    ctx.fillRect(527, 57 + o2Level, 51, 206 - o2Level);
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 13px monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`Katot: H₂ (${Math.round(h2Level * 0.4)} mL)`, 347, 42);
+    ctx.fillText(`Anot: O₂ (${Math.round(o2Level * 0.4)} mL)`, 552, 42);
+
+    teleEl.textContent = `V_H₂ : V_O₂ = ${Math.round(h2Level * 0.4)} mL : ${Math.round(o2Level * 0.4)} mL (Tam 2 : 1 Oranı)   |   Gerilim: ${st.v1} V`;
+  }
+
+  // 3. BİYOLOJİ DENEYLERİ
+  else if (expId === "bio_winogradsky") {
+    // Winogradsky Kolonu Katmanları
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(365, 45, 170, 245);
+
+    const zones = [
+      { y: 50, h: 60, c: "rgba(16, 185, 129, 0.55)", lbl: "Üst Zon: Oksijenli Alg & Siyanobakteri" },
+      { y: 110, h: 60, c: "rgba(168, 85, 247, 0.5)", lbl: "Orta Zon: Mor Kükürt Bakterileri" },
+      { y: 170, h: 55, c: "rgba(245, 158, 11, 0.45)", lbl: "Geçiş Zonu: Sülfat İndirgeyenler" },
+      { y: 225, h: 62, c: "rgba(120, 53, 15, 0.85)", lbl: "Dip Çamuru: Anaerobik Selüloz Ayrıştırıcılar" }
+    ];
+    zones.forEach((z, idx) => {
+      const alphaBoost = stepIdx >= idx ? 1 : 0.45;
+      ctx.globalAlpha = alphaBoost;
+      ctx.fillStyle = z.c;
+      ctx.fillRect(368, z.y, 164, z.h);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(z.lbl, 555, z.y + 34);
+    });
+    ctx.globalAlpha = 1;
+
+    teleEl.textContent = `Işık Şiddeti: ${st.v1} lux   |   Sıcaklık: ${st.v2}°C   |   Mikrobiyal Katman Olgunlaşması: %${Math.round(p * 100)}`;
+  }
+
+  else if (expId === "bio_aquaponics") {
+    // 3 Tanklı Akuaponik Döngü: Balık -> Bakteri -> Bitki
+    const boxes = [
+      { x: 110, title: "1. Balık Tankı (NH₃)", c: "#f59e0b" },
+      { x: 365, title: "2. Nitrifikasyon (NO₃⁻)", c: "#a855f7" },
+      { x: 620, title: "3. Hidroponik Bitki", c: "#10b981" }
+    ];
+    boxes.forEach((b, i) => {
+      ctx.strokeStyle = stepIdx >= i ? b.c : "#334155";
+      ctx.lineWidth = 3;
+      ctx.fillStyle = b.c + "22";
+      ctx.fillRect(b.x, 105, 170, 120);
+      ctx.strokeRect(b.x, 105, 170, 120);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(b.title, b.x + 85, 170);
+    });
+
+    // Akış Okları & Geri Dönüş Borusu
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(280, 165); ctx.lineTo(365, 165);
+    ctx.moveTo(535, 165); ctx.lineTo(620, 165);
+    ctx.moveTo(705, 225); ctx.lineTo(705, 270); ctx.lineTo(195, 270); ctx.lineTo(195, 225);
+    ctx.stroke();
+
+    teleEl.textContent = `NH₃ → NO₂⁻ → NO₃⁻ Dönüşümü: %${Math.min(99, Math.round(45 + p * 54))}   |   Biyofiltre: ${st.v1} m²   |   Debi: ${st.v2} L/sa`;
+  }
+
+  else if (expId === "bio_stomata") {
+    // Stoma Bekçi Hücreleri (Adım 1-2 açılır, Adım 4 kuraklık refleksiyle kapanır)
+    const openRatio = p < 0.72 ? Math.min(1, p * 1.5) : Math.max(0.12, 1 - (p - 0.72) * 3.2);
+    const gap = 6 + openRatio * 34;
+
+    ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 5;
+
+    // Sol Bekçi Hücre
+    ctx.beginPath();
+    ctx.ellipse(450 - 38 - gap * 0.4, 165, 34, 88, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Sağ Bekçi Hücre
+    ctx.beginPath();
+    ctx.ellipse(450 + 38 + gap * 0.4, 165, 34, 88, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    // Stoma Açıklığı (Por)
+    ctx.fillStyle = "#040812";
+    ctx.beginPath();
+    ctx.ellipse(450, 165, gap, 62, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    teleEl.textContent = `Stoma Açıklık Oranı: %${Math.round(openRatio * 100)}   |   Bağıl Nem: %${st.v1}   |   Durum: ${openRatio > 0.35 ? "Gaz Alışverişi Aktif" : "ABA Hormonu ile Su Koruması"}`;
+  }
+
+  else {
+    // bio_mycorrhiza
+    const retention = Math.min(96, Math.round(40 + st.v1 * 1.5 + st.v2 * 2.5 * p));
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(260, 75, 380, 210);
+
+    // Toprak & Biyokömür Katmanı
+    ctx.fillStyle = "rgba(120, 53, 15, 0.7)";
+    ctx.fillRect(263, 115, 374, 167);
+
+    // Mikoriza Hif Ağı Çizgileri
+    ctx.strokeStyle = "#fde68a";
+    ctx.lineWidth = 1.8;
+    for (let h = 0; h < 14; h++) {
+      ctx.beginPath();
+      ctx.moveTo(450, 115);
+      ctx.quadraticCurveTo(320 + h * 20, 175, 290 + h * 25, 130 + Math.min(140, p * 145));
+      ctx.stroke();
+    }
+
+    teleEl.textContent = `Kök Bölgesi Su Tutma Kapasitesi: %${retention}   |   Biyokömür: %${st.v1}   |   Mikoriza Yoğunluğu: ${st.v2} br`;
+  }
 }
 
 function launchInspirationPreset(expId) {
@@ -2217,354 +2924,535 @@ function launchInspirationPreset(expId) {
   const found = all.find(x => x.id === expId);
   if (!found) return;
   pushHistorySnapshot();
-  state.model = cloneData(found.preset);
+  state.model = validateAndNormalizeModel(found.preset);
   state.branches = [];
-  state.currentDay = state.model.days;
+  state.crisisEvent = "none";
+  state.feedback = { recycle: true, valve: true };
+  syncControlsFromState();
   switchLab("system");
   switchTab("studio");
-  syncControlsFromState();
   runFullSimulation();
-  showToast(`🚀 "${found.title}" çıkarımı Simülasyon Labı'na kuruldu!`);
+  showToast(`🚀 "${found.title}" çıkarımı Simülasyon Labı'na yüklendi!`);
 }
 
-function toggleLiteMode() {
-  state.liteMode = !state.liteMode;
-  document.body.classList.toggle("lite-mode", state.liteMode);
-  const btn = document.getElementById("btnLiteToggle");
-  if (btn) btn.textContent = state.liteMode ? "⚡ Lite Mod: Açık (Tasarruf)" : "⚡ Lite Mod: Kapalı";
-  showToast(state.liteMode ? "⚡ Düşük donanım / eski telefon tasarruf modu açıldı (animasyon ve gölgeler kapatıldı)." : "✨ Standart görsel mod geri yüklendi.");
-}
+/* ==================== PERİYODİK TABLO & 9–12. SINIF BİLGİ ATLASI ==================== */
+function renderPeriodicTable() {
+  const grid = document.getElementById("periodicTableGrid");
+  if (!grid) return;
 
-function toggleLanguage() {
-  state.lang = state.lang === "tr" ? "en" : "tr";
-  const isEn = state.lang === "en";
-  document.documentElement.lang = state.lang;
-  const titleEl = document.querySelector(".brand-title");
-  const subEl = document.getElementById("brandSubtitle");
-  if (titleEl) titleEl.textContent = isEn ? "🔬 Multi-Disciplinary Virtual Science & Simulation Studio" : "🔬 Çok Disiplinli Sanal Bilim & Simülasyon Stüdyosu";
-  if (subEl) subEl.textContent = isEn ? "4 Integrated Labs: System Dynamics · Physics (9–12) · Chemistry (9–12) · Biology (9–12)" : "4 Entegre Laboratuvar: Sistem Simülasyonu · Fizik (9–12) · Kimya (9–12) · Biyoloji (9–12)";
-  const labTexts = [
-    ["labBtnSystem", isEn ? "🌱 1. Simulation Lab" : "🌱 1. Simülasyon Labı", isEn ? "System Dynamics, Sustainability & Models" : "Sistem Dinamiği, Sürdürülebilirlik & Modeller"],
-    ["labBtnPhysics", isEn ? "⚡ 2. Physics Lab" : "⚡ 2. Fizik Labı", isEn ? "Experiments & Grades 9–12 Curriculum Atlas" : "Deneyler & 9–12. Sınıf Müfredat Bilgi Atlası"],
-    ["labBtnChemistry", isEn ? "🧪 3. Chemistry Lab" : "🧪 3. Kimya Labı", isEn ? "Experiments, Periodic Table & Grades 9–12 Atlas" : "Deneyler, Periyodik Tablo & 9–12. Sınıf Atlası"],
-    ["labBtnBiology", isEn ? "🧬 4. Biology Lab" : "🧬 4. Biyoloji Labı", isEn ? "Experiments & Grades 9–12 Curriculum Atlas" : "Deneyler & 9–12. Sınıf Müfredat Bilgi Atlası"]
-  ];
-  labTexts.forEach(([id, t, s]) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.querySelector(".lab-card-title").textContent = t;
-      el.querySelector(".lab-card-sub").textContent = s;
+  const byPos = {};
+  PERIODIC_ELEMENTS.forEach(el => {
+    byPos[`${el.period}-${el.groupCol}`] = el;
+  });
+
+  const groupNames = ["", "1A", "2A", "3B", "4B", "5B", "6B", "7B", "8B", "8B", "8B", "1B", "2B", "3A", "4A", "5A", "6A", "7A", "8A"];
+  let html = `<div class="ptable-hdr">P \\ G</div>`;
+  for (let c = 1; c <= 18; c++) {
+    html += `<div class="ptable-hdr">${groupNames[c]}</div>`;
+  }
+
+  for (let p = 1; p <= 7; p++) {
+    html += `<div class="ptable-period-lbl">${p}. Per</div>`;
+    for (let c = 1; c <= 18; c++) {
+      const el = byPos[`${p}-${c}`];
+      if (el) {
+        html += `
+          <button type="button" class="atom-tile" id="atomTile_${el.z}" style="border-top: 3px solid ${el.color};" onclick="selectPeriodicAtom(${el.z})" title="${escapeHtml(el.name)} (${el.groupLabel})">
+            <span class="atom-num">${el.z}</span>
+            <span class="atom-sym" style="color:${el.color};">${escapeHtml(el.sym)}</span>
+            <span class="atom-name">${escapeHtml(el.name)}</span>
+          </button>
+        `;
+      } else if (p === 6 && c === 3) {
+        html += `<div class="atom-tile" style="opacity:0.65; cursor:default; border-style:dashed;" title="Lantanitler (57–71)"><span class="atom-num">57–71</span><span class="atom-sym" style="font-size:0.75rem; color:#94a3b8;">La–Lu</span><span class="atom-name">Lantanit</span></div>`;
+      } else if (p === 7 && c === 3) {
+        html += `<div class="atom-tile" style="opacity:0.65; cursor:default; border-style:dashed;" title="Aktinitler (89–103)"><span class="atom-num">89–103</span><span class="atom-sym" style="font-size:0.75rem; color:#94a3b8;">Ac–Lr</span><span class="atom-name">Aktinit</span></div>`;
+      } else {
+        html += `<div></div>`;
+      }
     }
-  });
-  const tabTexts = [
-    ["tabBtnStudio", isEn ? "1. Simulation Studio" : "1. Simülasyon Stüdyosu"],
-    ["tabBtnGuide", isEn ? "2. Beginner Guide & Project Upload" : "2. İlkokul Rehberi & Kolay Proje Yükleme"]
-  ];
-  tabTexts.forEach(([id, label]) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = label;
-  });
-  const btnShare = document.querySelector("button[onclick='copyShareableUrl()']");
-  if (btnShare) btnShare.textContent = isEn ? "🔗 Share" : "🔗 Paylaş";
-  showToast(isEn ? "🌐 Switched to English interface mode." : "🌐 Türkçe arayüz moduna geçildi.");
+  }
+
+  grid.innerHTML = html;
+  selectPeriodicAtom(6);
 }
 
-function validateAndNormalizeModel(input) {
-  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Model bir JSON nesnesi olmalıdır.");
-  if (!Array.isArray(input.stocks) || input.stocks.length < 2 || input.stocks.length > 6) throw new Error("Model 2 ile 6 arasında depo içermelidir.");
-  const numberIn = (value, label, min, max) => {
-    const n = Number(value);
-    if (!Number.isFinite(n) || n < min || n > max) throw new Error(`${label} ${min}–${max} aralığında sayısal olmalıdır.`);
-    return n;
+function selectPeriodicAtom(z) {
+  const el = PERIODIC_ELEMENTS.find(x => x.z === z);
+  const box = document.getElementById("atomDetailBox");
+  if (!el || !box) return;
+  document.querySelectorAll(".atom-tile").forEach(btn => btn.classList.remove("selected"));
+  const activeTile = document.getElementById(`atomTile_${z}`);
+  if (activeTile) activeTile.classList.add("selected");
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <strong style="font-size:1rem; color:${el.color};">⚛️ ${escapeHtml(el.name)} (${escapeHtml(el.sym)}) — Atom No: ${el.z}</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <span class="badge">${el.period}. Periyot · ${escapeHtml(el.groupLabel)}</span>
+        <span class="badge">Bağıl Atom Kütlesi: ${escapeHtml(el.mass)}</span>
+        <span class="badge">Elektron Dizilimi: ${escapeHtml(el.config)}</span>
+      </div>
+    </div>
+    <p style="margin-top:8px; color:#e2e8f0; line-height:1.55;">
+      <strong>🌍 Bilim, Mühendislik ve Çevre Sistemlerindeki Rolü:</strong> ${escapeHtml(el.role)}
+    </p>
+  `;
+}
+
+function setAtlasGradeFilter(domain, gradeKey) {
+  state.atlasGradeFilter[domain] = gradeKey;
+  renderDomainAtlas(domain);
+}
+
+function renderDomainAtlas(domain) {
+  const config = {
+    physics: {
+      items: PHYSICS_ATLAS_ITEMS,
+      filterId: "physicsGradeFilterBar",
+      btnId: "physicsAtlasButtons",
+      detailId: "physicsAtlasDetail",
+      badgeId: "physicsAtlasCountBadge",
+      color: "#38bdf8"
+    },
+    chemistry: {
+      items: CHEMISTRY_ATLAS_ITEMS,
+      filterId: "chemistryGradeFilterBar",
+      btnId: "chemistryAtlasButtons",
+      detailId: "chemistryAtlasDetail",
+      badgeId: "chemistryAtlasCountBadge",
+      color: "#a855f7"
+    },
+    biology: {
+      items: BIOLOGY_ATLAS_ITEMS,
+      filterId: "biologyGradeFilterBar",
+      btnId: "biologyAtlasButtons",
+      detailId: "biologyAtlasDetail",
+      badgeId: "biologyAtlasCountBadge",
+      color: "#f59e0b"
+    }
+  }[domain];
+  if (!config) return;
+
+  const activeGrade = state.atlasGradeFilter[domain] || "all";
+  const filterBar = document.getElementById(config.filterId);
+  if (filterBar) {
+    filterBar.innerHTML = GRADE_FILTER_TABS.map(tab => `
+      <button type="button" class="grade-pill-btn ${activeGrade === tab.key ? "active" : ""}" onclick="setAtlasGradeFilter('${domain}', '${tab.key}')">
+        ${escapeHtml(tab.label)}
+      </button>
+    `).join("");
+  }
+
+  const filtered = activeGrade === "all"
+    ? config.items
+    : config.items.filter(item => item.grade === activeGrade);
+
+  const badgeEl = document.getElementById(config.badgeId);
+  if (badgeEl) badgeEl.textContent = `${filtered.length} Konu Gösteriliyor`;
+
+  const btnContainer = document.getElementById(config.btnId);
+  if (btnContainer) {
+    btnContainer.innerHTML = filtered.map((item, idx) => `
+      <button type="button" class="atlas-item-btn ${idx === 0 ? "selected" : ""}" data-atlas-domain="${domain}" id="atlasBtn_${item.id}" onclick="selectAtlasTopic('${domain}', '${item.id}')">
+        <span style="display:inline-block; font-size:0.66rem; font-weight:800; color:${config.color}; margin-bottom:3px;">${escapeHtml(item.gradeLabel)}</span>
+        <strong style="display:block; font-size:0.81rem; color:#f8fafc; line-height:1.3;">${escapeHtml(item.title)}</strong>
+        <span style="font-size:0.7rem; color:#94a3b8; display:block; margin-top:3px;">${escapeHtml(item.unit)}</span>
+      </button>
+    `).join("");
+  }
+
+  if (filtered.length > 0) {
+    selectAtlasTopic(domain, filtered[0].id);
+  }
+}
+
+function selectAtlasTopic(domain, topicId) {
+  const map = {
+    physics: [PHYSICS_ATLAS_ITEMS, "physicsAtlasDetail", "#38bdf8"],
+    chemistry: [CHEMISTRY_ATLAS_ITEMS, "chemistryAtlasDetail", "#a855f7"],
+    biology: [BIOLOGY_ATLAS_ITEMS, "biologyAtlasDetail", "#f59e0b"]
   };
-  const stocks = input.stocks.map((stock, i) => {
-    if (!stock || typeof stock !== "object") throw new Error(`${i + 1}. depo bilgisi geçersiz.`);
-    const capacity = numberIn(stock.capacity, `${i + 1}. depo kapasitesi`, 1, 1000000000);
-    const initial = numberIn(stock.initial, `${i + 1}. depo başlangıç seviyesi`, 0, capacity);
-    const rate = numberIn(stock.rate, `${i + 1}. depo akış oranı`, 0.001, 0.95);
-    const name = String(stock.name || `Depo ${i + 1}`).trim().slice(0, 80);
-    const unit = String(stock.unit || "birim").trim().slice(0, 16);
-    if (!name) throw new Error(`${i + 1}. depo adı boş olamaz.`);
-    return { name, capacity, initial, rate, unit };
-  });
-  const load = numberIn(input.load, "Günlük giriş yükü", 0, 1000000000);
-  const efficiency = numberIn(input.efficiency, "Verimlilik", 1, 100);
-  const maintenance = numberIn(input.maintenance, "Bakım aralığı", 1, 365);
-  const days = numberIn(input.days, "Simülasyon süresi", 1, 180);
-  return { ...input, title: String(input.title || "İsimsiz Proje").trim().slice(0, 120), description: String(input.description || "").trim().slice(0, 1000), load, efficiency, maintenance, days, stocks };
+  const [items, detailId, color] = map[domain] || [];
+  const item = items ? items.find(x => x.id === topicId) : null;
+  const box = document.getElementById(detailId);
+  if (!item || !box) return;
+
+  document.querySelectorAll(`[data-atlas-domain="${domain}"]`).forEach(b => b.classList.remove("selected"));
+  const activeBtn = document.getElementById(`atlasBtn_${topicId}`);
+  if (activeBtn) activeBtn.classList.add("selected");
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <span class="badge" style="color:${color}; border-color:${color}66; margin-right:6px;">${escapeHtml(item.gradeLabel)}</span>
+        <strong style="font-size:0.98rem; color:${color};">${escapeHtml(item.title)}</strong>
+      </div>
+      <span class="badge">${escapeHtml(item.unit)}</span>
+    </div>
+    <div style="margin-top:9px; padding:8px 10px; background:rgba(255,255,255,0.04); border-left:3px solid ${color}; border-radius:6px; font-family:ui-monospace, monospace; font-size:0.81rem; color:#f8fafc;">
+      <strong>📐 Temel Denklem / Kavram Yapısı:</strong> ${escapeHtml(item.formula)}
+    </div>
+    <p style="margin-top:9px; color:#e2e8f0; line-height:1.58;">${escapeHtml(item.summary)}</p>
+    <div class="atlas-subgrid">
+      <div class="atlas-subcard">
+        <strong style="color:${color}; display:block; margin-bottom:3px;">🔎 Derinlemesine Analiz &amp; Kural</strong>
+        <span style="color:#cbd5e1;">${escapeHtml(item.detailA || "")}</span>
+      </div>
+      <div class="atlas-subcard">
+        <strong style="color:#34d399; display:block; margin-bottom:3px;">🌍 Uygulama &amp; Laboratuvar Bağlantısı</strong>
+        <span style="color:#cbd5e1;">${escapeHtml(item.detailB || "")}</span>
+      </div>
+    </div>
+  `;
 }
 
-function parseCsvRows(raw) {
-  const firstLine = raw.split(/\r?\n/, 1)[0] || "";
-  const delimiter = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ";" : ",";
-  const rows = [];
-  let row = [], cell = "", quoted = false;
-  for (let i = 0; i < raw.length; i++) {
-    const ch = raw[i];
-    if (ch === '"' && quoted && raw[i + 1] === '"') { cell += '"'; i++; }
-    else if (ch === '"') quoted = !quoted;
-    else if (ch === delimiter && !quoted) { row.push(cell.trim()); cell = ""; }
-    else if ((ch === "\n" || ch === "\r") && !quoted) {
-      if (ch === "\r" && raw[i + 1] === "\n") i++;
-      row.push(cell.trim());
-      if (row.some(v => v !== "")) rows.push(row);
-      row = [];
-      cell = "";
-    } else cell += ch;
-  }
-  row.push(cell.trim());
-  if (row.some(v => v !== "")) rows.push(row);
-  if (quoted) throw new Error("CSV dosyasında kapatılmamış tırnak var.");
-  if (rows.length < 2) throw new Error("CSV en az bir başlık ve bir veri satırı içermelidir.");
-  const headers = rows[0].map(h => h.toLocaleLowerCase("tr-TR").replace(/\s+/g, "").replace(/[ıİ]/g, "i"));
-  if (new Set(headers).size !== headers.length) throw new Error("CSV başlıkları benzersiz olmalıdır.");
-  const data = rows.slice(1).map((r, ri) => {
-    if (r.length !== headers.length) throw new Error(`${ri + 2}. satırda sütun sayısı başlıklarla eşleşmiyor.`);
-    return r.map((v, ci) => {
-      const n = Number(v.replace(",", "."));
-      if (!Number.isFinite(n)) throw new Error(`${ri + 2}. satır, ${headers[ci]} sütununda sayısal olmayan değer var.`);
-      return n;
+function validateAndNormalizeModel(raw) {
+  const safeStocks = (Array.isArray(raw.stocks) && raw.stocks.length ? raw.stocks : MODEL_PRESETS.greywater2026.stocks)
+    .slice(0, 6)
+    .map((s, idx) => {
+      const cap = Math.max(100, Math.min(50000, Number(s.capacity) || 1000));
+      const init = Math.max(0, Math.min(cap, Number(s.initial) || Math.round(cap * 0.2)));
+      let rate = Number(s.rate);
+      if (!Number.isFinite(rate) || rate <= 0) rate = 0.22;
+      if (rate > 1) rate = rate / 100;
+      rate = Math.max(0.05, Math.min(0.6, rate));
+      return {
+        name: String(s.name || `Depo ${idx + 1}`).slice(0, 42),
+        capacity: cap,
+        initial: init,
+        rate,
+        unit: String(s.unit || "birim").slice(0, 12)
+      };
     });
-  });
-  return { headers, data };
-}
-
-function applyCsvSensorData(raw) {
-  const parsed = parseCsvRows(raw);
-  const model = cloneData(state.model);
-  const depotColumns = model.stocks.map((stock, i) => {
-    const byDefault = parsed.headers.indexOf(`depo${i + 1}`);
-    if (byDefault >= 0) return byDefault;
-    return parsed.headers.indexOf(stock.name.toLocaleLowerCase("tr-TR").replace(/\s+/g, ""));
-  });
-  const usable = depotColumns.map((col, i) => ({ col, i })).filter(x => x.col >= 0);
-  if (usable.length < 2) throw new Error("CSV'de en az iki depo sütunu bulunmalı. Başlıkları depo1, depo2... veya depo adlarıyla eşleştirin.");
-  const last = parsed.data[parsed.data.length - 1];
-  usable.forEach(({ col, i }) => {
-    const value = last[col];
-    if (value < 0 || value > model.stocks[i].capacity) throw new Error(`${model.stocks[i].name} ölçümü 0 ile kapasite arasında olmalıdır.`);
-    model.stocks[i].initial = value;
-  });
-  const normalizedModel = validateAndNormalizeModel(model);
-  const metadata = { rowCount: parsed.data.length, columns: usable.map(x => parsed.headers[x.col]), importedAt: new Date().toISOString() };
-  return { model: normalizedModel, metadata };
-}
-
-function simulateScenario(modelCfg, options = {}) {
-  modelCfg = validateAndNormalizeModel(modelCfg);
-  const days = Math.max(1, Math.min(180, Number(modelCfg.days)));
-  const stocks = modelCfg.stocks.map(s => ({ ...s }));
-  const n = stocks.length;
-  const levels = stocks.map(s => Math.max(0, Math.min(s.capacity, Number(s.initial) || 0)));
-  const history = [levels.slice()];
-  const dailyNetDeltas = [stocks.map(() => 0)];
-  const dailyNotes = ["Başlangıç durumu"];
-  const dailyStats = [{ effectiveInflow: Number(modelCfg.load) || 150, maintMult: 1, valveActive: false, recycleAdd: 0, overflowToday: 0 }];
-  let totalOverflow = 0;
-  let overflowDays = 0;
-  let totalInflow = 0;
-  let totalNetOutput = 0;
-  let clogSum = 0;
-  const baseEff = Math.max(0.2, Math.min(0.99, (Number(modelCfg.efficiency) || 80) / 100));
-  const maintDays = Math.max(2, Number(modelCfg.maintenance) || 12);
-  const crisis = options.crisisEvent || "none";
-  const climate = CLIMATE_PROFILES[options.climateRegion || "standard"] || CLIMATE_PROFILES.standard;
-  const branches = (Array.isArray(options.branches) ? options.branches : []).filter(br =>
-    br && Number.isInteger(br.from) && Number.isInteger(br.to) &&
-    br.from >= 0 && br.to >= 0 && br.from < n && br.to < n && br.from !== br.to &&
-    Number.isFinite(Number(br.ratio)) && Number(br.ratio) > 0 && Number(br.ratio) <= 0.5
-  );
-
-  for (let d = 1; d <= days; d++) {
-    const prevLevels = levels.slice();
-    const seasonalWave = climate.loadAmp * Math.sin((2 * Math.PI * d) / 30);
-    let loadFactor = Math.max(0.25, 1 + climate.loadOffset + seasonalWave);
-    let effPenalty = 0;
-    let note = "Normal akış";
-
-    if (crisis === "rain" && d >= 18 && d <= 25) { loadFactor *= 1.6; note = "⛈ Ani sağanak yük artışı (+%60)"; }
-    else if (crisis === "drought" && d >= 20 && d <= 36) { loadFactor *= 0.55; note = "☀ Yaz kuraklığı (giriş -%45)"; }
-    else if (crisis === "filter" && d >= 22 && d <= 32) { effPenalty = 0.28; note = "⚠ Filtre arızası (-%28 verim kaybı)"; }
-    else if (crisis === "compound" && d >= 20 && d <= 30) { loadFactor *= 1.55; effPenalty = 0.25; note = "🔥 Bileşik şok: Sağanak + Filtre arızası"; }
-    else if (crisis === "seasonal") {
-      if (d >= 12 && d <= 24) { loadFactor *= 0.55; note = "☀ Evre 1: Kuraklık stresi"; }
-      else if (d >= 25 && d <= 34) { loadFactor *= 1.65; note = "🌊 Evre 2: Ani sağanak şoku"; }
-    }
-
-    const daysSinceMaint = (d - 1) % maintDays;
-    const clogFactor = Math.min(0.45, (daysSinceMaint / maintDays) * 0.22 + effPenalty);
-    clogSum += clogFactor;
-
-    const valveSlowdown = options.feedback?.valve && levels[0] > stocks[0].capacity * 0.8 ? 0.62 : 1.0;
-    if (valveSlowdown < 1) note += " · 🛑 Vana freni devrede";
-
-    const recycleAdd = options.feedback?.recycle ? levels[n - 1] * 0.25 : 0;
-    if (recycleAdd > 0) levels[n - 1] -= recycleAdd;
-
-    const effectiveInflow = Math.max(0, Number(modelCfg.load) * loadFactor);
-    levels[0] += effectiveInflow;
-    levels[0] += recycleAdd;
-    totalInflow += effectiveInflow;
-
-    for (let i = 0; i < n; i++) {
-      if (climate.evapLoss > 0) levels[i] *= (1 - climate.evapLoss);
-      const rate = Math.max(0.05, Math.min(0.65, Number(stocks[i].rate) || 0.24));
-      const effectiveRate = rate * baseEff * (1 - clogFactor) * (i === 0 ? valveSlowdown : 1);
-      const flowOut = levels[i] * effectiveRate;
-      levels[i] = Math.max(0, levels[i] - flowOut);
-      if (i < n - 1) levels[i + 1] += flowOut;
-      else totalNetOutput += flowOut;
-    }
-
-    branches.forEach(br => {
-      if (br.from >= 0 && br.from < n && br.to >= 0 && br.to < n && br.from !== br.to) {
-        const transfer = levels[br.from] * Number(br.ratio);
-        levels[br.from] -= transfer;
-        levels[br.to] += transfer;
-      }
-    });
-
-    let dayOverflow = 0;
-    for (let i = 0; i < n; i++) {
-      if (levels[i] > stocks[i].capacity) {
-        const excess = levels[i] - stocks[i].capacity;
-        dayOverflow += excess;
-        levels[i] = stocks[i].capacity;
-      }
-    }
-    if (dayOverflow > 0.5) {
-      totalOverflow += dayOverflow;
-      overflowDays++;
-      note += ` · 🚨 Taşma: ${Math.round(dayOverflow)} model birimi`;
-    }
-
-    history.push(levels.slice());
-    dailyNetDeltas.push(levels.map((v, idx) => v - prevLevels[idx]));
-    dailyNotes.push(note);
-    dailyStats.push({ effectiveInflow, maintMult: 1 - clogFactor, valveActive: valveSlowdown < 1, recycleAdd, overflowToday: dayOverflow });
-  }
-
-  const avgClogPct = Math.round((clogSum / days) * 100);
-  const overflowPenalty = Math.min(48, overflowDays * 3.2 + (totalOverflow / Math.max(1, totalInflow)) * 55);
-  const healthScore = Math.max(12, Math.min(99, Math.round(100 - overflowPenalty - avgClogPct * 0.45 + (baseEff - 0.5) * 14)));
-  const resilienceIndex = Math.max(15, Math.min(99, Math.round(healthScore * 0.72 + (options.feedback?.valve ? 14 : 0) + (options.feedback?.recycle ? 8 : 0))));
-
-  let bottleneckIdx = -1;
-  let maxRatio = 0;
-  stocks.forEach((s, i) => {
-    const peak = Math.max(...history.map(row => row[i]));
-    const r = peak / Math.max(1, s.capacity);
-    if (r > maxRatio) { maxRatio = r; bottleneckIdx = i; }
-  });
 
   return {
-    days,
-    stocks,
-    history,
-    dailyNetDeltas,
-    dailyNotes,
-    dailyStats,
-    totalOverflow: Math.round(totalOverflow),
-    overflowDays,
-    totalInflow: Math.round(totalInflow),
-    totalNetOutput: Math.round(totalNetOutput),
-    avgClogPct,
-    healthScore,
-    resilienceIndex,
-    bottleneckIdx: maxRatio >= 0.88 ? bottleneckIdx : -1
+    title: String(raw.title || "Özel Sistem Modeli").slice(0, 72),
+    description: String(raw.description || "Kullanıcı tanımlı stok-akış simülasyon modeli").slice(0, 140),
+    load: Math.max(20, Math.min(2000, Number(raw.load) || 180)),
+    efficiency: Math.max(20, Math.min(99, Number(raw.efficiency) || 82)),
+    maintenance: Math.max(2, Math.min(45, Number(raw.maintenance) || 12)),
+    days: Math.max(15, Math.min(180, Number(raw.days) || 60)),
+    stocks: safeStocks
   };
 }
 
-function runFullSimulation(persist = true) {
-  const activeSim = simulateScenario(state.model, {
-    feedback: state.feedback,
-    crisisEvent: state.crisisEvent,
-    climateRegion: state.climateRegion,
-    branches: state.branches
-  });
-  state.lastSim = activeSim;
-  state.currentDay = Math.max(0, Math.min(state.currentDay, activeSim.days));
+function simulateSystem(model, options = {}) {
+  const stocks = model.stocks;
+  const n = stocks.length;
+  const days = model.days;
+  const eff = (options.efficiency ?? model.efficiency) / 100;
+  const maint = options.maintenance ?? model.maintenance;
+  const baseLoad = options.load ?? model.load;
+  const useRecycle = options.recycle ?? state.feedback.recycle;
+  const useValve = options.valve ?? state.feedback.valve;
+  const crisis = options.crisis ?? state.crisisEvent;
+  const climate = CLIMATE_PROFILES[options.climateRegion ?? state.climateRegion] || CLIMATE_PROFILES.standard;
+  const branches = options.branches ?? state.branches;
+  const noiseSeed = options.noiseSeed || 0;
 
-  let baselineSim = null;
-  if (state.abMode) {
-    baselineSim = simulateScenario(state.model, {
-      feedback: { recycle: false, valve: false },
-      crisisEvent: state.crisisEvent,
-      climateRegion: state.climateRegion,
-      branches: []
+  let levels = stocks.map(s => s.initial);
+  let totalUsefulOutput = 0;
+  let totalOverflow = 0;
+  let overflowDays = 0;
+  let clogAccum = 0;
+  let clogSamples = 0;
+  const overflowByStock = new Array(n).fill(0);
+  const dailyRecords = [];
+
+  for (let d = 0; d <= days; d++) {
+    const seasonFactor = 1 + climate.loadOffset + climate.loadAmp * Math.sin((2 * Math.PI * d) / 30);
+    let crisisMult = 1;
+    let filterPenalty = 1;
+    let eventNote = "Normal çalışma";
+
+    if (crisis === "rain" && d >= Math.floor(days * 0.35) && d <= Math.floor(days * 0.52)) {
+      crisisMult = 1.6;
+      eventNote = "⛈ Ani sağanak yük artışı (+%60)";
+    } else if (crisis === "drought" && d >= Math.floor(days * 0.35) && d <= Math.floor(days * 0.65)) {
+      crisisMult = 0.55;
+      eventNote = "☀ Yaz kuraklığı giriş düşüşü (-%45)";
+    } else if (crisis === "filter" && d >= Math.floor(days * 0.4) && d <= Math.floor(days * 0.6)) {
+      filterPenalty = 0.58;
+      eventNote = "⚠ Filtre arızası — aktarım kapasitesi düştü";
+    } else if (crisis === "compound" && d >= Math.floor(days * 0.38) && d <= Math.floor(days * 0.56)) {
+      crisisMult = 1.55;
+      filterPenalty = 0.62;
+      eventNote = "🔥 Bileşik şok: Sağanak + Filtre arızası";
+    } else if (crisis === "seasonal") {
+      if (d >= Math.floor(days * 0.22) && d < Math.floor(days * 0.48)) {
+        crisisMult = 0.55;
+        eventNote = "☀ Kuraklık evresi (Düşük akış)";
+      } else if (d >= Math.floor(days * 0.48) && d <= Math.floor(days * 0.66)) {
+        crisisMult = 1.65;
+        eventNote = "🌊 Kuraklık sonrası ani sağanak şoku";
+      }
+    }
+
+    const noiseMult = noiseSeed
+      ? 1 + 0.14 * Math.sin(d * 1.7 + noiseSeed * 3.1) + 0.08 * Math.cos(d * 0.9 + noiseSeed)
+      : 1;
+
+    const daysSinceMaint = d % Math.max(2, maint);
+    const maintWear = Math.max(0.55, 1 - (daysSinceMaint / Math.max(4, maint)) * 0.34);
+    const effectiveMaintFactor = maintWear * filterPenalty;
+
+    let valveBrake = 1;
+    const fill0 = levels[0] / stocks[0].capacity;
+    if (useValve && fill0 > 0.78) {
+      valveBrake = Math.max(0.32, 1 - (fill0 - 0.78) * 2.6);
+      eventNote += " · 🛑 Vana freni devrede";
+    }
+
+    const prevLastOut = d > 0 ? dailyRecords[d - 1].lastOut : 0;
+    const recycledIn = useRecycle ? prevLastOut * 0.25 : 0;
+
+    let externalInflow = baseLoad * Math.max(0.25, seasonFactor) * crisisMult * noiseMult * valveBrake;
+    if (state.importedSensorData && d < state.importedSensorData.length && !noiseSeed) {
+      const row = state.importedSensorData[d];
+      if (Number.isFinite(row.inflow)) externalInflow = row.inflow * valveBrake;
+    }
+
+    const totalInflow = externalInflow + recycledIn;
+    let dayOverflow = 0;
+    const flowsOut = new Array(n).fill(0);
+
+    levels[0] = Math.max(0, levels[0] * (1 - climate.evapLoss) + totalInflow);
+    if (levels[0] > stocks[0].capacity) {
+      const ov = levels[0] - stocks[0].capacity;
+      dayOverflow += ov;
+      overflowByStock[0] += ov;
+      levels[0] = stocks[0].capacity;
+    }
+
+    for (let i = 0; i < n; i++) {
+      const transferEff = i === n - 1 ? 1 : eff;
+      const rawOut = levels[i] * stocks[i].rate * effectiveMaintFactor;
+      const actualOut = Math.min(levels[i], rawOut);
+      levels[i] -= actualOut;
+      const usefulMoved = actualOut * transferEff;
+      flowsOut[i] = usefulMoved;
+
+      const outgoingBranches = branches.filter(b => b.from === i && b.to >= 0 && b.to < n && b.to !== i);
+      let branchedTotal = 0;
+      outgoingBranches.forEach(b => {
+        const share = usefulMoved * (b.ratio || 0.25);
+        branchedTotal += share;
+        levels[b.to] += share;
+        if (levels[b.to] > stocks[b.to].capacity) {
+          const ovB = levels[b.to] - stocks[b.to].capacity;
+          dayOverflow += ovB;
+          overflowByStock[b.to] += ovB;
+          levels[b.to] = stocks[b.to].capacity;
+        }
+      });
+
+      const mainForward = Math.max(0, usefulMoved - branchedTotal);
+      if (i < n - 1) {
+        levels[i + 1] = Math.max(0, levels[i + 1] * (1 - climate.evapLoss) + mainForward);
+        if (levels[i + 1] > stocks[i + 1].capacity) {
+          const ovNext = levels[i + 1] - stocks[i + 1].capacity;
+          dayOverflow += ovNext;
+          overflowByStock[i + 1] += ovNext;
+          levels[i + 1] = stocks[i + 1].capacity;
+        }
+      } else {
+        totalUsefulOutput += mainForward;
+      }
+    }
+
+    if (dayOverflow > 0.5) overflowDays++;
+    totalOverflow += dayOverflow;
+    const dayClog = Math.max(0, Math.min(95, Math.round((1 - effectiveMaintFactor * eff) * 100)));
+    clogAccum += dayClog;
+    clogSamples++;
+
+    dailyRecords.push({
+      day: d,
+      levels: [...levels],
+      inflow: Math.round(totalInflow * 10) / 10,
+      lastOut: flowsOut[n - 1],
+      overflow: Math.round(dayOverflow * 10) / 10,
+      maintFactor: Math.round(effectiveMaintFactor * 100),
+      valveBrake: Math.round(valveBrake * 100),
+      recycledIn: Math.round(recycledIn * 10) / 10,
+      eventNote
     });
   }
-  state.lastBaselineSim = baselineSim;
 
-  updateKpisAndImpacts(activeSim, baselineSim);
-  drawFlowDiagram(activeSim, state.currentDay);
-  drawTimeSeriesChart(activeSim, baselineSim, state.currentDay);
-  updateCausalXray(activeSim, state.currentDay);
-  if (persist) saveStateToStorage();
+  let bottleneckIdx = -1;
+  let maxOv = 0;
+  overflowByStock.forEach((v, idx) => {
+    if (v > maxOv) { maxOv = v; bottleneckIdx = idx; }
+  });
+  if (bottleneckIdx === -1) {
+    let maxFill = 0;
+    dailyRecords.forEach(rec => {
+      rec.levels.forEach((lv, idx) => {
+        const ratio = lv / stocks[idx].capacity;
+        if (ratio > maxFill) { maxFill = ratio; bottleneckIdx = idx; }
+      });
+    });
+  }
+
+  const avgClog = Math.round(clogAccum / Math.max(1, clogSamples));
+  const healthScore = Math.max(12, Math.min(99, Math.round(100 - overflowDays * 1.4 - avgClog * 0.45)));
+
+  return {
+    dailyRecords,
+    totalUsefulOutput: Math.round(totalUsefulOutput),
+    totalOverflow: Math.round(totalOverflow),
+    overflowDays,
+    avgClog,
+    healthScore,
+    bottleneckIdx
+  };
 }
 
-function updateKpisAndImpacts(sim, baseSim) {
+function runFullSimulation() {
+  state.lastSim = simulateSystem(state.model);
+  state.lastBaselineSim = simulateSystem(state.model, {
+    recycle: false,
+    valve: false,
+    crisis: "none",
+    climateRegion: "standard"
+  });
+
+  if (state.currentDay > state.model.days) state.currentDay = state.model.days;
+  const slider = document.getElementById("timelineSlider");
+  if (slider) {
+    slider.max = state.model.days;
+    slider.value = state.currentDay;
+  }
+
+  updateDashboardKpis();
+  renderDayVisuals(state.currentDay);
+  drawTimeSeriesChart();
+  saveStateToStorage();
+}
+
+function updateDashboardKpis() {
+  const sim = state.lastSim;
+  const base = state.lastBaselineSim;
+  if (!sim) return;
+
   document.getElementById("canvasProjectTitle").textContent = state.model.title;
-  document.getElementById("canvasProjectDesc").textContent = state.model.description || "";
-  document.getElementById("activeModelBadge").textContent = state.model.title.slice(0, 18);
+  document.getElementById("canvasProjectDesc").textContent = state.model.description;
+  document.getElementById("activeModelBadge").textContent = `${state.model.stocks.length} Depo · ${state.model.days}g`;
 
   const scoreEl = document.getElementById("kpiHealthScore");
   scoreEl.textContent = `${sim.healthScore}/100`;
-  scoreEl.style.color = sim.healthScore >= 75 ? "#10b981" : sim.healthScore >= 50 ? "#f59e0b" : "#ef4444";
-
-  const deltaEl = document.getElementById("kpiHealthDelta");
-  if (baseSim) {
-    const diff = sim.healthScore - baseSim.healthScore;
-    deltaEl.textContent = diff >= 0 ? `Kontrole göre +${diff} puan` : `Kontrole göre ${diff} puan`;
-  } else {
-    deltaEl.textContent = sim.healthScore >= 75 ? "Yüksek kararlılık" : "İyileştirme önerilir";
-  }
+  scoreEl.style.color = sim.healthScore >= 75 ? "var(--primary)" : sim.healthScore >= 50 ? "var(--warn)" : "var(--danger)";
+  const diff = sim.healthScore - base.healthScore;
+  document.getElementById("kpiHealthDelta").textContent = state.abMode
+    ? `Kontrole göre ${diff >= 0 ? "+" : ""}${diff} puan`
+    : (sim.healthScore >= 75 ? "Dengeli çalışma" : "İyileştirme önerilir");
 
   document.getElementById("kpiOverflowDays").textContent = `${sim.overflowDays} gün`;
-  document.getElementById("kpiOverflowSub").textContent = sim.overflowDays === 0 ? "Sıfır taşma başarısı" : `Toplam ${sim.totalOverflow} model birimi taşma`;
-  document.getElementById("kpiClogPct").textContent = `%${sim.avgClogPct}`;
-  document.getElementById("kpiClogSub").textContent = `Bakım: her ${state.model.maintenance} günde`;
-  document.getElementById("kpiNetOutput").textContent = `${sim.totalNetOutput} model birimi`;
-  document.getElementById("kpiOutputSub").textContent = `Dayanıklılık: ${sim.resilienceIndex}/100`;
+  document.getElementById("kpiOverflowSub").textContent = sim.overflowDays === 0 ? "Sıfır taşma başarısı" : `Toplam ${sim.totalOverflow} br taşma`;
+
+  document.getElementById("kpiClogPct").textContent = `%${sim.avgClog}`;
+  document.getElementById("kpiNetOutput").textContent = `${sim.totalUsefulOutput} br`;
 
   const bnBadge = document.getElementById("bottleneckBadge");
+  const bnStock = state.model.stocks[sim.bottleneckIdx];
+  if (sim.overflowDays > 0 && bnStock) {
+    bnBadge.textContent = `Darboğaz: ${bnStock.name}`;
+    bnBadge.style.color = "#fecaca";
+    bnBadge.style.borderColor = "rgba(239,68,68,0.5)";
+  } else {
+    bnBadge.textContent = "Sistem Dengeli";
+    bnBadge.style.color = "var(--accent)";
+    bnBadge.style.borderColor = "rgba(56,189,248,0.35)";
+  }
+
   const callout = document.getElementById("studioCallout");
-  if (sim.bottleneckIdx >= 0) {
-    const bnStock = sim.stocks[sim.bottleneckIdx];
-    bnBadge.textContent = `⚠ Darboğaz: ${bnStock.name}`;
-    bnBadge.style.color = "#fbbf24";
+  if (sim.overflowDays > 3 && bnStock) {
     callout.style.display = "block";
     callout.className = "callout-box warn";
-    callout.innerHTML = `<strong>🔍 Akıllı Darboğaz Teşhisi:</strong> <em>${escapeHtml(bnStock.name)}</em> deposu kapasite sınırına dayanıyor. Kapasitesini %20 artırmayı, çıkış hızını yükseltmeyi veya <strong>🛑 Otomatik Taşma Vana Freni</strong>ni açmayı deneyin.`;
+    callout.innerHTML = state.audienceMode === "kid"
+      ? `🎒 <strong>İpucu:</strong> <strong>${escapeHtml(bnStock.name)}</strong> kovası çok hızlı dolup taşıyor! Sağ üstteki <strong>🤖 Eko-Bilim AI → Otomatik Optimize Et</strong> düğmesine basarak vanaları ayarlayabilirsin.`
+      : `⚠ <strong>Sistem Uyarısı:</strong> <strong>${escapeHtml(bnStock.name)}</strong> ünitesinde ${sim.overflowDays} gün taşma gözlendi. Kapasiteyi artırın, çıkış hızını yükseltin veya <strong>Otomatik Taşma Vana Freni</strong>ni etkinleştirin.`;
+  } else if (state.abMode) {
+    callout.style.display = "block";
+    callout.className = "callout-box";
+    callout.innerHTML = `⚖ <strong>A/B Deney Kıyaslaması:</strong> Aktif senaryo (<strong>${sim.healthScore}/100</strong>), geri beslemesiz kontrol senaryosuna (<strong>${base.healthScore}/100</strong>) kıyasla <strong>${diff >= 0 ? "+" : ""}${diff} puan</strong> fark yarattı.`;
   } else {
-    bnBadge.textContent = "✓ Sistem Dengeli";
-    bnBadge.style.color = "#38bdf8";
-    if (sim.overflowDays === 0) {
-      callout.style.display = "none";
+    callout.style.display = "none";
+  }
+
+  const co2Kg = Math.round(sim.totalUsefulOutput * 0.42);
+  const waterM3 = (sim.totalUsefulOutput * 0.012).toFixed(1);
+  const roiMonths = Math.max(8, Math.round(36 - sim.healthScore * 0.22));
+  document.getElementById("impactCo2Text").textContent = `~${co2Kg} kg CO₂ eşdeğeri tutulum / tasarruf (${Math.max(1, Math.round(co2Kg / 21))} ağaç/yıl)`;
+  document.getElementById("impactWaterText").textContent = `~${waterM3} m³ temiz kaynak geri kazanımı (kayıp: ${sim.totalOverflow} br)`;
+  document.getElementById("impactRoiText").textContent = `~${roiMonths} ay tahmini sistem geri dönüş süresi`;
+}
+
+function renderDayVisuals(dayIndex) {
+  const sim = state.lastSim;
+  if (!sim || !sim.dailyRecords.length) return;
+  const idx = Math.max(0, Math.min(sim.dailyRecords.length - 1, Number(dayIndex) || 0));
+  state.currentDay = idx;
+  const rec = sim.dailyRecords[idx];
+
+  document.getElementById("timelineDayReadout").textContent = `Gün ${idx} / ${state.model.days}`;
+  document.getElementById("dayEventNote").textContent = `Gün ${idx} Durumu: ${rec.eventNote} · Giriş: ${rec.inflow} br/gün`;
+
+  updateCausalXray(idx, rec);
+  drawStockFlowDiagram(rec);
+  drawTimeSeriesChart();
+}
+
+function updateCausalXray(dayIdx, rec) {
+  const sim = state.lastSim;
+  const base = state.lastBaselineSim;
+  const daySpan = document.getElementById("xrayDayNum");
+  if (daySpan) daySpan.textContent = dayIdx;
+
+  const totalCurrent = rec.levels.reduce((a, b) => a + b, 0);
+  const prevRec = dayIdx > 0 ? sim.dailyRecords[dayIdx - 1] : rec;
+  const prevTotal = prevRec.levels.reduce((a, b) => a + b, 0);
+  const netDelta = Math.round((totalCurrent - prevTotal) * 10) / 10;
+
+  const baseRec = base && base.dailyRecords[dayIdx] ? base.dailyRecords[dayIdx] : rec;
+  const baseTotal = baseRec.levels.reduce((a, b) => a + b, 0);
+  const policyGain = Math.round(totalCurrent - baseTotal);
+
+  const polarityBadge = document.getElementById("xrayPolarityBadge");
+  if (polarityBadge) {
+    if (rec.overflow > 0) {
+      polarityBadge.textContent = "⊕ Taşma / Aşırı Yük Baskısı";
+      polarityBadge.style.color = "#fecaca";
+      polarityBadge.style.borderColor = "rgba(239,68,68,0.5)";
+    } else if (state.feedback.valve && rec.valveBrake < 95) {
+      polarityBadge.textContent = "⊖ Dengeleyici Vana Döngüsü Aktif";
+      polarityBadge.style.color = "#6ee7b7";
+      polarityBadge.style.borderColor = "rgba(16,185,129,0.5)";
     } else {
-      callout.style.display = "block";
-      callout.className = "callout-box";
-      callout.innerHTML = `<strong>💡 Gözlem:</strong> Zirve yük günlerinde ${sim.overflowDays} gün taşma oluştu. Filtre bakım aralığını kısaltmak taşmayı önleyebilir.`;
+      polarityBadge.textContent = "⚖ Kararlı Akış Rejimi";
+      polarityBadge.style.color = "#7dd3fc";
+      polarityBadge.style.borderColor = "rgba(56,189,248,0.45)";
     }
   }
 
-  const co2SavedKg = Math.round(sim.totalNetOutput * 0.42);
-  const waterSavedM3 = (sim.totalNetOutput * 0.012).toFixed(1);
-  const annualSavingTL = Math.round(sim.totalNetOutput * (365 / sim.days) * 1.85);
-  const paybackMonths = Math.max(4, Math.min(48, Math.round(28000 / Math.max(800, annualSavingTL / 12))));
+  document.getElementById("xrayInflowVal").textContent = `${rec.inflow} br/g`;
+  document.getElementById("xrayMaintVal").textContent = `%${rec.maintFactor}`;
+  document.getElementById("xrayLoopVal").textContent = `Vana %${rec.valveBrake} · +${rec.recycledIn} br`;
+  document.getElementById("xrayResilienceVal").textContent = `${sim.healthScore}/100`;
 
-  document.getElementById("impactCo2Text").innerHTML = `<strong>~${co2SavedKg} kg CO₂e</strong> eşdeğeri emisyon önlendi (${Math.max(1, Math.round(co2SavedKg / 21))} yetişkin ağacın yıllık tutulumuna denk).`;
-  document.getElementById("impactWaterText").innerHTML = `<strong>~${waterSavedM3} m³</strong> birincil kaynak geri kazanıldı; sistem net verim oranı <strong>%${Math.round((sim.totalNetOutput / Math.max(1, sim.totalInflow)) * 100)}</strong>.`;
-  document.getElementById("impactRoiText").innerHTML = `Yıllık ~<strong>${annualSavingTL.toLocaleString("tr-TR")} ₺</strong> kaynak tasarrufu ile tahmini geri dönüş süresi <strong>~${paybackMonths} ay</strong>.`;
-
-  const slider = document.getElementById("timelineSlider");
-  slider.max = sim.days;
-  slider.value = state.currentDay;
-  document.getElementById("timelineDayReadout").textContent = `Gün ${state.currentDay} / ${sim.days}`;
-  document.getElementById("dayEventNote").textContent = `Gün ${state.currentDay} Durumu: ${sim.dailyNotes[state.currentDay] || "Normal akış"}`;
+  const expText = document.getElementById("xrayExplanationText");
+  if (expText) {
+    expText.innerHTML =
+      `<strong>Gün ${dayIdx} Nedensellik Özeti:</strong> Sistemdeki toplam stok bir önceki güne göre <strong>${netDelta >= 0 ? "+" : ""}${netDelta} br</strong> değişti. ` +
+      `Bakım aşınma çarpanı <strong>%${rec.maintFactor}</strong> düzeyinde; ` +
+      (rec.overflow > 0
+        ? `kapasite sınırı aşıldığı için bu gün <strong>${rec.overflow} br taşma kaybı</strong> oluştu.`
+        : `geri besleme ve akıllı vana ayarları sayesinde kontrol senaryosuna göre <strong>${policyGain >= 0 ? "+" : ""}${policyGain} br</strong> rezerv farkı korundu.`);
+  }
 }
 
-function drawFlowDiagram(sim, dayIdx) {
+function drawStockFlowDiagram(rec) {
   const canvas = document.getElementById("flowCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -2572,354 +3460,213 @@ function drawFlowDiagram(sim, dayIdx) {
   const H = canvas.height;
   ctx.clearRect(0, 0, W, H);
 
-  const n = sim.stocks.length;
-  const levels = sim.history[dayIdx] || sim.history[sim.history.length - 1];
-  const padX = 36;
+  const stocks = state.model.stocks;
+  const n = stocks.length;
+  const marginX = 48;
   const gap = 36;
-  const boxW = Math.min(185, (W - padX * 2 - gap * (n - 1)) / n);
-  const boxH = 114;
-  const startX = (W - (boxW * n + gap * (n - 1))) / 2;
-  const boxY = 56;
+  const boxW = Math.min(175, Math.floor((W - marginX * 2 - gap * (n - 1)) / n));
+  const boxH = 112;
+  const startX = Math.floor((W - (boxW * n + gap * (n - 1))) / 2);
+  const startY = 54;
+
   const centers = [];
 
   for (let i = 0; i < n; i++) {
     const x = startX + i * (boxW + gap);
-    const st = sim.stocks[i];
-    const lvl = levels[i] || 0;
-    const pct = Math.max(0, Math.min(1, lvl / Math.max(1, st.capacity)));
+    const y = startY;
+    centers.push({ x: x + boxW / 2, y: y + boxH / 2, left: x, right: x + boxW, top: y, bottom: y + boxH });
+
+    const level = rec.levels[i] || 0;
+    const pct = Math.min(1, level / stocks[i].capacity);
     const color = STOCK_COLORS[i % STOCK_COLORS.length];
-    centers.push({ x: x + boxW / 2, y: boxY + boxH / 2, left: x, right: x + boxW, top: boxY, bottom: boxY + boxH });
-
-    if (i < n - 1) {
-      const nextX = startX + (i + 1) * (boxW + gap);
-      const midY = boxY + boxH / 2;
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(x + boxW + 4, midY);
-      ctx.lineTo(nextX - 8, midY);
-      ctx.stroke();
-
-      ctx.fillStyle = "#38bdf8";
-      ctx.beginPath();
-      ctx.moveTo(nextX - 4, midY);
-      ctx.lineTo(nextX - 13, midY - 6);
-      ctx.lineTo(nextX - 13, midY + 6);
-      ctx.closePath();
-      ctx.fill();
-    }
 
     ctx.fillStyle = "#0f172a";
-    ctx.strokeStyle = i === sim.bottleneckIdx ? "#f59e0b" : color;
-    ctx.lineWidth = i === sim.bottleneckIdx ? 3 : 2;
+    ctx.strokeStyle = pct > 0.92 ? "#ef4444" : color;
+    ctx.lineWidth = pct > 0.92 ? 3 : 2;
     ctx.beginPath();
-    ctx.roundRect(x, boxY, boxW, boxH, 10);
+    ctx.roundRect(x, y, boxW, boxH, 10);
     ctx.fill();
     ctx.stroke();
 
-    const fillH = (boxH - 8) * pct;
-    ctx.fillStyle = pct >= 0.9 ? "rgba(239, 68, 68, 0.32)" : color + "33";
+    const fillH = Math.round((boxH - 6) * pct);
+    ctx.fillStyle = color + "44";
     ctx.beginPath();
-    ctx.roundRect(x + 4, boxY + boxH - 4 - fillH, boxW - 8, fillH, 7);
+    ctx.roundRect(x + 3, y + boxH - 3 - fillH, boxW - 6, fillH, 7);
     ctx.fill();
 
     ctx.fillStyle = "#f8fafc";
     ctx.font = "bold 12px sans-serif";
     ctx.textAlign = "center";
-    const shortName = st.name.length > 20 ? st.name.slice(0, 19) + "…" : st.name;
-    ctx.fillText(shortName, x + boxW / 2, boxY + 22);
+    const label = stocks[i].name.length > 20 ? stocks[i].name.slice(0, 19) + "…" : stocks[i].name;
+    ctx.fillText(label, x + boxW / 2, y + 22);
 
-    ctx.fillStyle = color;
-    ctx.font = "bold 16px monospace";
-    ctx.fillText(`${Math.round(lvl)} / ${st.capacity}`, x + boxW / 2, boxY + 56);
+    ctx.font = "bold 15px monospace";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(`${Math.round(level)} / ${stocks[i].capacity}`, x + boxW / 2, y + 58);
 
-    ctx.fillStyle = "#cbd5e1";
     ctx.font = "11px sans-serif";
-    ctx.fillText(`Doluluk: %${Math.round(pct * 100)} (${st.unit})`, x + boxW / 2, boxY + 78);
-    ctx.fillText(`Akış Hızı: %${Math.round(st.rate * 100)}/gün`, x + boxW / 2, boxY + 96);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText(`%${Math.round(pct * 100)} dolu · Hız %${Math.round(stocks[i].rate * 100)}`, x + boxW / 2, y + 80);
+
+    if (i < n - 1) {
+      const x1 = x + boxW + 4;
+      const x2 = x + boxW + gap - 4;
+      const midY = y + boxH / 2;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(x1, midY);
+      ctx.lineTo(x2 - 6, midY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.beginPath();
+      ctx.moveTo(x2, midY);
+      ctx.lineTo(x2 - 8, midY - 5);
+      ctx.lineTo(x2 - 8, midY + 5);
+      ctx.closePath();
+      ctx.fill();
+    }
   }
 
-  state.branches.forEach(br => {
-    if (centers[br.from] && centers[br.to]) {
-      const a = centers[br.from];
-      const b = centers[br.to];
-      ctx.save();
+  state.branches.forEach(b => {
+    if (centers[b.from] && centers[b.to]) {
+      const c1 = centers[b.from];
+      const c2 = centers[b.to];
       ctx.strokeStyle = "#a855f7";
-      ctx.setLineDash([5, 4]);
       ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(a.x, a.top);
-      ctx.quadraticCurveTo((a.x + b.x) / 2, 12, b.x, b.top);
+      ctx.moveTo(c1.x, c1.top);
+      ctx.quadraticCurveTo((c1.x + c2.x) / 2, 12, c2.x, c2.top);
       ctx.stroke();
-      ctx.restore();
+      ctx.setLineDash([]);
     }
   });
 
-  if (state.feedback.recycle && centers.length >= 2) {
+  if (state.feedback.recycle && n >= 2) {
     const first = centers[0];
-    const last = centers[centers.length - 1];
-    ctx.save();
+    const last = centers[n - 1];
     ctx.strokeStyle = "#10b981";
-    ctx.setLineDash([6, 4]);
     ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
     ctx.beginPath();
-    ctx.moveTo(last.x, last.bottom);
-    ctx.quadraticCurveTo(W / 2, H - 8, first.x, first.bottom);
+    ctx.moveTo(last.x, last.bottom + 4);
+    ctx.quadraticCurveTo(W / 2, H - 6, first.x, first.bottom + 4);
     ctx.stroke();
-    ctx.fillStyle = "#10b981";
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#6ee7b7";
     ctx.font = "bold 11px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("♻ %25 Kapalı Döngü Geri Kazanım Hattı", W / 2, H - 10);
-    ctx.restore();
+    ctx.fillText("♻ %25 Geri Kazanım Döngüsü", W / 2, H - 10);
   }
 }
 
-function drawTimeSeriesChart(sim, baseSim, activeDay) {
+function drawTimeSeriesChart() {
   const canvas = document.getElementById("seriesChart");
-  if (!canvas) return;
+  const sim = state.lastSim;
+  const base = state.lastBaselineSim;
+  if (!canvas || !sim) return;
+
   const ctx = canvas.getContext("2d");
   const W = canvas.width;
   const H = canvas.height;
   ctx.clearRect(0, 0, W, H);
 
-  const padL = 48, padR = 20, padT = 22, padB = 30;
+  const padL = 46, padR = 18, padT = 24, padB = 28;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
-  const maxCap = Math.max(...sim.stocks.map(s => s.capacity), 500);
+  const recs = sim.dailyRecords;
+  const days = Math.max(1, recs.length - 1);
 
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+  let maxVal = 100;
+  state.model.stocks.forEach(s => { if (s.capacity > maxVal) maxVal = s.capacity; });
+
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
   ctx.lineWidth = 1;
+  ctx.font = "10px monospace";
   ctx.fillStyle = "#94a3b8";
-  ctx.font = "11px monospace";
   ctx.textAlign = "right";
   for (let g = 0; g <= 4; g++) {
     const y = padT + (plotH * g) / 4;
-    const val = Math.round(maxCap * (1 - g / 4));
+    const val = Math.round(maxVal * (1 - g / 4));
     ctx.beginPath();
     ctx.moveTo(padL, y);
     ctx.lineTo(W - padR, y);
     ctx.stroke();
-    ctx.fillText(String(val), padL - 6, y + 4);
+    ctx.fillText(val, padL - 6, y + 3);
   }
 
-  if (baseSim) {
-    ctx.save();
-    ctx.setLineDash([5, 5]);
-    baseSim.stocks.forEach((st, idx) => {
-      ctx.strokeStyle = STOCK_COLORS[idx % STOCK_COLORS.length] + "88";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      baseSim.history.forEach((row, d) => {
-        const x = padL + (d / baseSim.days) * plotW;
-        const y = padT + plotH - (Math.min(maxCap, row[idx]) / maxCap) * plotH;
-        if (d === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-    });
-    ctx.restore();
-  }
-
-  sim.stocks.forEach((st, idx) => {
-    ctx.strokeStyle = STOCK_COLORS[idx % STOCK_COLORS.length];
-    ctx.lineWidth = 2.5;
+  state.model.stocks.forEach((stock, sIdx) => {
+    const color = STOCK_COLORS[sIdx % STOCK_COLORS.length];
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.3;
     ctx.beginPath();
-    sim.history.forEach((row, d) => {
-      const x = padL + (d / sim.days) * plotW;
-      const y = padT + plotH - (Math.min(maxCap, row[idx]) / maxCap) * plotH;
-      if (d === 0) ctx.moveTo(x, y);
+    recs.forEach((r, idx) => {
+      const x = padL + (idx / days) * plotW;
+      const y = padT + plotH - ((r.levels[sIdx] || 0) / maxVal) * plotH;
+      if (idx === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
     });
     ctx.stroke();
+
+    if (state.abMode && base && base.dailyRecords.length === recs.length) {
+      ctx.strokeStyle = color + "88";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      base.dailyRecords.forEach((r, idx) => {
+        const x = padL + (idx / days) * plotW;
+        const y = padT + plotH - ((r.levels[sIdx] || 0) / maxVal) * plotH;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
   });
 
-  const cursorX = padL + (activeDay / Math.max(1, sim.days)) * plotW;
+  const curX = padL + (state.currentDay / days) * plotW;
   ctx.strokeStyle = "#f8fafc";
   ctx.lineWidth = 1.5;
+  ctx.setLineDash([3, 3]);
   ctx.beginPath();
-  ctx.moveTo(cursorX, padT);
-  ctx.lineTo(cursorX, padT + plotH);
+  ctx.moveTo(curX, padT);
+  ctx.lineTo(curX, padT + plotH);
   ctx.stroke();
+  ctx.setLineDash([]);
 
-  let legX = padL;
   ctx.textAlign = "left";
-  ctx.font = "bold 11px sans-serif";
-  sim.stocks.forEach((st, idx) => {
+  let legX = padL;
+  state.model.stocks.forEach((s, idx) => {
     ctx.fillStyle = STOCK_COLORS[idx % STOCK_COLORS.length];
-    ctx.fillRect(legX, 6, 10, 10);
+    ctx.fillRect(legX, 7, 10, 10);
     ctx.fillStyle = "#e2e8f0";
-    const lbl = st.name.slice(0, 18);
-    ctx.fillText(lbl, legX + 14, 15);
-    legX += ctx.measureText(lbl).width + 32;
+    ctx.font = "bold 11px sans-serif";
+    const lbl = s.name.slice(0, 16);
+    ctx.fillText(lbl, legX + 14, 16);
+    legX += ctx.measureText(lbl).width + 28;
   });
+}
 
-  canvas.onclick = function (evt) {
+function initChartClickHandler() {
+  const canvas = document.getElementById("seriesChart");
+  if (!canvas) return;
+  canvas.style.cursor = "crosshair";
+  canvas.addEventListener("click", ev => {
     const rect = canvas.getBoundingClientRect();
-    const clickX = ((evt.clientX - rect.left) / rect.width) * W;
+    const scaleX = canvas.width / rect.width;
+    const clickX = (ev.clientX - rect.left) * scaleX;
+    const padL = 46, padR = 18;
+    const plotW = canvas.width - padL - padR;
     const ratio = Math.max(0, Math.min(1, (clickX - padL) / plotW));
-    state.currentDay = Math.round(ratio * sim.days);
-    runFullSimulation(false);
-  };
-}
-
-function updateCausalXray(sim, dayIdx) {
-  const d = Math.max(0, Math.min(dayIdx, sim.days));
-  const stats = sim.dailyStats[d] || sim.dailyStats[sim.dailyStats.length - 1];
-  const deltas = sim.dailyNetDeltas[d] || [0, 0, 0];
-  const netDeltaSum = deltas.reduce((a, b) => a + b, 0);
-
-  document.getElementById("xrayDayNum").textContent = String(d);
-  document.getElementById("xrayInflowVal").textContent = `${Math.round(stats.effectiveInflow)} br/gün`;
-  document.getElementById("xrayMaintVal").textContent = `%${Math.round(stats.maintMult * 100)}`;
-  document.getElementById("xrayLoopVal").textContent = stats.valveActive ? "Vana Freni Aktif" : state.feedback.recycle ? "Geri Kazanım Aktif" : "Açık Hat";
-  document.getElementById("xrayResilienceVal").textContent = `${sim.resilienceIndex}/100`;
-
-  const polBadge = document.getElementById("xrayPolarityBadge");
-  if (stats.overflowToday > 0 || netDeltaSum > 35) {
-    polBadge.textContent = "⊕ Güçlendirici Birikim Baskın";
-    polBadge.style.color = "#fbbf24";
-  } else {
-    polBadge.textContent = "⊖ Dengeleyici Döngü Baskın";
-    polBadge.style.color = "#38bdf8";
-  }
-
-  const explainEl = document.getElementById("xrayExplanationText");
-  if (d === 0) {
-    explainEl.textContent = "Gün 0 başlangıç koşulları yüklü. Zaman sürgüsünü ilerleterek günlük akış dengesini ve geri besleme etkilerini inceleyin.";
-  } else {
-    const causeParts = [
-      `Etkin giriş akışı ${Math.round(stats.effectiveInflow)} model birimi/gün`,
-      `bakım verim çarpanı %${Math.round(stats.maintMult * 100)}`,
-      stats.valveActive ? "giriş deposu %80 doluluğu aştığı için otomatik vana freni girişi %38 kıstı" : "vana freni beklemede",
-      stats.overflowToday > 0 ? `${Math.round(stats.overflowToday)} model birimi kapasite aşımı nedeniyle taştı` : "hiç taşma yaşanmadı"
-    ];
-    explainEl.textContent = `Gün ${d} Nedensellik Analizi: ${causeParts.join("; ")}. Net stok değişimi: ${netDeltaSum >= 0 ? "+" : ""}${Math.round(netDeltaSum)} model birimi.`;
-  }
-}
-
-function renderStockEditor() {
-  const container = document.getElementById("stockEditorList");
-  const fromSel = document.getElementById("branchFromSelect");
-  const toSel = document.getElementById("branchToSelect");
-  if (!container) return;
-
-  container.innerHTML = state.model.stocks.map((st, idx) => `
-    <div class="stock-editor-item">
-      <div class="stock-editor-grid">
-        <input type="text" value="${escapeHtml(st.name)}" title="Depo Adı" onchange="updateStockField(${idx}, 'name', this.value)" />
-        <input type="number" min="200" max="10000" step="50" value="${st.capacity}" title="Kapasite" onchange="updateStockField(${idx}, 'capacity', Number(this.value))" />
-        <input type="number" min="5" max="60" step="1" value="${Math.round(st.rate * 100)}" title="Çıkış Oranı (%)" onchange="updateStockField(${idx}, 'rate', Number(this.value) / 100)" />
-        <button type="button" class="btn btn-danger btn-sm" onclick="removeStock(${idx})" ${state.model.stocks.length <= 2 ? "disabled" : ""}>✕</button>
-      </div>
-      <div style="font-size:0.69rem; color:var(--text-muted); margin-top:4px;">
-        Depo ${idx + 1}: Kapasite <strong>${st.capacity}</strong> · Çıkış Hızı <strong>%${Math.round(st.rate * 100)}</strong>/gün
-      </div>
-    </div>
-  `).join("");
-
-  const optionsHtml = state.model.stocks.map((st, i) => `<option value="${i}">${i + 1}. ${escapeHtml(st.name.slice(0, 16))}</option>`).join("");
-  fromSel.innerHTML = optionsHtml;
-  toSel.innerHTML = optionsHtml;
-  if (state.model.stocks.length > 1) toSel.selectedIndex = state.model.stocks.length - 1;
-
-  const branchContainer = document.getElementById("branchListContainer");
-  branchContainer.innerHTML = state.branches.map((br, bi) => `
-    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; margin-top:5px; background:var(--surface-inset); padding:4px 8px; border-radius:6px;">
-      <span>🔀 ${escapeHtml(state.model.stocks[br.from]?.name || "?")} → ${escapeHtml(state.model.stocks[br.to]?.name || "?")} (%${Math.round(br.ratio * 100)})</span>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="removeBranchLink(${bi})">✕</button>
-    </div>
-  `).join("");
-}
-
-function updateStockField(idx, field, val) {
-  if (!state.model.stocks[idx]) return;
-  pushHistorySnapshot();
-  if (field === "name") state.model.stocks[idx].name = String(val || `Depo ${idx + 1}`).trim();
-  if (field === "capacity") {
-    state.model.stocks[idx].capacity = Math.max(150, val || 800);
-    if (state.model.stocks[idx].initial > state.model.stocks[idx].capacity) state.model.stocks[idx].initial = state.model.stocks[idx].capacity;
-  }
-  if (field === "rate") state.model.stocks[idx].rate = Math.max(0.05, Math.min(0.65, val || 0.22));
-  renderStockEditor();
-  runFullSimulation();
-}
-
-function addNewStock() {
-  if (state.model.stocks.length >= 6) {
-    showToast("En fazla 6 adet seri depo ekleyebilirsiniz.");
-    return;
-  }
-  pushHistorySnapshot();
-  const num = state.model.stocks.length + 1;
-  state.model.stocks.push({ name: `Ek Tampon Ünitesi ${num}`, capacity: 1100, initial: 200, rate: 0.22, unit: "birim" });
-  renderStockEditor();
-  runFullSimulation();
-  showToast("➕ Yeni depo aşaması eklendi.");
-}
-
-function removeStock(idx) {
-  if (state.model.stocks.length <= 2) return;
-  pushHistorySnapshot();
-  state.model.stocks.splice(idx, 1);
-  state.branches = state.branches
-    .filter(b => b.from !== idx && b.to !== idx)
-    .map(b => ({ from: b.from > idx ? b.from - 1 : b.from, to: b.to > idx ? b.to - 1 : b.to, ratio: b.ratio }));
-  renderStockEditor();
-  runFullSimulation();
-}
-
-function addBranchLink() {
-  const from = Number(document.getElementById("branchFromSelect").value);
-  const to = Number(document.getElementById("branchToSelect").value);
-  if (from === to) { showToast("Aynı depoya paralel hat bağlanamaz."); return; }
-  pushHistorySnapshot();
-  state.branches.push({ from, to, ratio: 0.12 });
-  renderStockEditor();
-  runFullSimulation();
-  showToast("🔀 Paralel bypass/dağıtım hattı eklendi.");
-}
-
-function removeBranchLink(bi) {
-  pushHistorySnapshot();
-  state.branches.splice(bi, 1);
-  renderStockEditor();
-  runFullSimulation();
-}
-
-function syncControlsFromState() {
-  document.getElementById("rangeInputLoad").value = state.model.load;
-  document.getElementById("valInputLoad").textContent = String(state.model.load);
-  document.getElementById("rangeEfficiency").value = state.model.efficiency;
-  document.getElementById("valEfficiency").textContent = `%${state.model.efficiency}`;
-  document.getElementById("rangeMaintenance").value = state.model.maintenance;
-  document.getElementById("valMaintenance").textContent = `${state.model.maintenance} gün`;
-  document.getElementById("rangeSimDays").value = state.model.days;
-  document.getElementById("valSimDays").textContent = `${state.model.days} gün`;
-  document.getElementById("climateRegionSelect").value = state.climateRegion;
-
-  document.getElementById("btnLoopRecycle").classList.toggle("is-active-loop", !!state.feedback.recycle);
-  document.getElementById("btnLoopValve").classList.toggle("is-active-loop", !!state.feedback.valve);
-  document.getElementById("btnAbCompare").textContent = state.abMode ? "⚖ A/B Kıyas: Açık" : "⚖ A/B Kıyas: Kapalı";
-
-  const crisisBtns = {
-    rain: "btnCrisisRain",
-    drought: "btnCrisisDrought",
-    filter: "btnCrisisFilter",
-    compound: "btnCrisisCompound",
-    seasonal: "btnCrisisSeasonal",
-    none: "btnCrisisNone"
-  };
-  Object.entries(crisisBtns).forEach(([key, id]) => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle("is-active-crisis", state.crisisEvent === key && key !== "none");
+    const targetDay = Math.round(ratio * state.model.days);
+    document.getElementById("timelineSlider").value = targetDay;
+    renderDayVisuals(targetDay);
   });
-
-  renderStockEditor();
 }
 
 function onSliderChange() {
-  if (!state._sliding) { pushHistorySnapshot(); state._sliding = true; clearTimeout(state._slideT); }
-  state._slideT = setTimeout(() => { state._sliding = false; }, 500);
   state.model.load = Number(document.getElementById("rangeInputLoad").value);
   state.model.efficiency = Number(document.getElementById("rangeEfficiency").value);
   state.model.maintenance = Number(document.getElementById("rangeMaintenance").value);
@@ -2929,49 +3676,183 @@ function onSliderChange() {
   runFullSimulation();
 }
 
-function applyPreset(presetKey) {
-  const preset = MODEL_PRESETS[presetKey];
-  if (!preset) return;
+function syncControlsFromState() {
+  document.getElementById("rangeInputLoad").value = state.model.load;
+  document.getElementById("valInputLoad").textContent = state.model.load;
+  document.getElementById("rangeEfficiency").value = state.model.efficiency;
+  document.getElementById("valEfficiency").textContent = `%${state.model.efficiency}`;
+  document.getElementById("rangeMaintenance").value = state.model.maintenance;
+  document.getElementById("valMaintenance").textContent = `${state.model.maintenance} gün`;
+  document.getElementById("rangeSimDays").value = state.model.days;
+  document.getElementById("valSimDays").textContent = `${state.model.days} gün`;
+  document.getElementById("climateRegionSelect").value = state.climateRegion;
+
+  document.getElementById("btnLoopRecycle").classList.toggle("is-active-loop", state.feedback.recycle);
+  document.getElementById("btnLoopValve").classList.toggle("is-active-loop", state.feedback.valve);
+
+  const cMap = {
+    rain: "btnCrisisRain",
+    drought: "btnCrisisDrought",
+    filter: "btnCrisisFilter",
+    compound: "btnCrisisCompound",
+    seasonal: "btnCrisisSeasonal"
+  };
+  Object.entries(cMap).forEach(([k, id]) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.classList.toggle("is-active-crisis", state.crisisEvent === k);
+  });
+
+  const abBtn = document.getElementById("btnAbCompare");
+  if (abBtn) abBtn.textContent = state.abMode ? "⚖ A/B Kıyas: Açık" : "⚖ A/B Kıyas: Kapalı";
+
+  renderStockEditorList();
+  renderBranchSelectors();
+}
+
+function renderStockEditorList() {
+  const container = document.getElementById("stockEditorList");
+  if (!container) return;
+  container.innerHTML = state.model.stocks.map((s, idx) => `
+    <div class="stock-editor-item">
+      <div class="stock-editor-grid">
+        <input type="text" value="${escapeHtml(s.name)}" onchange="updateStockField(${idx}, 'name', this.value)" title="Depo Adı" />
+        <input type="number" min="100" max="50000" step="50" value="${s.capacity}" onchange="updateStockField(${idx}, 'capacity', this.value)" title="Kapasite" />
+        <input type="number" min="5" max="60" step="1" value="${Math.round(s.rate * 100)}" onchange="updateStockField(${idx}, 'rate', this.value)" title="Çıkış Hızı (%)" />
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeStock(${idx})" ${state.model.stocks.length <= 2 ? "disabled" : ""}>✕</button>
+      </div>
+      <div style="font-size:0.69rem; color:var(--text-muted); margin-top:4px;">
+        Stok #${idx + 1} · Kapasite: ${s.capacity} ${escapeHtml(s.unit)} · Çıkış Hızı: %${Math.round(s.rate * 100)}/gün
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateStockField(idx, field, val) {
   pushHistorySnapshot();
-  state.model = cloneData(preset);
+  const s = state.model.stocks[idx];
+  if (!s) return;
+  if (field === "name") s.name = String(val || `Depo ${idx + 1}`).slice(0, 42);
+  if (field === "capacity") {
+    s.capacity = Math.max(100, Math.min(50000, Number(val) || 1000));
+    if (s.initial > s.capacity) s.initial = Math.round(s.capacity * 0.25);
+  }
+  if (field === "rate") s.rate = Math.max(0.05, Math.min(0.6, (Number(val) || 20) / 100));
+  renderStockEditorList();
+  runFullSimulation();
+}
+
+function addNewStock() {
+  if (state.model.stocks.length >= 6) {
+    showToast("En fazla 6 sıralı stok eklenebilir.");
+    return;
+  }
+  pushHistorySnapshot();
+  const n = state.model.stocks.length + 1;
+  state.model.stocks.push({ name: `Ek Tampon Depo #${n}`, capacity: 1100, initial: 200, rate: 0.22, unit: "birim" });
+  syncControlsFromState();
+  runFullSimulation();
+  showToast(`+ Stok #${n} modele eklendi.`);
+}
+
+function removeStock(idx) {
+  if (state.model.stocks.length <= 2) return;
+  pushHistorySnapshot();
+  state.model.stocks.splice(idx, 1);
+  state.branches = state.branches
+    .filter(b => b.from !== idx && b.to !== idx)
+    .map(b => ({
+      from: b.from > idx ? b.from - 1 : b.from,
+      to: b.to > idx ? b.to - 1 : b.to,
+      ratio: b.ratio
+    }));
+  syncControlsFromState();
+  runFullSimulation();
+}
+
+function renderBranchSelectors() {
+  const fromSel = document.getElementById("branchFromSelect");
+  const toSel = document.getElementById("branchToSelect");
+  if (!fromSel || !toSel) return;
+  const opts = state.model.stocks.map((s, idx) => `<option value="${idx}">#${idx + 1} ${escapeHtml(s.name.slice(0, 18))}</option>`).join("");
+  fromSel.innerHTML = opts;
+  toSel.innerHTML = opts;
+  if (state.model.stocks.length > 1) toSel.value = "1";
+
+  const list = document.getElementById("branchListContainer");
+  if (list) {
+    list.innerHTML = state.branches.map((b, i) => {
+      const s1 = state.model.stocks[b.from]?.name || "?";
+      const s2 = state.model.stocks[b.to]?.name || "?";
+      return `<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.73rem; margin-top:4px; background:var(--surface-inset); padding:4px 7px; border-radius:6px;">
+        <span>🔀 ${escapeHtml(s1)} → ${escapeHtml(s2)} (%25)</span>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="removeBranch(${i})">✕</button>
+      </div>`;
+    }).join("");
+  }
+}
+
+function addBranchLink() {
+  const from = Number(document.getElementById("branchFromSelect").value);
+  const to = Number(document.getElementById("branchToSelect").value);
+  if (from === to) {
+    showToast("Aynı depoya paralel hat bağlanamaz.");
+    return;
+  }
+  pushHistorySnapshot();
+  state.branches.push({ from, to, ratio: 0.25 });
+  renderBranchSelectors();
+  runFullSimulation();
+}
+
+function removeBranch(i) {
+  pushHistorySnapshot();
+  state.branches.splice(i, 1);
+  renderBranchSelectors();
+  runFullSimulation();
+}
+
+function applyPreset(key) {
+  if (!MODEL_PRESETS[key]) return;
+  pushHistorySnapshot();
+  state.model = cloneData(MODEL_PRESETS[key]);
   state.branches = [];
+  state.importedSensorData = null;
   state.currentDay = state.model.days;
   syncControlsFromState();
   runFullSimulation();
-  showToast(`✓ "${preset.title}" yüklendi.`);
 }
 
 function loadBlankCanvas() {
   pushHistorySnapshot();
   state.model = {
-    title: "Yeni Özel Sistem Modeli",
-    description: "Kendi tanımladığınız stok ve akış döngüsü",
+    title: "Yeni Boş Sistem Tuvali",
+    description: "Kendi stok ve akış hızlarınızı tanımlayarak sıfırdan kurduğunuz model",
     load: 150,
     efficiency: 85,
     maintenance: 12,
     days: 60,
     stocks: [
       { name: "1. Giriş Deposu", capacity: 1000, initial: 200, rate: 0.25, unit: "birim" },
-      { name: "2. Çıkış Rezervi", capacity: 1400, initial: 150, rate: 0.18, unit: "birim" }
+      { name: "2. Çıkış Deposu", capacity: 1200, initial: 150, rate: 0.20, unit: "birim" }
     ]
   };
   state.branches = [];
-  state.currentDay = 60;
+  state.importedSensorData = null;
   syncControlsFromState();
   runFullSimulation();
-  showToast("+ 2 depolu boş tuval oluşturuldu.");
+  showToast("✨ Boş tuval yüklendi.");
 }
 
 function setClimateRegion(regionKey) {
   pushHistorySnapshot();
   state.climateRegion = regionKey;
   runFullSimulation();
-  showToast(`🌍 İklim profili güncellendi: ${CLIMATE_PROFILES[regionKey]?.label || regionKey}`);
+  showToast(`🌍 İklim profili: ${CLIMATE_PROFILES[regionKey]?.label || regionKey}`);
 }
 
-function toggleFeedbackLoop(loopKey) {
+function toggleFeedbackLoop(key) {
   pushHistorySnapshot();
-  state.feedback[loopKey] = !state.feedback[loopKey];
+  state.feedback[key] = !state.feedback[key];
   syncControlsFromState();
   runFullSimulation();
 }
@@ -2986,19 +3867,18 @@ function setCrisisEvent(crisisKey) {
 function toggleAbMode() {
   state.abMode = !state.abMode;
   syncControlsFromState();
-  runFullSimulation();
-  showToast(state.abMode ? "⚖ A/B Kıyaslama açıldı: Kesikli çizgi geri beslemesiz kontrol grubunu gösterir." : "⚖ A/B Kıyaslama kapatıldı.");
+  updateDashboardKpis();
+  drawTimeSeriesChart();
 }
 
-function onTimelineScrub(dayVal) {
-  state.currentDay = Number(dayVal);
-  runFullSimulation(false);
+function onTimelineScrub(val) {
+  renderDayVisuals(Number(val));
 }
 
 function stepTimeline(delta) {
-  if (!state.lastSim) return;
-  state.currentDay = Math.max(0, Math.min(state.lastSim.days, state.currentDay + delta));
-  runFullSimulation(false);
+  const next = Math.max(0, Math.min(state.model.days, state.currentDay + delta));
+  document.getElementById("timelineSlider").value = next;
+  renderDayVisuals(next);
 }
 
 function togglePlayTimeline() {
@@ -3020,28 +3900,64 @@ function togglePlayTimeline() {
       return;
     }
     state.currentDay++;
-    runFullSimulation(false);
-  }, 160);
+    document.getElementById("timelineSlider").value = state.currentDay;
+    renderDayVisuals(state.currentDay);
+  }, 140);
+}
+
+function runMonteCarloAnalysis() {
+  const runs = 100;
+  const scores = [];
+  const overflows = [];
+  for (let r = 1; r <= runs; r++) {
+    const res = simulateSystem(state.model, { noiseSeed: r * 1.37 });
+    scores.push(res.healthScore);
+    overflows.push(res.overflowDays);
+  }
+  scores.sort((a, b) => a - b);
+  const p10 = scores[10];
+  const median = scores[50];
+  const p90 = scores[90];
+  const zeroOvProb = Math.round((overflows.filter(x => x === 0).length / runs) * 100);
+
+  document.getElementById("monteCarloSummary").innerHTML =
+    `<strong>🎲 Monte Carlo (100 Stokastik Koşu) Sonucu:</strong> ` +
+    `Medyan Sağlık Skoru: <strong style="color:var(--primary);">${median}/100</strong> ` +
+    `(En Kötü %10: <strong>${p10}</strong> · En İyi %10: <strong>${p90}</strong>) · ` +
+    `Sıfır Taşma Olasılığı: <strong style="color:var(--accent);">%${zeroOvProb}</strong>.`;
+  showToast("🎲 100 paralel Monte Carlo simülasyonu tamamlandı.");
+}
+
+function toggleSimulatedSensorStream() {
+  if (state.simStreamTimer) {
+    clearInterval(state.simStreamTimer);
+    state.simStreamTimer = null;
+    showToast("📡 Canlı sensör akışı durduruldu.");
+    return;
+  }
+  showToast("📡 Canlı IoT sensör telemetrisi başlatıldı (her 2.5 sn).");
+  state.simStreamTimer = setInterval(() => {
+    const jitter = Math.round((Math.random() - 0.48) * 16);
+    state.model.load = Math.max(40, Math.min(500, state.model.load + jitter));
+    syncControlsFromState();
+    runFullSimulation();
+  }, 2500);
 }
 
 function saveExperimentSnapshot() {
   if (!state.lastSim) return;
-  pushHistorySnapshot();
   state.experiments.unshift({
-    id: Date.now(),
-    title: state.model.title,
-    climate: CLIMATE_PROFILES[state.climateRegion]?.label || "Standart",
-    crisis: state.crisisEvent,
+    name: `${state.model.title.slice(0, 28)} (${CLIMATE_PROFILES[state.climateRegion].label.split(" ")[0]})`,
     load: state.model.load,
-    efficiency: state.model.efficiency,
-    health: state.lastSim.healthScore,
-    overflowDays: state.lastSim.overflowDays,
-    netOutput: state.lastSim.totalNetOutput
+    eff: state.model.efficiency,
+    score: state.lastSim.healthScore,
+    overflow: state.lastSim.overflowDays,
+    output: state.lastSim.totalUsefulOutput
   });
   if (state.experiments.length > 6) state.experiments.pop();
   renderExperimentLedger();
   saveStateToStorage();
-  showToast("📌 Deney sonucu deftere kaydedildi!");
+  showToast("📌 Mevcut deney parametreleri Deney Defteri'ne kaydedildi.");
 }
 
 function renderExperimentLedger() {
@@ -3053,16 +3969,18 @@ function renderExperimentLedger() {
   }
   box.innerHTML = `
     <table class="report-table">
-      <thead><tr><th>Senaryo</th><th>İklim</th><th>Yük / Verim</th><th>Sağlık Skoru</th><th>Taşma</th><th>Net Çıktı</th></tr></thead>
+      <thead>
+        <tr><th>Deney Senaryosu</th><th>Yük</th><th>Verim</th><th>Skor</th><th>Taşma</th><th>Çıktı</th></tr>
+      </thead>
       <tbody>
         ${state.experiments.map(e => `
           <tr>
-            <td><strong>${escapeHtml(e.title.slice(0, 26))}</strong></td>
-            <td>${escapeHtml(e.climate)}</td>
-            <td>${e.load} br · %${e.efficiency}</td>
-            <td><strong>${e.health}/100</strong></td>
-            <td>${e.overflowDays} gün</td>
-            <td>${e.netOutput} br</td>
+            <td>${escapeHtml(e.name)}</td>
+            <td>${e.load}</td>
+            <td>%${e.eff}</td>
+            <td><strong>${e.score}/100</strong></td>
+            <td>${e.overflow}g</td>
+            <td>${e.output} br</td>
           </tr>
         `).join("")}
       </tbody>
@@ -3070,53 +3988,11 @@ function renderExperimentLedger() {
   `;
 }
 
-function runMonteCarloAnalysis() {
-  const box = document.getElementById("monteCarloSummary");
-  const runs = 100;
-  const scores = [];
-  let zeroOverflowRuns = 0;
-
-  for (let r = 0; r < runs; r++) {
-    const jittered = cloneData(state.model);
-    jittered.load = Math.round(state.model.load * (0.82 + Math.random() * 0.36));
-    jittered.efficiency = Math.max(40, Math.min(98, Math.round(state.model.efficiency + (Math.random() * 12 - 6))));
-    const res = simulateScenario(jittered, {
-      feedback: state.feedback,
-      crisisEvent: state.crisisEvent,
-      climateRegion: state.climateRegion,
-      branches: state.branches
-    });
-    scores.push(res.healthScore);
-    if (res.overflowDays === 0) zeroOverflowRuns++;
-  }
-  scores.sort((a, b) => a - b);
-  const p10 = scores[10];
-  const median = scores[50];
-  const p90 = scores[90];
-
-  box.innerHTML = `
-    <strong>🎲 Monte Carlo Belirsizlik Analizi (100 Stokastik Koşu Tamamlandı):</strong><br/>
-    • <strong>Medyan Sağlık Skoru:</strong> ${median}/100 &nbsp;|&nbsp; <strong>%10 Kötümser Senaryo:</strong> ${p10}/100 &nbsp;|&nbsp; <strong>%90 İyimser Senaryo:</strong> ${p90}/100<br/>
-    • <strong>Sıfır Taşma Güvenilirliği:</strong> %${zeroOverflowRuns} (100 rastgele hava/yük dalgalanmasının ${zeroOverflowRuns} tanesinde sistem hiç taşmadı).
-  `;
-  showToast("🎲 100 paralel Monte Carlo koşusu tamamlandı.");
-}
-
-function toggleSimulatedSensorStream() {
-  if (state.simStreamTimer) {
-    clearInterval(state.simStreamTimer);
-    state.simStreamTimer = null;
-    showToast("📡 Canlı sensör akışı durduruldu.");
-    return;
-  }
-  showToast("📡 Canlı IoT sensör simülatörü başlatıldı (her 2.5 sn'de gerçek zamanlı akış güncelleniyor).");
-  state.simStreamTimer = setInterval(() => {
-    const base = MODEL_PRESETS.greywater2026.load;
-    state.model.load = Math.max(60, Math.min(450, Math.round(state.model.load + (Math.random() * 24 - 12))));
-    if (Math.abs(state.model.load - base) > 180) state.model.load = base;
-    syncControlsFromState();
-    runFullSimulation(false);
-  }, 2500);
+function switchTab(tabName) {
+  document.getElementById("tabBtnStudio").classList.toggle("active", tabName === "studio");
+  document.getElementById("tabBtnGuide").classList.toggle("active", tabName === "guide");
+  document.getElementById("panelStudio").classList.toggle("active", tabName === "studio");
+  document.getElementById("panelGuide").classList.toggle("active", tabName === "guide");
 }
 
 function setAudienceMode(mode) {
@@ -3124,43 +4000,287 @@ function setAudienceMode(mode) {
   document.body.classList.toggle("kid-theme", mode === "kid");
   document.getElementById("btnModeKid").classList.toggle("active", mode === "kid");
   document.getElementById("btnModeAcademic").classList.toggle("active", mode === "academic");
-
-  const isKid = mode === "kid";
-  document.getElementById("lblInputLoad").textContent = isKid ? "Günde Kovaya Akan Su Miktarı" : "Günlük Giriş Yükü (model birimi/gün)";
-  document.getElementById("lblEfficiency").textContent = isKid ? "Süzgeç Temizleme Gücü (%)" : "Dönüşüm & Arıtma Verimliliği (%)";
-  document.getElementById("lblMaintenance").textContent = isKid ? "Kaç Günde Bir Filtre Yıkanıyor?" : "Filtre Bakım Aralığı (Gün)";
-  showToast(isKid ? "🎒 İlkokul Modu açıldı: Basitleştirilmiş kavramlar aktif." : "🔬 Akademik / Lise Modu açıldı.");
+  document.getElementById("lblInputLoad").textContent = mode === "kid"
+    ? "Günlük Gelen Su / Kaynak (kova birimi)"
+    : "Günlük Giriş Yükü (model birimi/gün)";
+  updateDashboardKpis();
 }
 
-function switchTab(tabName) {
-  document.getElementById("tabBtnStudio").classList.toggle("active", tabName === "studio");
-  document.getElementById("tabBtnGuide").classList.toggle("active", tabName === "guide");
-  document.getElementById("panelStudio").classList.toggle("active", tabName === "studio");
-  document.getElementById("panelGuide").classList.toggle("active", tabName === "guide");
-  if (tabName === "studio") runFullSimulation(false);
+function toggleLanguage() {
+  state.lang = state.lang === "tr" ? "en" : "tr";
+  document.getElementById("brandSubtitle").textContent = state.lang === "en"
+    ? "4 Integrated Labs: System Dynamics · Physics (9–12) · Chemistry (9–12) · Biology (9–12)"
+    : "4 Entegre Laboratuvar: Sistem Simülasyonu · Fizik (9–12) · Kimya (9–12) · Biyoloji (9–12)";
+  showToast(state.lang === "en" ? "🌐 Language switched to English labels." : "🌐 Dil Türkçe olarak ayarlandı.");
 }
 
+function toggleLiteMode() {
+  state.liteMode = !state.liteMode;
+  document.body.classList.toggle("lite-mode", state.liteMode);
+  document.getElementById("btnLiteToggle").textContent = state.liteMode ? "⚡ Lite Mod: Açık" : "⚡ Lite Mod: Kapalı";
+}
+
+function renderWizardStages() {
+  const container = document.getElementById("wizardStagesContainer");
+  if (!container) return;
+  container.innerHTML = state.wizardStages.map((st, idx) => `
+    <div class="stock-editor-item">
+      <div class="stock-editor-grid">
+        <input type="text" value="${escapeHtml(st.name)}" onchange="state.wizardStages[${idx}].name=this.value" />
+        <input type="number" min="100" max="10000" value="${st.capacity}" onchange="state.wizardStages[${idx}].capacity=Number(this.value)||1000" />
+        <input type="number" min="5" max="60" value="${st.rate}" onchange="state.wizardStages[${idx}].rate=Number(this.value)||25" />
+        <button type="button" class="btn btn-danger btn-sm" onclick="removeWizardStage(${idx})" ${state.wizardStages.length <= 2 ? "disabled" : ""}>✕</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function addWizardStage() {
+  if (state.wizardStages.length >= 6) return;
+  const n = state.wizardStages.length + 1;
+  state.wizardStages.push({ name: `${n}. Yeni İşlem Aşaması`, capacity: 1000, rate: 24 });
+  renderWizardStages();
+}
+
+function removeWizardStage(idx) {
+  if (state.wizardStages.length <= 2) return;
+  state.wizardStages.splice(idx, 1);
+  renderWizardStages();
+}
+
+function applyWizardToStudio() {
+  pushHistorySnapshot();
+  const title = document.getElementById("wizProjectTitle").value || "Özel Proje Modeli";
+  state.model = validateAndNormalizeModel({
+    title,
+    description: "Kodsuz Proje Sihirbazı ile oluşturulmuş çok aşamalı sistem modeli",
+    load: 170,
+    efficiency: 85,
+    maintenance: 12,
+    days: 60,
+    stocks: state.wizardStages.map(st => ({
+      name: st.name,
+      capacity: st.capacity,
+      initial: Math.round(st.capacity * 0.22),
+      rate: st.rate / 100,
+      unit: "birim"
+    }))
+  });
+  state.branches = [];
+  syncControlsFromState();
+  switchTab("studio");
+  runFullSimulation();
+  showToast("🚀 Sihirbaz projeniz Simülasyon Stüdyosu'na yüklendi!");
+}
+
+function generateDraftFromSentence() {
+  const text = (document.getElementById("ideaSentenceInput").value || "").trim();
+  if (!text) {
+    showToast("Lütfen önce bir proje fikri cümlesi yazın.");
+    return;
+  }
+  const low = text.toLowerCase();
+  let draft = cloneData(MODEL_PRESETS.schoolRain);
+  if (low.includes("kantin") || low.includes("biyogaz") || low.includes("yemek")) draft = cloneData(AI_IDEA_TEMPLATES.canteen);
+  else if (low.includes("karbon") || low.includes("tuğla") || low.includes("gri su")) draft = cloneData(AI_IDEA_TEMPLATES.carbon);
+  else if (low.includes("biyokömür") || low.includes("toprak")) draft = cloneData(AI_IDEA_TEMPLATES.biochar);
+  draft.title = text.slice(0, 65);
+  state.wizardStages = draft.stocks.map(s => ({
+    name: s.name,
+    capacity: s.capacity,
+    rate: Math.round(s.rate * 100)
+  }));
+  document.getElementById("wizProjectTitle").value = draft.title;
+  renderWizardStages();
+  showToast("🪄 Cümlenizden otomatik 3 aşamalı depo taslağı çıkarıldı!");
+}
+
+function generateJsonFromNaturalIdea() {
+  const raw = (document.getElementById("naturalIdeaToJsonInput").value || "").trim();
+  if (!raw) {
+    showToast("Lütfen önce deney fikrinizi kutuya yazın.");
+    return;
+  }
+  const low = raw.toLowerCase();
+  const dayMatch = low.match(/(\d+)\s*gün/);
+  const days = dayMatch ? Math.max(20, Math.min(180, Number(dayMatch[1]))) : 60;
+  const stockCountMatch = low.match(/(\d+)\s*depo/);
+  const stockCount = stockCountMatch ? Math.max(2, Math.min(6, Number(stockCountMatch[1]))) : 3;
+
+  const isSolar = low.includes("güneş") || low.includes("enerji");
+  const isWater = low.includes("su") || low.includes("yağmur") || low.includes("sera");
+  const isBio = low.includes("biyo") || low.includes("gübre") || low.includes("kompost");
+
+  const unit = isSolar && !isWater ? "kWh" : isBio ? "kg" : "L";
+  const stageNames = [
+    isSolar ? "Güneş & Kaynak Toplama Ünitesi" : "Birincil Kaynak Toplama Tankı",
+    isWater ? "Biyo-Mineral Arıtma & Filtre" : "Dönüşüm & Tampon Reaktörü",
+    isBio ? "Organik Gübre & Besin Stoğu" : "Temiz Kullanım & Rezerv Havuzu",
+    "Akıllı Dağıtım & Denge Tankı",
+    "Yedek Acil Durum Rezervi",
+    "Döngüsel Geri Kazanım Çıkışı"
+  ];
+
+  const stocks = [];
+  for (let i = 0; i < stockCount; i++) {
+    const cap = 1000 + i * 250;
+    stocks.push({
+      name: stageNames[i] || `Aşama #${i + 1}`,
+      capacity: cap,
+      initial: Math.round(cap * 0.24),
+      rate: Number((0.26 - i * 0.02).toFixed(2)),
+      unit
+    });
+  }
+
+  const generatedObj = {
+    title: raw.slice(0, 64),
+    description: `Doğal dil fikrinden otomatik yapılandırılmış ${stockCount} depolu, ${days} günlük sistem modeli`,
+    load: 175,
+    efficiency: 86,
+    maintenance: 11,
+    days,
+    stocks
+  };
+
+  document.getElementById("pasteProjectDataInput").value = JSON.stringify(generatedObj, null, 2);
+  showToast("✨ Fikrinizden geçerli JSON modeli üretildi! 'Simülasyona Yükle' ile çalıştırabilirsiniz.");
+}
+
+function copyGeneratedJsonText() {
+  const txt = document.getElementById("pasteProjectDataInput").value;
+  if (!txt.trim()) {
+    showToast("Kopyalanacak JSON metni bulunmuyor.");
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast("📋 JSON metni panoya kopyalandı."));
+  }
+}
+
+function fillSamplePasteData() {
+  const sample = {
+    title: "Güneş Enerjili Deniz Suyu Desalinasyon & Tuz Hasadı",
+    description: "Termal buharlaştırma ile tatlı su ve mineral tuz üreten kapalı devre tesis",
+    load: 190,
+    efficiency: 84,
+    maintenance: 10,
+    days: 60,
+    stocks: [
+      { name: "Ham Deniz Suyu Ön Isıtma", capacity: 1300, initial: 300, rate: 0.25, unit: "L" },
+      { name: "Güneş Damıtma Kollektörü", capacity: 950, initial: 210, rate: 0.28, unit: "L" },
+      { name: "Tatlı Su & Mineral Stoğu", capacity: 1800, initial: 220, rate: 0.18, unit: "L" }
+    ]
+  };
+  document.getElementById("pasteProjectDataInput").value = JSON.stringify(sample, null, 2);
+}
+
+function importPastedProjectData() {
+  const raw = (document.getElementById("pasteProjectDataInput").value || "").trim();
+  if (!raw) {
+    showToast("Lütfen önce JSON veya CSV verisi yapıştırın.");
+    return;
+  }
+  parseAndLoadRawText(raw, "Yapıştırılan veri");
+}
+
+function handleUploadedFile(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    parseAndLoadRawText(String(ev.target.result || ""), file.name);
+  };
+  reader.readAsText(file);
+}
+
+function parseAndLoadRawText(text, sourceName) {
+  const fb = document.getElementById("uploadValidationFeedback");
+  try {
+    if (text.trim().startsWith("{")) {
+      const parsed = JSON.parse(text);
+      pushHistorySnapshot();
+      state.model = validateAndNormalizeModel(parsed.model || parsed);
+      state.branches = [];
+      state.importedSensorData = null;
+      syncControlsFromState();
+      switchTab("studio");
+      runFullSimulation();
+      if (fb) fb.innerHTML = `✅ <strong>${escapeHtml(sourceName)}</strong> başarıyla doğrulandı ve Simülasyon Stüdyosu'na yüklendi.`;
+      showToast(`✅ ${sourceName} yüklendi!`);
+      return;
+    }
+
+    const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (lines.length < 2) throw new Error("CSV en az başlık ve 1 veri satırı içermelidir.");
+    const sep = lines[0].includes(";") ? ";" : ",";
+    const rows = lines.slice(1).map((line, idx) => {
+      const cols = line.split(sep).map(c => Number(c.trim()));
+      return { day: idx, inflow: Number.isFinite(cols[1]) ? cols[1] : Number.isFinite(cols[0]) ? cols[0] : 180 };
+    });
+    pushHistorySnapshot();
+    state.importedSensorData = rows;
+    state.model.days = Math.max(15, Math.min(180, rows.length - 1));
+    syncControlsFromState();
+    switchTab("studio");
+    runFullSimulation();
+    if (fb) fb.innerHTML = `✅ <strong>${escapeHtml(sourceName)}</strong> (${rows.length} günlük sensör serisi) simülasyona aktarıldı.`;
+    showToast(`✅ ${rows.length} satırlık CSV sensör verisi yüklendi!`);
+  } catch (err) {
+    if (fb) {
+      fb.className = "callout-box warn";
+      fb.innerHTML = `⚠ <strong>Biçim Hatası (${escapeHtml(sourceName)}):</strong> ${escapeHtml(err.message)}`;
+    }
+    showToast("⚠ Dosya biçimi okunamadı.");
+  }
+}
+
+function downloadSampleTemplate(type) {
+  let content = "";
+  let filename = "";
+  if (type === "json") {
+    filename = "ornek-ekosistem-projesi.json";
+    content = JSON.stringify(MODEL_PRESETS.schoolRain, null, 2);
+  } else {
+    filename = "ornek-sensor-verisi.csv";
+    const rows = ["gun,giris_akisi_L"];
+    for (let d = 0; d <= 30; d++) {
+      rows.push(`${d},${Math.round(160 + 45 * Math.sin(d * 0.35))}`);
+    }
+    content = rows.join("\n");
+  }
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ==================== EKO-BİLİM AI & BYOK GEMINI ==================== */
 function toggleAiDrawer() {
   document.getElementById("aiAssistantDrawer").classList.toggle("open");
 }
 
 function saveUserGeminiApiKey() {
-  const inp = document.getElementById("geminiByokInput");
-  const key = (inp?.value || "").trim();
-  if (!key) { showToast("Lütfen geçerli bir Gemini API anahtarı yapıştırın."); return; }
+  const key = (document.getElementById("geminiByokInput").value || "").trim();
+  if (!key) {
+    showToast("Lütfen geçerli bir Gemini API anahtarı girin.");
+    return;
+  }
   try {
     sessionStorage.setItem("eco_studio_gemini_byok", key);
-    document.getElementById("aiEngineStatusBadge").textContent = "✨ Canlı Gemini AI Aktif (BYOK)";
-    showToast("🔑 Gemini API anahtarı yalnızca tarayıcınıza kaydedildi.");
+    document.getElementById("aiEngineStatusBadge").textContent = "✨ Gemini Canlı Bağlı (BYOK)";
+    showToast("🔑 Gemini API anahtarı yalnızca bu oturum için tarayıcınıza kaydedildi.");
   } catch (e) {}
 }
 
 function clearUserGeminiApiKey() {
-  try { sessionStorage.removeItem("eco_studio_gemini_byok"); } catch (e) {}
-  const inp = document.getElementById("geminiByokInput");
-  if (inp) inp.value = "";
-  document.getElementById("aiEngineStatusBadge").textContent = "⚡ Yerel Çevrimdışı AI";
-  showToast("Anahtar temizlendi; yerel çevrimdışı AI moduna dönüldü.");
+  try {
+    sessionStorage.removeItem("eco_studio_gemini_byok");
+    document.getElementById("geminiByokInput").value = "";
+    document.getElementById("aiEngineStatusBadge").textContent = "⚡ Yerel Çevrimdışı AI";
+    showToast("🧹 API anahtarı temizlendi; yerel çevrimdışı AI aktif.");
+  } catch (e) {}
 }
 
 function appendAiMessage(sender, htmlBody) {
@@ -3173,267 +4293,131 @@ function appendAiMessage(sender, htmlBody) {
   log.scrollTop = log.scrollHeight;
 }
 
-function buildLocalAiReply(userText) {
-  const sim = state.lastSim || simulateScenario(state.model, { feedback: state.feedback, crisisEvent: state.crisisEvent, climateRegion: state.climateRegion, branches: state.branches });
+function buildLocalAiReply(promptText) {
+  const sim = state.lastSim;
   const persona = document.getElementById("aiPersonaSelect")?.value || "mentor";
-  const prefix = persona === "teacher" ? "📚 <em>Müfredat & Fen Perspektifi:</em> " : persona === "creative" ? "💡 <em>Yaratıcı İnovasyon Önerisi:</em> " : "🧭 <em>Sistem Analizi:</em> ";
-  const q = userText.toLowerCase();
+  const bnStock = state.model.stocks[sim?.bottleneckIdx ?? 0];
+  const low = promptText.toLowerCase();
 
-  if (q.includes("darboğaz") || q.includes("taşma")) {
-    const bn = sim.bottleneckIdx >= 0 ? sim.stocks[sim.bottleneckIdx].name : "tespit edilmedi (sistem dengeli)";
-    return `${prefix}Aktif modelde darboğaz: <strong>${escapeHtml(bn)}</strong>. Toplam taşma günü: <strong>${sim.overflowDays} gün</strong>. Çözüm için <strong>Otomatik Taşma Vana Freni</strong>ni açabilir, bakım aralığını 8–10 güne çekebilir veya <strong>✨ Otomatik Optimize Et</strong> düğmesine basabilirsin.`;
+  let prefix = "";
+  if (persona === "teacher") prefix = "📚 <em>[9–12. Sınıf Fen Öğretmeni Modu]</em> ";
+  else if (persona === "creative") prefix = "💡 <em>[Yaratıcı İnovasyon Modu]</em> ";
+
+  if (low.includes("darboğaz") || low.includes("taşma")) {
+    return prefix + `Aktif modelde en kritik birim <strong>${escapeHtml(bnStock?.name || "Giriş Tankı")}</strong>. Toplam taşma günü: <strong>${sim?.overflowDays ?? 0} gün</strong>. Çözüm olarak <strong>Otomatik Taşma Vana Freni</strong>ni açık tutmanı, bakım aralığını <strong>8–10 gün</strong> bandına çekmeni veya sağ üstteki <strong>✨ Otomatik Optimize Et</strong> düğmesini kullanmanı öneririm.`;
   }
-  if (q.includes("2095") || q.includes("ölçek")) {
-    return `${prefix}Projeyi 2095 mahalle/şehir ölçeğine büyütmek için giriş yükünü 260–320 model birimi/gün seviyesine çıkarıp paralel bypass hattı eklemelisin. Hazır şablonlardan <strong>🚀 2095 Biyo-Mineral Şehir Ağı</strong>nı tek tıkla kurabilirsin.`;
+  if (low.includes("2095")) {
+    return prefix + `2095 ölçeğinde kapalı döngü biyomineral ağlar için kapasiteleri %40 büyütüp çıkış geri kazanımını (%25) aktif tutmalısın. Hazır şablonlardan <strong>🚀 2095 Biyo-Mineral Şehir Ağı</strong>nı tek tıkla kurabilirsin.`;
   }
-  if (q.includes("hikâye") || q.includes("ilkokul")) {
-    return `${prefix}Bir zamanlar <strong>${escapeHtml(state.model.title)}</strong> adında akıllı bir su bahçesi varmış. Bulutlardan gelen sular önce birinci kovada dinlenir, sonra kum ve çakıl süzgecinden tertemiz geçip bitkilere can verirmiş. Vana bekçisi kovalar dolunca musluğu yavaşlattığı için hiç su boşa akmamış!`;
+  if (low.includes("ilkokul") || low.includes("hikâye") || low.includes("hikaye")) {
+    return prefix + `Bir zamanlar okul çatısından yağmur damlalarını toplayan neşeli bir mavi kova varmış! Yağmur çok hızlı yağdığında akıllı vana bekçisi musluğu biraz kısıp taşmayı önlemiş ve çiçekler hiç susuz kalmamış.`;
   }
-  if (q.includes("özet") || q.includes("rapor")) {
-    return `${prefix}<strong>${escapeHtml(state.model.title)}</strong> modelinde sağlık skoru <strong>${sim.healthScore}/100</strong>, dayanıklılık indeksi <strong>${sim.resilienceIndex}/100</strong> ve ${sim.days} günlük net faydalı çıktı <strong>${sim.totalNetOutput} model birimi</strong> olarak hesaplandı.`;
+  if (low.includes("a/b") || low.includes("kıyas")) {
+    const diff = (sim?.healthScore ?? 80) - (state.lastBaselineSim?.healthScore ?? 70);
+    return prefix + `Aktif senaryo skoru <strong>${sim?.healthScore}/100</strong>, geri beslemesiz kontrol senaryosu ise <strong>${state.lastBaselineSim?.healthScore}/100</strong>. Geri besleme döngülerin sisteme <strong>${diff >= 0 ? "+" : ""}${diff} puan</strong> net dayanıklılık kazandırıyor.`;
   }
-  return `${prefix}<strong>${escapeHtml(state.model.title)}</strong> modelinde şu an ${sim.stocks.length} depo aktif ve sağlık skoru <strong>${sim.healthScore}/100</strong>. Fizik (Bernoulli/RC tampon), Kimya (CaCO₃ mineralizasyon/aktif karbon) ve Biyoloji (akuaponik/stoma homeostazisi) laboratuvarlarındaki deneylerle modelini daha da güçlendirebilirsin.`;
+  if (low.includes("özet") || low.includes("summary")) {
+    return prefix + `<strong>${escapeHtml(state.model.title)}</strong> modelinde ${state.model.stocks.length} depo, ${state.model.days} günlük periyotta <strong>${sim?.totalUsefulOutput} br</strong> faydalı çıktı üretti. Sağlık skoru: <strong>${sim?.healthScore}/100</strong>.`;
+  }
+  return prefix + `Şu an <strong>${escapeHtml(state.model.title)}</strong> senaryosunu izliyorum (Skor: <strong>${sim?.healthScore}/100</strong>, Taşma: <strong>${sim?.overflowDays} gün</strong>). İstersen <strong>✨ Otomatik Optimize Et</strong> ile parametreleri dengeleyebilir veya Fizik/Kimya/Biyoloji laboratuvarlarındaki tezgah animasyonlarını inceleyebilirsin.`;
 }
 
-async function sendAiChat(overridePrompt) {
-  const inp = document.getElementById("aiPromptInput");
-  const text = (overridePrompt || inp.value || "").trim();
-  if (!text) return;
-  if (!overridePrompt) inp.value = "";
-  appendAiMessage("Sen", escapeHtml(text));
+async function sendAiChat() {
+  const input = document.getElementById("aiPromptInput");
+  const q = (input.value || "").trim();
+  if (!q) return;
+  input.value = "";
+  appendAiMessage("Sen", escapeHtml(q));
 
-  let userKey = "";
-  try { userKey = sessionStorage.getItem("eco_studio_gemini_byok") || ""; } catch (e) {}
-
-  if (!userKey) {
-    appendAiMessage("Eko-Sistem AI", buildLocalAiReply(text));
+  const apiKey = sessionStorage.getItem("eco_studio_gemini_byok");
+  if (!apiKey) {
+    appendAiMessage("Eko-Sistem AI", buildLocalAiReply(q));
     return;
   }
 
   try {
-    const contextSummary = `Aktif Proje: ${state.model.title}, Yük: ${state.model.load}, Verim: %${state.model.efficiency}, Sağlık Skoru: ${state.lastSim?.healthScore || 85}/100, Taşma Günü: ${state.lastSim?.overflowDays || 0}.`;
-    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userKey)}`, {
+    const sysContext = `Sen Çok Disiplinli Sanal Bilim & Simülasyon Stüdyosu asistanısın. Aktif model: ${state.model.title}, Skor: ${state.lastSim?.healthScore}/100, Taşma: ${state.lastSim?.overflowDays} gün. Kısa, bilimsel ve Türkçe yanıt ver.`;
+    const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: `Sen Türkçe konuşan çok disiplinli bir fen ve sistem simülasyonu danışmanısın. Bağlam: ${contextSummary}\nKullanıcı sorusu: ${text}` }] }]
+        contents: [{ parts: [{ text: `${sysContext}\n\nKullanıcı sorusu: ${q}` }] }]
       })
     });
     const data = await resp.json();
     const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (reply) appendAiMessage("Gemini AI (BYOK)", escapeHtml(reply).replace(/\n/g, "<br/>"));
-    else appendAiMessage("Eko-Sistem AI", buildLocalAiReply(text));
-  } catch (err) {
-    appendAiMessage("Eko-Sistem AI", buildLocalAiReply(text));
+    if (reply) {
+      appendAiMessage("Gemini AI", escapeHtml(reply).replace(/\n/g, "<br>"));
+    } else {
+      appendAiMessage("Eko-Sistem AI", buildLocalAiReply(q));
+    }
+  } catch (e) {
+    appendAiMessage("Eko-Sistem AI", buildLocalAiReply(q));
   }
 }
 
-function askAiPreset(presetType) {
+function askAiPreset(presetKey) {
   const map = {
-    bottleneck: "Aktif modeldeki darboğazı ve taşma riskini nasıl çözerim?",
-    ideas: "Bu proje için Fizik, Kimya ve Biyoloji temelli yeni inovasyon fikirleri öner.",
-    summary: "Mevcut simülasyon sonuçlarının kısa özetini çıkar.",
-    scale2095: "Bu modeli 2095 şehir ölçeğine nasıl büyütebilirim?",
-    ab: "A/B kontrol grubuna göre geri besleme döngülerinin etkisini yorumla.",
-    kidstory: "Bu sistemi ilkokul öğrencilerine kısa bir hikâye ile anlat.",
-    resilience: "Ani sağanak ve filtre arızasına karşı kriz dayanıklılığı önerisi ver."
+    bottleneck: "Aktif modeldeki darboğazı ve taşmayı nasıl çözerim?",
+    ideas: "Bu proje için yeni inovasyon fikirleri öner.",
+    summary: "Sistem özetini ve temel metrikleri çıkar.",
+    scale2095: "Bu modeli 2095 ölçeğine nasıl büyütürüm?",
+    ab: "A/B deneyini kontrol senaryosuyla kıyaslayıp yorumla.",
+    kidstory: "Bu sistemi ilkokul öğrencilerine kısa bir hikâyeyle anlat.",
+    resilience: "Ani sağanak ve filtre arızası krizlerine karşı dayanıklılık önerisi ver."
   };
-  sendAiChat(map[presetType] || "Sistem özetini çıkar.");
+  document.getElementById("aiPromptInput").value = map[presetKey] || presetKey;
+  sendAiChat();
+}
+
+function loadAiIdeaTemplate(key) {
+  const tpl = AI_IDEA_TEMPLATES[key];
+  if (!tpl) return;
+  pushHistorySnapshot();
+  state.model = cloneData(tpl);
+  state.branches = [];
+  syncControlsFromState();
+  switchLab("system");
+  switchTab("studio");
+  runFullSimulation();
+  appendAiMessage("Eko-Sistem AI", `✅ <strong>${escapeHtml(tpl.title)}</strong> modeli kuruldu ve çalıştırıldı!`);
 }
 
 function aiAutoOptimize() {
   pushHistorySnapshot();
   state.feedback.recycle = true;
   state.feedback.valve = true;
-  state.model.efficiency = Math.max(state.model.efficiency, 89);
+  state.model.efficiency = Math.max(state.model.efficiency, 88);
   state.model.maintenance = Math.min(state.model.maintenance, 9);
-  state.model.stocks.forEach((st, idx) => {
-    if (st.capacity < state.model.load * 5.5) st.capacity = Math.round(state.model.load * 6);
-    if (idx < state.model.stocks.length - 1 && st.rate < 0.26) st.rate = 0.27;
+  state.model.stocks.forEach(s => {
+    s.capacity = Math.round(s.capacity * 1.15);
+    s.rate = Math.min(0.45, Number((s.rate + 0.04).toFixed(2)));
   });
   syncControlsFromState();
   runFullSimulation();
-  appendAiMessage("Eko-Sistem AI", "✨ <strong>Otonom Optimizasyon Tamamlandı:</strong> Depo kapasiteleri pik yüke göre dengelendi, otomatik taşma vana freni ve %25 geri kazanım aktif edildi.");
-  showToast("✨ AI otomatik optimizasyonu uygulandı!");
+  appendAiMessage("Eko-Sistem AI", `✨ Otomatik optimizasyon tamamlandı! Yeni Sağlık Skoru: <strong>${state.lastSim.healthScore}/100</strong>, Taşma Günü: <strong>${state.lastSim.overflowDays} gün</strong>.`);
+  showToast("✨ Model parametreleri otomatik olarak optimize edildi!");
 }
 
-function loadAiIdeaTemplate(tplKey) {
-  const tpl = AI_IDEA_TEMPLATES[tplKey];
-  if (!tpl) return;
-  pushHistorySnapshot();
-  state.model = cloneData(tpl);
-  state.branches = [];
-  state.currentDay = state.model.days;
-  switchLab("system");
-  switchTab("studio");
-  syncControlsFromState();
-  runFullSimulation();
-  showToast(`🧬 "${tpl.title}" simülasyona kuruldu!`);
-}
-
-function renderWizardStages() {
-  const box = document.getElementById("wizardStagesContainer");
-  if (!box) return;
-  box.innerHTML = state.wizardStages.map((st, i) => `
-    <div style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:6px; margin-bottom:6px;">
-      <input type="text" value="${escapeHtml(st.name)}" onchange="state.wizardStages[${i}].name=this.value" />
-      <input type="number" min="200" max="5000" value="${st.capacity}" onchange="state.wizardStages[${i}].capacity=Number(this.value)" />
-      <input type="number" min="5" max="60" value="${st.rate}" onchange="state.wizardStages[${i}].rate=Number(this.value)" />
-      <button type="button" class="btn btn-danger btn-sm" onclick="state.wizardStages.splice(${i},1); renderWizardStages();" ${state.wizardStages.length <= 2 ? "disabled" : ""}>✕</button>
-    </div>
-  `).join("");
-}
-
-function addWizardStage() {
-  if (state.wizardStages.length >= 6) return;
-  state.wizardStages.push({ name: `${state.wizardStages.length + 1}. Yeni Aşama`, capacity: 1000, rate: 22 });
-  renderWizardStages();
-}
-
-function generateDraftFromSentence() {
-  const sentence = (document.getElementById("ideaSentenceInput").value || "").trim();
-  if (!sentence) { showToast("Lütfen kısa bir proje cümlesi yazın."); return; }
-  document.getElementById("wizProjectTitle").value = sentence.slice(0, 60);
-  state.wizardStages = [
-    { name: "1. Ön Toplama & Kaynak", capacity: 1100, rate: 25 },
-    { name: "2. Doğal Dönüşüm / Filtre", capacity: 850, rate: 28 },
-    { name: "3. Temiz Fayda Rezervi", capacity: 1500, rate: 18 }
-  ];
-  renderWizardStages();
-  showToast("🪄 Cümlenizden 3 aşamalı taslak oluşturuldu!");
-}
-
-function applyWizardToStudio() {
-  pushHistorySnapshot();
-  state.model = {
-    title: (document.getElementById("wizProjectTitle").value || "Özel Proje").trim(),
-    description: "Kodsuz Proje Sihirbazı ile oluşturulan model",
-    load: 165,
-    efficiency: 85,
-    maintenance: 11,
-    days: 60,
-    stocks: state.wizardStages.map((s, idx) => ({
-      name: s.name || `Depo ${idx + 1}`,
-      capacity: Math.max(200, Number(s.capacity) || 1000),
-      initial: Math.round((Number(s.capacity) || 1000) * 0.22),
-      rate: Math.max(0.05, Math.min(0.6, (Number(s.rate) || 22) / 100)),
-      unit: "birim"
-    }))
-  };
-  state.branches = [];
-  state.currentDay = 60;
-  switchTab("studio");
-  syncControlsFromState();
-  runFullSimulation();
-  showToast("🚀 Sihirbaz projeniz Simülasyon Stüdyosu'na yüklendi!");
-}
-
-function generateJsonFromNaturalIdea() {
-  const text = (document.getElementById("naturalIdeaToJsonInput").value || "").trim();
-  if (!text) { showToast("Lütfen önce deney fikrinizi yazın."); return; }
-  const dayMatch = text.match(/(\d{2,3})\s*gün/i);
-  const depotMatch = text.match(/(\d)\s*depo/i);
-  const days = dayMatch ? Math.max(20, Math.min(180, Number(dayMatch[1]))) : 60;
-  const count = depotMatch ? Math.max(2, Math.min(6, Number(depotMatch[1]))) : 3;
-  const stocks = [];
-  for (let i = 0; i < count; i++) {
-    stocks.push({
-      name: i === 0 ? "1. Kaynak Toplama Havuzu" : i === count - 1 ? `${i + 1}. Temiz Çıktı Stoğu` : `${i + 1}. Arıtma & Dönüşüm Ünitesi`,
-      capacity: 1000 + i * 250,
-      initial: 220 + i * 30,
-      rate: Number((0.26 - i * 0.02).toFixed(2)),
-      unit: "birim"
-    });
-  }
-  const generated = { title: text.slice(0, 64), description: text, load: 175, efficiency: 86, maintenance: 10, days, stocks };
-  document.getElementById("pasteProjectDataInput").value = JSON.stringify(generated, null, 2);
-  showToast("✨ Fikrinizden geçerli JSON modeli üretildi!");
-}
-
-function copyGeneratedJsonText() {
-  const val = document.getElementById("pasteProjectDataInput").value;
-  if (!val) return;
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val);
-  showToast("📋 JSON metni panoya kopyalandı.");
-}
-
-function fillSamplePasteData() {
-  const sample = {
-    title: "Güneş Enerjili Deniz Suyu Desalinasyon Döngüsü",
-    description: "Termal buharlaştırma ve mineral geri kazanımı birleştiren tatlı su üretim modeli",
-    load: 190,
-    efficiency: 87,
-    maintenance: 10,
-    days: 60,
-    stocks: [
-      { name: "Ham Deniz Suyu Havuzu", capacity: 1300, initial: 300, rate: 0.25, unit: "L" },
-      { name: "Solar Distilasyon Ünitesi", capacity: 950, initial: 210, rate: 0.28, unit: "L" },
-      { name: "Tatlı Su & Mineral Rezervi", capacity: 1750, initial: 220, rate: 0.18, unit: "L" }
-    ]
-  };
-  document.getElementById("pasteProjectDataInput").value = JSON.stringify(sample, null, 2);
-}
-
-function importPastedProjectData() {
-  const raw = (document.getElementById("pasteProjectDataInput").value || "").trim();
-  const fb = document.getElementById("uploadValidationFeedback");
-  if (!raw) { showToast("Lütfen JSON veya CSV verisi girin."); return; }
-  try {
-    pushHistorySnapshot();
-    if (raw.startsWith("{")) {
-      const parsed = JSON.parse(raw);
-      state.model = validateAndNormalizeModel(parsed);
-      state.branches = [];
-      state.currentDay = state.model.days;
-      fb.innerHTML = `<strong>✅ JSON Modeli Doğrulandı:</strong> "${escapeHtml(state.model.title)}" (${state.model.stocks.length} depo, ${state.model.days} gün) simülasyona aktarıldı.`;
-    } else {
-      const res = applyCsvSensorData(raw);
-      state.model = res.model;
-      state.importedSensorData = res.metadata;
-      fb.innerHTML = `<strong>✅ CSV Sensör Verisi Uygulandı:</strong> ${res.metadata.rowCount} satır okundu; başlangıç depo seviyeleri güncellendi.`;
-    }
-    switchTab("studio");
-    syncControlsFromState();
-    runFullSimulation();
-    showToast("🚀 Veri başarıyla simülasyona yüklendi!");
-  } catch (err) {
-    fb.innerHTML = `<strong>⚠ Doğrulama Hatası:</strong> ${escapeHtml(err.message)}`;
-    showToast("⚠ Veri biçimi kontrol edilmeli.");
-  }
-}
-
-function handleUploadedFile(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById("pasteProjectDataInput").value = String(reader.result || "");
-    importPastedProjectData();
-  };
-  reader.readAsText(file, "UTF-8");
-}
-
-function downloadSampleTemplate(fmt) {
-  let content = "";
-  let filename = "";
-  let mime = "text/plain;charset=utf-8";
-  if (fmt === "json") {
-    content = JSON.stringify(MODEL_PRESETS.greywater2026, null, 2);
-    filename = "ornek_sistem_modeli.json";
-    mime = "application/json;charset=utf-8";
-  } else {
-    content = "gun;depo1;depo2;depo3\n1;280;200;180\n2;310;220;195\n3;340;235;210\n";
-    filename = "ornek_sensor_verisi.csv";
-    mime = "text/csv;charset=utf-8";
-  }
-  const blob = new Blob([content], { type: mime });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
+/* ==================== BAŞLANGIÇ KURULUMU ==================== */
 window.addEventListener("DOMContentLoaded", () => {
+  const restored = restoreStateFromStorage();
+  syncControlsFromState();
+  renderWizardStages();
+  renderExperimentLedger();
+
+  renderSubjectLabCards(PHYSICS_INSPIRATIONS, "physicsInspirationGrid", "#38bdf8");
+  renderSubjectLabCards(CHEMISTRY_INSPIRATIONS, "chemistryInspirationGrid", "#a855f7");
+  renderSubjectLabCards(BIOLOGY_INSPIRATIONS, "biologyInspirationGrid", "#f59e0b");
+
+  renderPeriodicTable();
+  renderDomainAtlas("physics");
+  renderDomainAtlas("chemistry");
+  renderDomainAtlas("biology");
+
+  initChartClickHandler();
+  runFullSimulation();
+
   const dropZone = document.getElementById("fileDropZone");
   if (dropZone) {
     dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("dragover"); });
@@ -3441,22 +4425,14 @@ window.addEventListener("DOMContentLoaded", () => {
     dropZone.addEventListener("drop", e => {
       e.preventDefault();
       dropZone.classList.remove("dragover");
-      if (e.dataTransfer?.files?.[0]) handleUploadedFile(e.dataTransfer.files[0]);
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) handleUploadedFile(e.dataTransfer.files[0]);
     });
   }
 
-  const restored = restoreStateFromStorage();
-  renderAllSubjectLabs();
-  renderWizardStages();
-  renderExperimentLedger();
-  syncControlsFromState();
-  runFullSimulation(false);
-
   if (state.sharedLabTarget) {
     switchLab(state.sharedLabTarget);
-    showToast("🔗 Paylaşılan laboratuvar deneyi yüklendi.");
   } else if (restored === "shared") {
-    showToast("🔗 Paylaşılan simülasyon projesi yüklendi.");
+    showToast("🔗 Paylaşılan proje bağlantısı yüklendi.");
   }
 });
 </script>
